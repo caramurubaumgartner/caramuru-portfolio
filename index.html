@@ -381,7 +381,7 @@ function init(){
 function render(){
   const L=D.filter(p=>filt==='all'||p.k===filt);
   $('#count').textContent=L.length;
-  $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}">${c?`<img src="${cov(p.s)}" loading="lazy" alt="">`:(p.v?`<img src="${cov(p.s)}" loading="lazy" alt="">`:'')}<div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}${p.a?`<span class="awb">★ ${esc(p.ab||p.a)}</span>`:''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
+  $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}"><img src="${cov(p.s)}" loading="lazy" alt=""><div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}${p.a?`<span class="awb">★ ${esc(p.ab||p.a)}</span>`:''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
   $('#list').innerHTML=L.map(p=>`<button class="lr" data-s="${esc(p.s)}"><b>${esc(p.t)}</b><span class="c2">${esc(p.c)}</span><span class="c3">${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</span><span style="text-align:right">${esc(p.y)}</span></button>`).join('');
 }
 function route(){
