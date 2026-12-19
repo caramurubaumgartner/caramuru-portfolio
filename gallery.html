@@ -40,13 +40,13 @@ canvas{display:block;cursor:grab}
 <body>
 <div id="ui">
   <div id="cross"></div>
-  <div id="hint">↑↓ andar · ←→ virar · mouse olhar · clique na obra</div>
+  <div id="hint">↑↓ andar · ←→ virar · clique e arraste para olhar · clique na obra</div>
   <div id="count"></div>
   <div id="joy"><i></i></div>
   <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
   <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
   <a id="exit" href="/" target="_top">← Sair / Exit</a>
-  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><span class="k">↑↓ andar · ←→ virar · mova o mouse para olhar · celular: arraste</span></div>
+  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
   <div id="load"></div>
 </div>
 <script type="module">
@@ -116,7 +116,7 @@ const ceilTex = canvasTex(256, 256, (g, w, h) => {
 }, [COLS * C / 1.2, ROWS * C / 1.2]);
 
 // ---------- geometry ----------
-const wallMat = new THREE.MeshLambertMaterial({ map: wallTex });
+const wallMat = new THREE.MeshLambertMaterial({ map: wallTex, emissive: 0x8a8f8b, emissiveMap: wallTex });
 const nWalls = MAP.join('').split('#').length - 1;
 const wallMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(C, WH, C), wallMat, nWalls);
 const m4 = new THREE.Matrix4(); let wi = 0; let start = [1, 1];
@@ -193,7 +193,7 @@ addEventListener('keydown', e => { if (e.code === 'Escape') document.exitPointer
 startEl.addEventListener('click', enter);
 
 let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
-addEventListener('mousemove', e => { if (active && !touch) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
+addEventListener('mousemove', e => { if (active && !touch && (document.pointerLockElement || drag)) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
 addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
 const ray = new THREE.Raycaster(); ray.far = 6;
 function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes)[0]; return h && h.object.userData; }
