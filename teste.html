@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caramurú Baumgartner</title>
+<meta name="description" content="Diretor Criativo & Head of Art, ilustrador e especialista em motion e IA. Aberturas premiadas para a TV Globo (Emmy Internacional, New York Festivals, PromaxBDA), pôsteres, livros, marcas e moda.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://caramuru.art.br/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caramurú Baumgartner">
+<meta property="og:title" content="Caramurú Baumgartner — Diretor Criativo & Head of Art">
+<meta property="og:description" content="Aberturas premiadas, pôsteres, livros, marcas e moda. Direção criativa, ilustração, motion & IA.">
+<meta property="og:url" content="https://caramuru.art.br/">
+<meta property="og:image" content="https://caramuru.art.br/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mosaico de trabalhos de Caramurú Baumgartner com o nome CARAMURÚ em destaque">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caramurú Baumgartner — Diretor Criativo & Head of Art">
+<meta name="twitter:description" content="Aberturas premiadas, pôsteres, livros, marcas e moda. Direção criativa, ilustração, motion & IA.">
+<meta name="twitter:image" content="https://caramuru.art.br/og.jpg">
+<meta name="claude:search" content="Bilingual portfolio site of a Brazilian creative director and illustrator. It opens with a full-screen video reel under a giant wordmark, then awards, a bio in Portuguese and English, and an index of over a hundred projects that open into image and video galleries. Bold flat colour bands in acid green, red and magenta on black, like an art studio or illustrator portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#f1ede4;--acid:#2bdc4b;--red:#ff2d1a;--mag:#ff3fa0;--blue:#2337ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--ink);color:var(--paper);font:15px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+.cap{font-size:11px;line-height:1.25;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.pt{opacity:1}.en{opacity:.55}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style id="aqva">
+@font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900;font-style:normal;font-display:swap}
+#about .big,#film h2,#work h2,#film .row .t,#stats b,#contact .lead,#pv h3,#pv .next b,.card .meta b,.marq div,#pv .vml{font-family:"RL Aqva",Archivo,sans-serif;font-weight:900;font-stretch:normal;letter-spacing:-.01em}
+#film h2,#work h2,#pv h3,#contact .lead{line-height:.86}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding:14px 18px;mix-blend-mode:difference;color:#fff;pointer-events:none}
+#top>*{pointer-events:auto}
+#top nav{justify-self:end;display:flex;gap:18px;text-align:right}
+#top .mid{text-align:center}
+#top a:hover{color:var(--acid)}
+@media(max-width:700px){#top{grid-template-columns:1fr auto}#top .mid{display:none}#top nav{gap:12px}}
+</style>
+<header id="top">
+  <a href="#" class="cap">Caramurú Baumgartner<br><span style="opacity:.7">Diretor Criativo &amp; Head of Art</span></a>
+  <div class="cap mid">Brasília — Brasil<br><span style="opacity:.7" id="clock">&nbsp;</span></div>
+  <nav class="cap"><a href="#work">Trabalhos<br><span style="opacity:.6">Work</span></a><a href="#about">Sobre<br><span style="opacity:.6">About</span></a><a href="#contact">Contato<br><span style="opacity:.6">Contact</span></a></nav>
+</header>
+
+<style>
+#hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#000}
+#hero video,#hero .flash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero .flash{opacity:0}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+#word{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;overflow:visible;pointer-events:none;color:#fff;user-select:none}
+#word .wm{display:block;width:98vw;height:auto;margin-bottom:1.2vw}
+#hero .tag{position:absolute;z-index:3;left:18px;right:18px;top:84px;display:flex;justify-content:space-between;gap:16px;color:#fff}
+#hero .tag p{max-width:34ch}
+#reelbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;border-radius:99px;padding:8px 14px;min-height:40px}
+#reelbtn:hover{background:#fff;color:#000}
+</style>
+<section id="hero" aria-label="Reel">
+  <video id="reel" muted playsinline loop autoplay preload="auto" poster="reel_poster.jpg"></video>
+  <img class="flash" id="flash" alt="">
+  <div class="tag">
+    <p class="cap">Direção criativa, ilustração, motion &amp; IA<br><span style="opacity:.7">Creative direction, illustration, motion &amp; AI</span></p>
+    <button id="reelbtn" class="cap" aria-label="Ver reel em tela cheia">▶ Reel <span style="opacity:.6">/ Play</span></button>
+  </div>
+  <h1 id="word" aria-label="Caramurú"><svg class="wm" viewBox="8.4 -0.0 2998.7 520.5" role="img" aria-label="Caramurú"><path fill="currentColor" d="M217.15583999999998 106.33040000000005Q243.46079999999998 106.33040000000005 266.40767999999997 111.36752000000004Q289.35456 116.40464000000003 302.78688 124.79984000000002V252.96656000000002Q292.15295999999995 236.73584000000005 274.5230399999999 228.34064000000004Q256.89311999999995 219.94544000000002 233.38655999999997 219.94544000000002Q206.52192 219.94544000000002 186.93311999999997 231.13904000000002Q167.34431999999998 242.33264000000003 156.7104 263.60048000000006Q146.07647999999998 284.86832000000004 146.07647999999998 313.41200000000003Q146.07647999999998 341.95568000000003 156.7104 363.22352Q167.34431999999998 384.49136 186.93311999999997 395.68496Q206.52192 406.87856 233.38655999999997 406.87856Q256.89311999999995 406.87856 274.5230399999999 398.48336Q292.15295999999995 390.08816 302.78688 373.85744V502.02416Q289.35456 510.41936 266.40767999999997 515.45648Q243.46079999999998 520.4936 217.15583999999998 520.4936Q156.15071999999998 520.4936 108.85775999999998 494.18864Q61.5648 467.88368 34.98 420.87056Q8.395199999999999 373.85744 8.395199999999999 313.41200000000003Q8.395199999999999 252.96656000000002 34.98 205.95344000000003Q61.5648 158.94032000000004 108.85775999999998 132.63536000000005Q156.15071999999998 106.33040000000005 217.15583999999998 106.33040000000005Z M527.21648 117.52400000000006H689.52368V509.3H560.79728V191.96144000000004L610.6088 213.22928000000002H554.6408Q544.56656 213.22928000000002 539.2496 215.74784000000002Q533.93264 218.26640000000003 530.29472 225.54224000000002Q526.6568 232.81808 522.17936 250.16816000000006L450.54032 509.3H316.7768L401.84816 227.22128000000004Q414.7208 183.56624000000005 430.11199999999997 160.33952000000005Q445.5032 137.11280000000005 467.8904 127.31840000000005Q490.2776 117.52400000000006 527.21648 117.52400000000006ZM439.34672 316.21040000000005H610.0491199999999V411.356H439.34672Z M723.1003999999999 117.52400000000006H922.9061599999999Q999.58232 117.52400000000006 1039.3195999999998 148.86608000000004Q1079.0568799999999 180.20816000000002 1079.0568799999999 239.53424Q1079.0568799999999 289.34576000000004 1047.7147999999997 321.8072Q1016.3727199999998 354.26864 941.9352799999999 375.53648L971.59832 319.56848L1063.94552 509.3H921.2271199999999L844.5509599999999 322.92656V315.09104L887.64632 304.45712000000003Q918.4287199999999 296.62160000000006 931.5811999999999 286.82720000000006Q944.7336799999999 277.03280000000007 944.7336799999999 260.80208000000005Q944.7336799999999 241.21328000000005 933.2602399999998 232.53824000000003Q921.7867999999999 223.8632 896.6012 223.8632H824.40248L854.6252 190.84208V509.3H723.1003999999999Z M1261.50648 117.52400000000006H1423.81368V509.3H1295.08728V191.96144000000004L1344.8988 213.22928000000002H1288.9308Q1278.85656 213.22928000000002 1273.5396 215.74784000000002Q1268.22264 218.26640000000003 1264.5847199999998 225.54224000000002Q1260.9468 232.81808 1256.46936 250.16816000000006L1184.83032 509.3H1051.0668L1136.13816 227.22128000000004Q1149.0108 183.56624000000005 1164.402 160.33952000000005Q1179.7932 137.11280000000005 1202.1804000000002 127.31840000000005Q1224.5676 117.52400000000006 1261.50648 117.52400000000006ZM1173.63672 316.21040000000005H1344.33912V411.356H1173.63672Z M1457.3944800000002 117.52400000000006H1586.12088L1675.66968 266.39888H1655.5212000000001L1745.0700000000002 117.52400000000006H1873.7964V509.3H1747.8684V283.74896H1770.2556L1665.59544 455.01104000000004L1560.9352800000001 283.74896H1583.32248V509.3H1457.3944800000002Z M1898.982 322.36688000000004Q1898.982 268.6376 1913.2538399999999 215.74784000000002Q1927.52568 162.85808000000003 1954.95 117.52400000000006H2092.0716Q2062.40856 175.73072000000002 2049.25608 224.14304000000004Q2036.1036 272.55536000000006 2036.1036 322.36688000000004Q2036.1036 367.14128000000005 2047.01736 387.8494400000001Q2057.93112 408.55760000000004 2081.43768 408.55760000000004Q2100.4668 408.55760000000004 2110.82088 396.80432Q2121.17496 385.05104 2121.17496 363.7832V117.52400000000006H2252.69976V364.34288000000004Q2252.69976 412.47536 2231.71176 447.7352Q2210.72376 482.99504 2171.54616 501.74432Q2132.36856 520.4936 2078.63928 520.4936Q1991.3292000000001 520.4936 1945.1556 469.56272Q1898.982 418.63184 1898.982 322.36688000000004Z M2286.2603999999997 117.52400000000006H2486.06616Q2562.74232 117.52400000000006 2602.4795999999997 148.86608000000004Q2642.21688 180.20816000000002 2642.21688 239.53424Q2642.21688 289.34576000000004 2610.8747999999996 321.8072Q2579.5327199999997 354.26864 2505.0952799999995 375.53648L2534.75832 319.56848L2627.1055199999996 509.3H2484.38712L2407.71096 322.92656V315.09104L2450.8063199999997 304.45712000000003Q2481.5887199999997 296.62160000000006 2494.7411999999995 286.82720000000006Q2507.8936799999997 277.03280000000007 2507.8936799999997 260.80208000000005Q2507.8936799999997 241.21328000000005 2496.4202399999995 232.53824000000003Q2484.9467999999997 223.8632 2459.7612 223.8632H2387.5624799999996L2417.7852 190.84208V509.3H2286.2603999999997Z M2653.4052 322.36688000000004Q2653.4052 268.6376 2667.6770400000005 215.74784000000002Q2681.9488800000004 162.85808000000003 2709.3732 117.52400000000006H2846.4948000000004Q2816.83176 175.73072000000002 2803.6792800000003 224.14304000000004Q2790.5268 272.55536000000006 2790.5268 322.36688000000004Q2790.5268 367.14128000000005 2801.44056 387.8494400000001Q2812.3543200000004 408.55760000000004 2835.86088 408.55760000000004Q2854.8900000000003 408.55760000000004 2865.2440800000004 396.80432Q2875.59816 385.05104 2875.59816 363.7832V117.52400000000006H3007.12296V364.34288000000004Q3007.12296 412.47536 2986.1349600000003 447.7352Q2965.14696 482.99504 2925.96936 501.74432Q2886.79176 520.4936 2833.06248 520.4936Q2745.7524000000003 520.4936 2699.5788000000002 469.56272Q2653.4052 418.63184 2653.4052 322.36688000000004ZM2831.3834400000005 -0.00879999999995107H2954.5130400000003Q2951.71464 23.497760000000028 2934.9242400000003 43.92608000000004Q2918.1338400000004 64.35440000000006 2888.4708 76.94720000000004Q2858.80776 89.54000000000002 2820.1898400000005 89.54000000000002Q2825.2269600000004 72.18992000000003 2828.3052000000007 47.56400000000005Q2831.3834400000005 22.93808000000007 2831.3834400000005 -0.00879999999995107Z"/></svg></h1>
+</section>
+
+<style>
+.marq{background:var(--acid);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.marq div{display:inline-block;padding:12px 0;font-weight:900;font-stretch:100%;font-size:clamp(20px,3.2vw,40px);letter-spacing:-.02em;text-transform:uppercase;animation:mq 38s linear infinite}
+.marq span{margin-inline:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+#about{background:var(--paper);color:var(--ink);padding:56px 18px 64px}
+#about .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 22px;max-width:1600px;margin:auto}
+#about h2{font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:12px;border-top:2px solid var(--ink);padding-top:8px}
+#about p{font-size:14px;margin-bottom:10px}
+#about .en p{color:#55504a}
+#about li{list-style:none;font-size:13px;margin-bottom:9px;line-height:1.3}
+#about li b{display:block;font-weight:800}
+#about li i{font-style:normal;color:var(--red)}
+#about .big{grid-column:1/-1;font-weight:900;font-size:clamp(34px,6.2vw,96px);line-height:.92;letter-spacing:-.04em;margin-bottom:22px}
+#about .big em{font-style:normal;color:var(--red)}
+#about .port{width:100%;aspect-ratio:1;object-fit:cover;background:#f4bcd0;margin-bottom:12px}
+@media(max-width:1100px){#about .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#about .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about">
+  <div class="grid">
+    <p class="big">Aberturas premiadas, pôsteres, livros e marcas — <em>15 anos</em> desenhando cultura brasileira.</p>
+    <div>
+      <h2>Sobre</h2>
+      <p>Sou diretor criativo e artista visual há mais de 15 anos, com trajetória consolidada como designer e ilustrador. Integro inteligência artificial, storytelling visual, motion design e identidade criativa, conectando conceito, narrativa e execução em projetos entre direção audiovisual, design gráfico, arte e tecnologia.</p>
+      <p>Na TV Globo, como diretor de arte, roteirista e ilustrador, liderei a criação de aberturas premiadas de novelas e assinei o conceito da abertura da versão remasterizada de <b>O Auto da Compadecida</b> (2020).</p>
+      <p>Também atuo como educador. Minha obra autoral já passou por exposições no Brasil, Japão, Austrália e Tailândia.</p>
+    </div>
+    <div class="en">
+      <h2>About</h2>
+      <p>Creative director and visual artist for over 15 years, with a solid background as a designer and illustrator. I bring together artificial intelligence, visual storytelling, motion design and creative identity, linking concept, narrative and execution across film direction, graphic design, art and technology.</p>
+      <p>At TV Globo, as art director, scriptwriter and illustrator, I led award-winning telenovela opening titles and created the concept for the opening of the remastered <b>O Auto da Compadecida</b> (2020).</p>
+      <p>I also teach. My personal work has been shown in Brazil, Japan, Australia and Thailand.</p>
+    </div>
+    <div>
+      <h2>Prêmios / Awards</h2>
+      <ul>
+        <li><b>International Emmy Awards 2022</b>Indicado / Nominee — <i>Nos Tempos do Imperador</i></li>
+        <li><b>New York Festivals</b>Gold &amp; Silver — <i>Copa do Brasil</i>, <i>Quanto Mais Vida, Melhor!</i></li>
+        <li><b>PromaxBDA Latin America &amp; Global Excellence</b>2× Gold, 3× Silver, 1× Bronze — <i>O Sétimo Guardião</i>, <i>O Auto da Compadecida</i>, <i>Cara e Coragem</i></li>
+        <li><b>14ª Bienal Brasileira de Design 2024</b>Vencedor / Winner, Motion — <i>10 Segundos para Vencer</i> · Júri / Jury</li>
+        <li><b>Catálogo de Capistas 2024–2025 — Top 100</b>Editora Selva</li>
+        <li><b>Festival Pixel Show</b>Palestrante / Speaker</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trajetória / Experience</h2>
+      <ul>
+        <li><b>Agência Terruá — Head of Art</b>2026 – atual / present · Brasília</li>
+        <li><b>no.id — CCO &amp; Co-founder</b>2026 – atual / present</li>
+        <li><b>Freelance — Diretor Criativo / Creative Director</b>2010 – atual / present · Brasil &amp; EUA</li>
+        <li><b>Design Bridge and Partners — Creative Director</b>2026</li>
+        <li><b>Accenture Song — Diretor de Arte / Art Director</b>2025 · com / with Droga5 &amp; SOKO</li>
+        <li><b>WT.AG — Designer gráfico sênior</b>2025</li>
+        <li><b>Reserva — Designer sênior (moda / fashion)</b>2023 – 2024 · Flamengo, Botafogo, Grêmio, Vasco</li>
+        <li><b>Miami Ad School — Professor de design</b>2021 – 2023 · Ilustração experimental</li>
+        <li><b>TV Globo — Diretor de Arte (Motion Design)</b>2021 – 2022 · Motion Designer Sênior 2018 – 2021</li>
+      </ul>
+      <h2 style="margin-top:22px">Formação / Education</h2>
+      <ul>
+        <li><b>UFPE — Bacharelado em Design e Comunicação Visual</b>2006 – 2012</li>
+        <li><b>UFPE — Licenciatura em Artes Visuais, Dança e Teatro</b>2012 – 2014</li>
+        <li><b>Idiomas / Languages</b>Português (nativo) · English (intermediate)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Clientes / Clients</h2>
+      <p style="font-size:13px">TV Globo, Globoplay, Spotify, Racionais MC's, Accenture Song, Droga5, WeTransfer, Wacom, Rolling Stone, Superinteressante, Mundo Estranho, Época Negócios, Runner's World, Intrínseca, Cobogó, Reserva, Flamengo, Botafogo, Jack Daniel's, Beetronics.</p>
+      <img class="port" id="port" alt="Caramurú Baumgartner" loading="lazy" style="background:#5a0a0a">
+    </div>
+  </div>
+</section>
+
+<style>
+#film{background:var(--red);color:var(--ink);padding:56px 0 30px;position:relative}
+#film .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:0 18px 18px}
+#film h2,#work h2{font-weight:900;font-size:clamp(44px,9vw,150px);line-height:.82;letter-spacing:-.05em;text-transform:uppercase}
+#film .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) 60px;gap:16px;align-items:baseline;padding:10px 18px 8px;border-top:2px solid var(--ink);cursor:pointer;width:100%;text-align:left}
+#film .row:last-child{border-bottom:2px solid var(--ink)}
+#film .row .t{font-weight:900;font-size:clamp(26px,4.6vw,72px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+#film .row .aw{display:inline-block;vertical-align:middle;margin-left:10px;font-size:11px;font-weight:800;background:var(--ink);color:var(--acid);padding:4px 8px;border-radius:99px;letter-spacing:0;text-transform:uppercase}
+#film .row:hover{background:var(--ink);color:var(--red)}
+#film .row:hover .aw{background:var(--red);color:var(--ink)}
+#peek{position:fixed;z-index:30;width:min(420px,34vw);aspect-ratio:16/9;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .15s,transform .15s;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#peek video,#peek img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){#film .row{grid-template-columns:minmax(0,1fr) 44px}#film .row .cl{display:none}#peek{display:none}}
+</style>
+<section id="film">
+  <div class="hd"><h2>Aberturas<br><span style="opacity:.55">Opening titles</span></h2><p class="cap" style="max-width:30ch;text-align:right">Motion, direção de arte e ilustração para TV Globo e Globoplay<br><span style="opacity:.6">Motion, art direction &amp; illustration for TV Globo and Globoplay</span></p></div>
+  <div id="filmlist"></div>
+</section>
+<div id="peek"><video muted playsinline loop preload="none"></video></div>
+
+<style>
+#work{background:var(--ink);padding:56px 18px 80px}
+#work .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+#work h2{color:var(--acid)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--paper);border-radius:99px;padding:8px 14px;min-height:40px;font-size:12px;font-weight:800;text-transform:uppercase}
+.chip small{opacity:.55;font-weight:600}
+.chip[aria-pressed=true]{background:var(--acid);border-color:var(--acid);color:var(--ink)}
+.chip:hover{border-color:var(--acid)}
+#view{display:flex;gap:8px}
+#grid{columns:4 250px;column-gap:14px}
+.card{break-inside:avoid;margin-bottom:22px;display:block;width:100%;text-align:left;cursor:pointer}
+.card .im{position:relative;overflow:hidden;background:#222}
+.card img{width:100%;height:auto;min-height:60px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card .ov{position:absolute;inset:0;background:var(--h,var(--acid));mix-blend-mode:multiply;opacity:0;transition:opacity .2s}
+.card:hover .ov{opacity:.85}
+.card .meta{display:flex;justify-content:space-between;gap:10px;padding-top:8px}
+.card .meta b{font-size:15px;font-weight:800;line-height:1.15;text-transform:uppercase;letter-spacing:-.01em}
+.card .meta span{font-size:12px;opacity:.6;text-align:right;flex:none;max-width:45%}
+.card .awb{position:absolute;top:8px;right:8px;background:#ffd400;color:#0b0b0b;font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;text-transform:uppercase;max-width:calc(100% - 90px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .vid{position:absolute;top:8px;left:8px;background:var(--red);color:var(--ink);font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;text-transform:uppercase}
+#list{display:none}
+#list .lr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) 56px;gap:14px;padding:9px 0;border-top:1px solid #333;width:100%;text-align:left;cursor:pointer;align-items:baseline}
+#list .lr b{font-weight:800;text-transform:uppercase}
+#list .lr span{opacity:.65;font-size:13px}
+#list .lr:hover{color:var(--acid)}
+#list .lr:hover span{opacity:1}
+#work.listmode #grid{display:none}#work.listmode #list{display:block}
+@media(max-width:600px){#list .lr{grid-template-columns:minmax(0,1fr) 46px}#list .lr .c2,#list .lr .c3{display:none}}
+</style>
+<section id="work">
+  <div class="hd">
+    <h2>Trabalhos<br><span style="opacity:.5">Work</span> <sup class="cap" id="count" style="font-size:14px;letter-spacing:0;vertical-align:top"></sup></h2>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+      <div id="view" role="group" aria-label="Visualização"><button class="chip" id="vg" aria-pressed="true">Grade <small>Grid</small></button><button class="chip" id="vl" aria-pressed="false">Lista <small>List</small></button></div>
+    </div>
+  </div>
+  <div id="grid"></div>
+  <div id="list"></div>
+</section>
+
+<style>
+#stats{background:var(--mag);color:var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:2px solid var(--ink)}
+#stats div{padding:26px 18px;border-right:2px solid var(--ink)}
+#stats div:last-child{border-right:0}
+#stats b{display:block;font-weight:900;font-size:clamp(48px,8vw,120px);line-height:.85;letter-spacing:-.05em}
+@media(max-width:700px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats div:nth-child(2){border-right:0}#stats div:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+</style>
+<section id="stats" aria-label="Números">
+  <div><b>15+</b><span class="cap">Anos / Years</span></div>
+  <div><b>6</b><span class="cap">Prêmios Promax / Promax awards</span></div>
+  <div><b>1</b><span class="cap">Indicação ao Emmy / Emmy nomination</span></div>
+  <div><b>4</b><span class="cap">Países expostos / Countries exhibited</span></div>
+</section>
+
+<style>
+#contact{background:var(--ink);padding:56px 18px 0;overflow:hidden}
+#contact .cols{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:28px;max-width:1600px;margin:auto}
+#contact h3{font-size:11px;font-weight:800;text-transform:uppercase;border-top:2px solid var(--paper);padding-top:8px;margin-bottom:10px}
+#contact a{display:block;font-size:clamp(18px,2vw,26px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+#contact a:hover{color:var(--acid)}
+#contact .lead{font-weight:900;font-size:clamp(36px,7vw,110px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:36px;max-width:1600px;margin-inline:auto}
+#contact .lead span{color:var(--acid)}
+#foot{color:var(--acid);margin-top:48px;padding:0 1vw 1vw;line-height:0}#foot .wm{display:block;width:100%;height:auto}
+#contact .copy{display:flex;justify-content:space-between;gap:12px;padding:14px 0 10px;border-top:1px solid #333;margin-top:28px;opacity:.7}
+#contact .mail{font-size:clamp(18px,1.85vw,30px);overflow-wrap:anywhere}
+@media(max-width:1100px){#contact .cols{grid-template-columns:repeat(2,minmax(0,1fr))}#contact .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){#contact .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact">
+  <p class="lead">Vamos criar algo <span>ousado</span>.<br><span style="opacity:.45;color:var(--paper)">Let's make something bold.</span></p>
+  <div class="cols">
+    <div><h3>Contato / Contact</h3><a class="mail" href="mailto:caramurubaumgartner@gmail.com">caramurubaumgartner@gmail.com</a><a class="mail" href="https://wa.me/5521998281119" target="_blank" rel="noopener">WhatsApp +55 21 99828-1119 ↗</a><p class="cap" style="margin-top:8px;opacity:.6">Projetos, convites e oportunidades<br>Projects, commissions &amp; opportunities</p></div>
+    <div><h3>Social</h3><a href="https://www.instagram.com/caramurubaumgartner" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.behance.net/caramuru" target="_blank" rel="noopener">Behance ↗</a></div>
+    <div><h3>Profissional / Professional</h3><a href="https://www.linkedin.com/in/caramurubaumgartner/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div><h3>Base</h3><a>Brasília, DF</a><p class="cap" style="margin-top:8px;opacity:.6">Remoto, ou presencial e híbrido em Brasília e São Paulo<br>Remote, or on-site and hybrid in Brasília and São Paulo</p></div>
+  </div>
+  <div class="copy cap"><span>© Caramurú Baumgartner, 2026</span><a href="#" style="font-size:11px;display:inline">Topo / Top ↑</a></div>
+  <div id="foot" aria-hidden="true"><svg class="wm" viewBox="8.4 -0.0 2998.7 520.5" role="img" aria-label="Caramurú"><path fill="currentColor" d="M217.15583999999998 106.33040000000005Q243.46079999999998 106.33040000000005 266.40767999999997 111.36752000000004Q289.35456 116.40464000000003 302.78688 124.79984000000002V252.96656000000002Q292.15295999999995 236.73584000000005 274.5230399999999 228.34064000000004Q256.89311999999995 219.94544000000002 233.38655999999997 219.94544000000002Q206.52192 219.94544000000002 186.93311999999997 231.13904000000002Q167.34431999999998 242.33264000000003 156.7104 263.60048000000006Q146.07647999999998 284.86832000000004 146.07647999999998 313.41200000000003Q146.07647999999998 341.95568000000003 156.7104 363.22352Q167.34431999999998 384.49136 186.93311999999997 395.68496Q206.52192 406.87856 233.38655999999997 406.87856Q256.89311999999995 406.87856 274.5230399999999 398.48336Q292.15295999999995 390.08816 302.78688 373.85744V502.02416Q289.35456 510.41936 266.40767999999997 515.45648Q243.46079999999998 520.4936 217.15583999999998 520.4936Q156.15071999999998 520.4936 108.85775999999998 494.18864Q61.5648 467.88368 34.98 420.87056Q8.395199999999999 373.85744 8.395199999999999 313.41200000000003Q8.395199999999999 252.96656000000002 34.98 205.95344000000003Q61.5648 158.94032000000004 108.85775999999998 132.63536000000005Q156.15071999999998 106.33040000000005 217.15583999999998 106.33040000000005Z M527.21648 117.52400000000006H689.52368V509.3H560.79728V191.96144000000004L610.6088 213.22928000000002H554.6408Q544.56656 213.22928000000002 539.2496 215.74784000000002Q533.93264 218.26640000000003 530.29472 225.54224000000002Q526.6568 232.81808 522.17936 250.16816000000006L450.54032 509.3H316.7768L401.84816 227.22128000000004Q414.7208 183.56624000000005 430.11199999999997 160.33952000000005Q445.5032 137.11280000000005 467.8904 127.31840000000005Q490.2776 117.52400000000006 527.21648 117.52400000000006ZM439.34672 316.21040000000005H610.0491199999999V411.356H439.34672Z M723.1003999999999 117.52400000000006H922.9061599999999Q999.58232 117.52400000000006 1039.3195999999998 148.86608000000004Q1079.0568799999999 180.20816000000002 1079.0568799999999 239.53424Q1079.0568799999999 289.34576000000004 1047.7147999999997 321.8072Q1016.3727199999998 354.26864 941.9352799999999 375.53648L971.59832 319.56848L1063.94552 509.3H921.2271199999999L844.5509599999999 322.92656V315.09104L887.64632 304.45712000000003Q918.4287199999999 296.62160000000006 931.5811999999999 286.82720000000006Q944.7336799999999 277.03280000000007 944.7336799999999 260.80208000000005Q944.7336799999999 241.21328000000005 933.2602399999998 232.53824000000003Q921.7867999999999 223.8632 896.6012 223.8632H824.40248L854.6252 190.84208V509.3H723.1003999999999Z M1261.50648 117.52400000000006H1423.81368V509.3H1295.08728V191.96144000000004L1344.8988 213.22928000000002H1288.9308Q1278.85656 213.22928000000002 1273.5396 215.74784000000002Q1268.22264 218.26640000000003 1264.5847199999998 225.54224000000002Q1260.9468 232.81808 1256.46936 250.16816000000006L1184.83032 509.3H1051.0668L1136.13816 227.22128000000004Q1149.0108 183.56624000000005 1164.402 160.33952000000005Q1179.7932 137.11280000000005 1202.1804000000002 127.31840000000005Q1224.5676 117.52400000000006 1261.50648 117.52400000000006ZM1173.63672 316.21040000000005H1344.33912V411.356H1173.63672Z M1457.3944800000002 117.52400000000006H1586.12088L1675.66968 266.39888H1655.5212000000001L1745.0700000000002 117.52400000000006H1873.7964V509.3H1747.8684V283.74896H1770.2556L1665.59544 455.01104000000004L1560.9352800000001 283.74896H1583.32248V509.3H1457.3944800000002Z M1898.982 322.36688000000004Q1898.982 268.6376 1913.2538399999999 215.74784000000002Q1927.52568 162.85808000000003 1954.95 117.52400000000006H2092.0716Q2062.40856 175.73072000000002 2049.25608 224.14304000000004Q2036.1036 272.55536000000006 2036.1036 322.36688000000004Q2036.1036 367.14128000000005 2047.01736 387.8494400000001Q2057.93112 408.55760000000004 2081.43768 408.55760000000004Q2100.4668 408.55760000000004 2110.82088 396.80432Q2121.17496 385.05104 2121.17496 363.7832V117.52400000000006H2252.69976V364.34288000000004Q2252.69976 412.47536 2231.71176 447.7352Q2210.72376 482.99504 2171.54616 501.74432Q2132.36856 520.4936 2078.63928 520.4936Q1991.3292000000001 520.4936 1945.1556 469.56272Q1898.982 418.63184 1898.982 322.36688000000004Z M2286.2603999999997 117.52400000000006H2486.06616Q2562.74232 117.52400000000006 2602.4795999999997 148.86608000000004Q2642.21688 180.20816000000002 2642.21688 239.53424Q2642.21688 289.34576000000004 2610.8747999999996 321.8072Q2579.5327199999997 354.26864 2505.0952799999995 375.53648L2534.75832 319.56848L2627.1055199999996 509.3H2484.38712L2407.71096 322.92656V315.09104L2450.8063199999997 304.45712000000003Q2481.5887199999997 296.62160000000006 2494.7411999999995 286.82720000000006Q2507.8936799999997 277.03280000000007 2507.8936799999997 260.80208000000005Q2507.8936799999997 241.21328000000005 2496.4202399999995 232.53824000000003Q2484.9467999999997 223.8632 2459.7612 223.8632H2387.5624799999996L2417.7852 190.84208V509.3H2286.2603999999997Z M2653.4052 322.36688000000004Q2653.4052 268.6376 2667.6770400000005 215.74784000000002Q2681.9488800000004 162.85808000000003 2709.3732 117.52400000000006H2846.4948000000004Q2816.83176 175.73072000000002 2803.6792800000003 224.14304000000004Q2790.5268 272.55536000000006 2790.5268 322.36688000000004Q2790.5268 367.14128000000005 2801.44056 387.8494400000001Q2812.3543200000004 408.55760000000004 2835.86088 408.55760000000004Q2854.8900000000003 408.55760000000004 2865.2440800000004 396.80432Q2875.59816 385.05104 2875.59816 363.7832V117.52400000000006H3007.12296V364.34288000000004Q3007.12296 412.47536 2986.1349600000003 447.7352Q2965.14696 482.99504 2925.96936 501.74432Q2886.79176 520.4936 2833.06248 520.4936Q2745.7524000000003 520.4936 2699.5788000000002 469.56272Q2653.4052 418.63184 2653.4052 322.36688000000004ZM2831.3834400000005 -0.00879999999995107H2954.5130400000003Q2951.71464 23.497760000000028 2934.9242400000003 43.92608000000004Q2918.1338400000004 64.35440000000006 2888.4708 76.94720000000004Q2858.80776 89.54000000000002 2820.1898400000005 89.54000000000002Q2825.2269600000004 72.18992000000003 2828.3052000000007 47.56400000000005Q2831.3834400000005 22.93808000000007 2831.3834400000005 -0.00879999999995107Z"/></svg></div>
+</section>
+
+<style>
+#pv{position:fixed;inset:0;z-index:60;background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);visibility:hidden}
+#pv.on{transform:none;visibility:visible}
+#pv .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;background:var(--paper);border-bottom:2px solid var(--ink)}
+#pv .bar .nav{display:flex;gap:8px}
+#pv .bar button{border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:12px;font-weight:800;text-transform:uppercase}
+#pv .bar button:hover{background:var(--ink);color:var(--paper)}
+#pv .bar #pclose{background:var(--ink);color:var(--paper)}
+#pv .head{padding:34px 18px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:end;max-width:1600px;margin:auto}
+#pv h3{font-weight:900;font-size:clamp(42px,8vw,130px);line-height:.85;letter-spacing:-.05em;text-transform:uppercase}
+#pv dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px}
+#pv dt{font-weight:800;text-transform:uppercase;font-size:11px;padding-top:2px}
+#pv .aw{color:var(--red);font-weight:800}
+#pv .media{display:flex;flex-direction:column;gap:14px;padding:0 18px 40px;max-width:1500px;margin:auto}
+#pv .media video{width:100%;height:auto}
+#pv .vml{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--acid);padding:22px 20px;font-weight:900;font-size:clamp(22px,3vw,40px);letter-spacing:-.03em;text-transform:uppercase}#pv .vml span{color:var(--paper);opacity:.6;font-size:.5em}#pv .vml:hover{background:var(--acid);color:var(--ink)}
+#pv .vm{position:relative;aspect-ratio:16/9;background:#000}#pv .vm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#pv .ci{position:relative;overflow:hidden;width:100%}
+#pv .ci img{display:block;width:100%;height:auto;max-width:none}
+#pv .media video{aspect-ratio:16/9;background:#000}
+#pv .media .emb{position:relative;aspect-ratio:16/9;background:#26282d;width:min(100%,calc((100vh - 110px)*16/9));margin-inline:auto}
+#pv .media .emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#pv.full.on{display:flex;flex-direction:column}#pv.full .bar{order:0}#pv.full .media{order:1;max-width:none;width:100%;margin:0;padding:0;gap:0}#pv.full .head{order:2}#pv.full .next{order:3}
+#pv.full .media .emb{width:100%;aspect-ratio:auto;height:calc(100vh - 62px);height:calc(100dvh - 62px)}
+#pv .media .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pv .media .vgrid video{aspect-ratio:3/4}
+#pv .media .hero{position:relative;background:#000}#pv .media .hero video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+#pv .hero .snd{position:absolute;right:14px;bottom:14px;background:var(--acid);color:var(--ink);font-weight:900;font-size:13px;text-transform:uppercase;padding:10px 16px;border-radius:99px}#pv .hero .snd span{opacity:.6}
+#pv .media .mos{display:flex;flex-wrap:wrap;gap:6px}#pv .mos .mi{position:relative;overflow:hidden;background:#111;flex:none}#pv .mos .mi video,#pv .mos .mi img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:auto}#pv .mos .mi a{display:block;height:100%}#pv .mos .mi img{transition:transform .5s}#pv .mos .mi a:hover img{transform:scale(1.03)}
+#pv .media .vfree{align-items:start}#pv .media .vfree video{aspect-ratio:auto}
+@media(max-width:700px){#pv .media .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pv .next{display:block;width:100%;background:var(--ink);color:var(--paper);padding:30px 18px 40px;text-align:left}
+#pv .next b{display:block;font-weight:900;font-size:clamp(36px,6vw,96px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+#pv .next:hover{color:var(--acid)}
+@media(max-width:700px){#pv .head{grid-template-columns:minmax(0,1fr)}}
+#full{position:fixed;inset:0;z-index:80;background:#000;display:none;align-items:center;justify-content:center}
+#full.on{display:flex}
+#full video{width:100%;max-height:100%}
+#full button{position:absolute;top:14px;right:14px;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;min-height:40px}
+</style>
+<div id="pv" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="bar"><span class="cap" id="pidx"></span><div class="nav"><button id="pshare" aria-label="Compartilhar projeto">Compartilhar ↗</button><button id="pprev" aria-label="Projeto anterior">← Ant. / Prev</button><button id="pnext2" aria-label="Próximo projeto">Próx. / Next →</button><button id="pclose" aria-label="Fechar">Fechar ✕</button></div></div>
+  <div class="head"><h3 id="ptitle"></h3><dl id="pmeta"></dl></div>
+  <div class="media" id="pmedia"></div>
+  <button class="next" id="pnext"></button>
+</div>
+<div id="full"><video id="fullv" controls playsinline></video><button id="fullx">Fechar ✕</button></div>
+
+<script>
+{
+const CAT={film:['Filme & Motion','Film & Motion','#ff2d1a'],music:['Pôsteres & Música','Posters & Music','#ff3fa0'],editorial:['Editorial','Editorial','#2337ff'],brand:['Marca','Branding','#2bdc4b'],fashion:['Moda','Fashion','#ff2d1a'],art:['Arte autoral','Personal art','#ffd21a']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const cov=s=>`c/${s}.webp`;
+let D=[],cur=-1,filt='all';
+
+// clock
+const ck=()=>{try{$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'}catch(e){}};ck();setInterval(ck,30000);
+
+// marquee
+const mqt=['Emmy Internacional — indicado','New York Festivals Gold','PromaxBDA 2× Gold','Bienal Brasileira de Design 2024','Top 100 capistas 2025','O Auto da Compadecida','Rede Globo','Spotify × Racionais MC\'s'];
+const mqh=mqt.map(t=>`<span>${esc(t)}</span><span>✺</span>`).join('');$('#mq').innerHTML=mqh+mqh;
+
+// fit wordmark
+const fit=el=>{el.style.fontSize='100px';const w=el.scrollWidth;el.style.fontSize=(100*innerWidth*0.985/w)+'px'};
+function fitHero(){const sp=$('#word span'),H=$('#hero').clientHeight;sp.style.transform='none';fit(sp);const fs=parseFloat(sp.style.fontSize);
+  try{const c=document.createElement('canvas').getContext('2d');c.font=`900 ${fs}px Archivo`;try{c.fontStretch='semi-expanded'}catch(e){}c.letterSpacing=(-0.045*fs)+'px';const m=c.measureText('CARAMURÚ');
+  const a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent,fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent;const base=(fs-(fa+fd))/2+fa;const off=base-(a-d)/2-fs/2;
+  const k=(H*0.97)/(a+d);sp.style.transform=`scaleY(${k}) translateY(${-off}px)`}catch(e){sp.style.transform='scaleY(2.2)'}}
+const fitAll=()=>{};
+if(document.fonts)document.fonts.ready.then(fitAll);addEventListener('resize',fitAll);fitAll();
+
+// reel
+const rv=$('#reel');let flashT;
+function flashMode(){
+  rv.style.display='none';const f=$('#flash');f.style.opacity=1;
+  let k=0;
+  const step=()=>{if(D.length)f.src=cov(D[k++%D.length].s)};step();flashT=setInterval(step,170);
+}
+rv.addEventListener('error',()=>{if(D.length)flashMode();else window._flash=1},true);
+rv.src='reel.mp4?v=5';
+rv.play?.().catch(()=>{});
+$('#reelbtn').onclick=()=>openFull('reel.mp4?v=5');
+function openFull(src){const v=$('#fullv');v.src=src;$('#full').classList.add('on');v.play().catch(()=>{});}
+$('#fullx').onclick=()=>{const v=$('#fullv');v.pause();$('#full').classList.remove('on')};
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init();if(window._flash)flashMode()});
+
+function init(){
+  $('#port').src='perfil.webp';
+  // film rows
+  const F=D.filter(p=>p.k==='film'&&(p.v||p.a));
+  $('#filmlist').innerHTML=F.map(p=>`<button class="row" data-s="${esc(p.s)}"><span class="t">${esc(p.t)}${p.a?`<span class="aw">${esc(p.a)}</span>`:''}</span><span class="cap cl">${esc(p.c)}</span><span class="cap" style="text-align:right">${esc(p.y)}</span></button>`).join('');
+  // chips
+  const cats=['all',...Object.keys(CAT)];
+  $('#chips').innerHTML=cats.map(c=>{const n=c==='all'?D.length:D.filter(p=>p.k===c).length;const l=c==='all'?['Tudo','All']:CAT[c];return `<button class="chip" data-c="${c}" aria-pressed="${c==='all'}">${esc(l[0])} <small>${esc(l[1])} · ${n}</small></button>`}).join('');
+  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.c;document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+  $('#vg').onclick=()=>{$('#work').classList.remove('listmode');$('#vg').setAttribute('aria-pressed',true);$('#vl').setAttribute('aria-pressed',false)};
+  $('#vl').onclick=()=>{$('#work').classList.add('listmode');$('#vl').setAttribute('aria-pressed',true);$('#vg').setAttribute('aria-pressed',false)};
+  render();
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.preventDefault();location.hash=b.dataset.s}});
+  addEventListener('hashchange',route);route();
+  // peek
+  const pk=$('#peek'),pv=pk.querySelector('video');
+  $('#filmlist').addEventListener('pointermove',e=>{pk.style.left=e.clientX+'px';pk.style.top=e.clientY+'px'});
+  $('#filmlist').addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(!r)return;const p=D.find(x=>x.s===r.dataset.s);if(p.v){if(!pv.src.includes(`v/${p.v}.mp4`)){pv.src=`v/${p.v}.mp4#t=12`;}pv.play().catch(()=>{})}else{pv.removeAttribute('src');pv.poster=cov(p.s)}pv.poster=cov(p.s);pk.classList.add('on')});
+  $('#filmlist').addEventListener('pointerleave',()=>{pk.classList.remove('on');pv.pause()});
+}
+function render(){
+  const L=D.filter(p=>filt==='all'||p.k===filt);
+  $('#count').textContent=L.length;
+  $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}">${c?`<img src="${cov(p.s)}" loading="lazy" alt="">`:(p.v?`<img src="${cov(p.s)}" loading="lazy" alt="">`:'')}<div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}${p.a?`<span class="awb">★ ${esc(p.ab||p.a)}</span>`:''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
+  $('#list').innerHTML=L.map(p=>`<button class="lr" data-s="${esc(p.s)}"><b>${esc(p.t)}</b><span class="c2">${esc(p.c)}</span><span class="c3">${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</span><span style="text-align:right">${esc(p.y)}</span></button>`).join('');
+}
+function route(){
+  let s=decodeURIComponent(location.hash.slice(1));if(!s&&location.pathname.startsWith('/p/'))s=decodeURIComponent(location.pathname.slice(3));const i=D.findIndex(p=>p.s===s);
+  if(i<0){closeP();return}openP(i);
+}
+function openP(i){
+  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s)}catch(e){}$('#pshare').textContent='Compartilhar ↗';
+  $('#ptitle').textContent=p.t;
+  $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
+  $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
+  $('#pmedia').innerHTML=(p.emb?`<div class="emb"><iframe src="${esc(p.emb)}" title="${esc(p.t)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div><a class="vml" href="${esc(p.emb)}" target="_blank" rel="noopener">↗ Abrir apresentação em tela cheia <span>/ Open full screen</span></a>`:'')+(p.emb?'':(p.vm&&p.ve?`<div class="vm"><iframe src="https://player.vimeo.com/video/${esc(p.vm)}?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.t)}"></iframe></div>`:'')+(p.vm&&!p.ve?`<a class="vml" href="https://vimeo.com/${esc(p.vm)}" target="_blank" rel="noopener">▶ Assistir no Vimeo <span>/ Watch on Vimeo ↗</span></a>`:'')+(p.ve?'':(p.vg?'<div class="vgrid">':'')+(p.vs||(p.v?[p.v]:[])).map((v,j)=>`<video controls playsinline preload="metadata" ${p.vr?'style="aspect-ratio:auto;max-height:85vh;width:auto;max-width:100%;margin-inline:auto;display:block"':''} ${j||p.vg?'':`poster="${cov(p.s)}"`} src="v/${esc(v)}.mp4${p.vg?'#t=0.5':''}"></video>`).join('')+(p.vg?'</div>':''))+(p.vgl?'<div class="vgrid vfree">'+p.vgl.map(v=>`<video controls playsinline muted loop preload="metadata" src="v/${esc(v)}.mp4#t=0.5"></video>`).join('')+'</div>':'')+p.im.map(x=>`<div class="ci" style="aspect-ratio:1280/${x.h};background:${esc(x.c)}"><img src="s/${esc(p.s)}-${x.k}.webp" loading="lazy" alt="${esc(p.t)}" style="transform:translateY(-${(x.y/x.H*100).toFixed(4)}%)"></div>`).join(''));
+  if(p.hero||p.mos){$('#pmedia').innerHTML=(p.hero?`<div class="hero"><video autoplay muted loop playsinline preload="auto" src="v/${esc(p.hero)}.mp4"></video><button class="snd" type="button">♪ Ativar som <span>/ Sound on</span></button></div>`:'')+(p.mos?'<div class="mos">'+p.mos.map(([t,s,w,h])=>`<div class="mi" data-r="${(w/h).toFixed(4)}">${t==='v'?`<video muted loop playsinline autoplay preload="metadata" src="v/${esc(s)}.mp4"></video>`:`<a href="${esc(s)}" target="_blank" rel="noopener"><img src="${esc(s)}" loading="lazy" alt="${esc(p.t)}"></a>`}</div>`).join('')+'</div>':'');const sb=$('#pmedia .snd');if(sb)sb.onclick=()=>{const v=$('#pmedia .hero video');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}sb.innerHTML=v.muted?'♪ Ativar som <span>/ Sound on</span>':'✕ Sem som <span>/ Mute</span>'};requestAnimationFrame(layoutMos);watchVids()}
+  const n=D[(i+1)%D.length];$('#pnext').innerHTML=`<span class="cap" style="opacity:.6">Próximo / Next</span><b>${esc(n.t)} →</b>`;
+  pv.classList.add('on');pv.scrollTop=0;document.body.style.overflow='hidden';
+  document.title=p.t+' — Caramurú Baumgartner';
+}
+
+function layoutMos(){const m=document.querySelector('#pmedia .mos');if(!m)return;const W=m.clientWidth-2,G=6,T=W>1100?330:W>700?240:170;const it=[...m.children];let row=[],sum=0;
+ const flush=(last)=>{if(!row.length)return;let hh=(W-G*(row.length-1))/sum;if(last&&hh>T*1.3)hh=T;row.forEach(e=>{e.style.width=(hh*e._r)+'px';e.style.height=hh+'px'});row=[];sum=0};
+ it.forEach(e=>{e._r=+e.dataset.r;row.push(e);sum+=e._r;if((W-G*(row.length-1))/sum<=T)flush(false)});flush(true)}
+addEventListener('resize',()=>{if(cur>=0)layoutMos()});
+let vio;function watchVids(){if(vio)vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{root:document.getElementById('pv'),rootMargin:'200px'});document.querySelectorAll('#pmedia .mos video,#pmedia .hero video').forEach(v=>vio.observe(v))}
+
+function closeP(){const pv=$('#pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');pv.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';document.title='Caramurú Baumgartner';cur=-1}
+$('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s;try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').textContent='Link copiado ✓'}catch(e){prompt('Link:',url)}};
+const go=d=>{location.hash=D[(cur+d+D.length)%D.length].s};
+$('#pclose').onclick=()=>{history.replaceState(null,'','/');closeP();document.getElementById('work').scrollIntoView({block:'start'})};
+$('#pnext').onclick=()=>go(1);$('#pnext2').onclick=()=>go(1);$('#pprev').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if($('#full').classList.contains('on')){if(e.key==='Escape')$('#fullx').click();return}if(cur<0)return;if(e.key==='Escape')$('#pclose').click();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+}
+</script>
+</body>
+</html>
