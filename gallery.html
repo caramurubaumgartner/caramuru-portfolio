@@ -33,6 +33,7 @@ canvas{display:block;cursor:grab}
 #pad button:active,#pad button.on{background:#2e5a4f;color:#fff}
 #pad .u{grid-column:2}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
 #exit{position:fixed;left:16px;bottom:18px;pointer-events:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1d3a33;text-decoration:none;background:rgba(246,247,244,.82);padding:10px 14px;border:1px solid rgba(29,58,51,.35)}
+#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(29,58,51,.45);display:none;pointer-events:none}#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(46,90,79,.45)}
 #load{position:fixed;left:0;bottom:0;height:2px;background:#7fd3f2;width:0;transition:width .3s}
 </style>
 </head>
@@ -41,6 +42,7 @@ canvas{display:block;cursor:grab}
   <div id="cross"></div>
   <div id="hint">↑↓ andar · ←→ virar · mouse olhar · clique na obra</div>
   <div id="count"></div>
+  <div id="joy"><i></i></div>
   <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
   <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
   <a id="exit" href="/" target="_top">← Sair / Exit</a>
