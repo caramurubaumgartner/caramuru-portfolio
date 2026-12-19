@@ -67,7 +67,8 @@ const C = 4, WH = 3.1, ROWS = MAP.length, COLS = MAP[0].length;
 const wall = (x, z) => x < 0 || z < 0 || x >= COLS || z >= ROWS || MAP[z][x] === '#';
 
 // ---------- renderer ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (e) { document.querySelector('#start p').innerHTML = 'Seu navegador está com o 3D (WebGL) desativado. Ative a aceleração de hardware ou abra em outro navegador.<br><span style="opacity:.6">WebGL is disabled in this browser.</span>'; document.querySelector('#start .go').outerHTML = '<a class="go" href="/" style="display:inline-block;background:#2bdc4b;color:#0b0b0b;font-family:RL Aqva,sans-serif;font-size:22px;padding:14px 26px;border-radius:99px;text-decoration:none">← Voltar ao site</a>'; throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
