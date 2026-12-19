@@ -9,34 +9,42 @@
 <meta property="og:image" content="https://caramuru.art.br/og.jpg?v=3">
 <link rel="icon" href="/favicon.ico">
 <style>
-@font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900}
-html,body{margin:0;height:100%;background:#0b0b0b;overflow:hidden;font-family:Archivo,system-ui,sans-serif;color:#f1ede4;-webkit-user-select:none;user-select:none;touch-action:none}
-canvas{display:block}
+html,body{margin:0;height:100%;background:#0d1b22;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#e9f1f2;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block;cursor:grab}
 #ui{position:fixed;inset:0;pointer-events:none}
-#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,rgba(40,34,10,.55),rgba(0,0,0,.85));pointer-events:auto;cursor:pointer;text-align:center;padding:20px}
-#start h1{font-family:"RL Aqva",sans-serif;font-size:clamp(40px,8vw,120px);line-height:.86;margin:0;color:#f3e7a0;letter-spacing:-.01em;text-shadow:0 0 30px rgba(255,230,120,.35)}
-#start p{margin:0;font-size:14px;font-weight:700;text-transform:uppercase;opacity:.8;max-width:46ch;line-height:1.5}
-#start b.go{display:inline-block;background:#2bdc4b;color:#0b0b0b;font-family:"RL Aqva",sans-serif;font-size:22px;padding:14px 26px;border-radius:99px;margin-top:6px}
-#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;mix-blend-mode:difference;opacity:.8}
-#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b0b0b;border:2px solid #f3e7a0;border-radius:14px;padding:12px 16px;display:none;align-items:center;gap:16px;pointer-events:auto;max-width:92vw}
-#info .t{font-family:"RL Aqva",sans-serif;font-size:24px;line-height:1}
-#info .c{font-size:12px;opacity:.7;margin-top:4px}
-#info a{background:#2bdc4b;color:#0b0b0b;font-weight:900;font-size:12px;text-transform:uppercase;padding:10px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
-#hint{position:fixed;left:14px;top:12px;font-size:11px;font-weight:800;text-transform:uppercase;opacity:.75;line-height:1.5;text-shadow:0 1px 2px #000}
-#count{position:fixed;right:14px;top:12px;font-size:11px;font-weight:800;text-transform:uppercase;opacity:.75;text-shadow:0 1px 2px #000}
-#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:none;pointer-events:none}
-#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.35)}
-#load{position:fixed;left:0;bottom:0;height:3px;background:#2bdc4b;width:0;transition:width .3s}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at center,#123344 0%,#08141b 75%);pointer-events:auto;cursor:pointer;text-align:center;padding:24px}
+#start:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
+#start .lg{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#7fd3f2;opacity:.85}
+#start h1{font-weight:300;font-size:clamp(34px,6.5vw,86px);letter-spacing:.06em;margin:0;line-height:1.02;color:#d9f2ff;text-shadow:0 0 22px rgba(120,210,255,.45)}
+#start h1 b{font-weight:700}
+#start p{margin:0;font-size:14px;letter-spacing:.04em;opacity:.75;max-width:48ch;line-height:1.55}
+#start .go{display:inline-block;border:1px solid #9fe3ff;color:#d9f2ff;font-size:13px;letter-spacing:.3em;text-transform:uppercase;padding:14px 30px;margin-top:8px;background:rgba(127,211,242,.08)}
+#start:hover .go{background:#d9f2ff;color:#0d1b22}
+#start .k{font-size:12px;opacity:.55;letter-spacing:.06em}
+#cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#123;opacity:.55}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#f6f7f4;color:#14231f;border-top:3px solid #2e5a4f;padding:14px 18px;display:none;align-items:center;gap:18px;pointer-events:auto;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#info .t{font-size:20px;font-weight:700;letter-spacing:.02em}
+#info .c{font-size:12px;opacity:.65;margin-top:4px;letter-spacing:.03em}
+#info a{background:#2e5a4f;color:#fff;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:11px 15px;text-decoration:none;white-space:nowrap}
+#hint{position:fixed;left:16px;top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1d3a33;opacity:.75;line-height:1.6}
+#count{position:fixed;right:16px;top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1d3a33;opacity:.8}
+#pad{position:fixed;right:18px;bottom:18px;display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;pointer-events:auto}
+#pad button{all:unset;display:flex;align-items:center;justify-content:center;background:rgba(246,247,244,.82);color:#1d3a33;font-size:20px;border:1px solid rgba(29,58,51,.35);cursor:pointer;touch-action:none}
+#pad button:active,#pad button.on{background:#2e5a4f;color:#fff}
+#pad .u{grid-column:2}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
+#exit{position:fixed;left:16px;bottom:18px;pointer-events:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1d3a33;text-decoration:none;background:rgba(246,247,244,.82);padding:10px 14px;border:1px solid rgba(29,58,51,.35)}
+#load{position:fixed;left:0;bottom:0;height:2px;background:#7fd3f2;width:0;transition:width .3s}
 </style>
 </head>
 <body>
 <div id="ui">
   <div id="cross"></div>
-  <div id="hint">W/S ou ↑↓ — andar · ←→ ou mouse — virar · A/D — lateral · Shift — correr · clique na obra — detalhes · ESC — sair</div>
+  <div id="hint">↑↓ andar · ←→ virar · mouse olhar · clique na obra</div>
   <div id="count"></div>
-  <div id="joy"><i></i></div>
   <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
-  <div id="start"><h1>GALERIA<br>CARAMURÚ</h1><p>Uma galeria sem fim. Ande pelos corredores amarelos e encontre as obras de arte autoral.<br><span style="opacity:.6">An endless gallery. Walk the yellow halls and find the artworks.</span></p><b class="go">Entrar / Enter</b><p style="font-size:12px;opacity:.7">↑↓ andar · ←→ virar · mouse olhar em volta</p></div>
+  <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
+  <a id="exit" href="/" target="_top">← Sair / Exit</a>
+  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><span class="k">↑↓ andar · ←→ virar · mova o mouse para olhar · celular: arraste</span></div>
   <div id="load"></div>
 </div>
 <script type="module">
@@ -74,8 +82,8 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xb9a858);
-scene.fog = new THREE.Fog(0xb9a858, 6, 30);
+scene.background = new THREE.Color(0xe8ecea);
+scene.fog = new THREE.Fog(0xe8ecea, 7, 34);
 const cam = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.05, 80);
 cam.rotation.order = 'YXZ';
 
@@ -89,22 +97,21 @@ function canvasTex(w, h, draw, rep) {
 }
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const wallTex = canvasTex(512, 512, (g, w, h) => {
-  g.fillStyle = '#d6c56f'; g.fillRect(0, 0, w, h);
-  for (let x = 0; x < w; x += 32) { g.fillStyle = x % 64 ? 'rgba(120,100,20,.10)' : 'rgba(255,245,180,.12)'; g.fillRect(x, 0, 16, h); }
-  g.strokeStyle = 'rgba(110,90,20,.16)'; g.lineWidth = 1.5;
-  for (let y = 24; y < h; y += 64) for (let x = 16; x < w; x += 64) { g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x + 8, y); g.lineTo(x, y + 8); g.lineTo(x - 8, y); g.closePath(); g.stroke(); }
-  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(80,60,0,${rnd() * .06})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
-  const gr = g.createLinearGradient(0, h * .82, 0, h); gr.addColorStop(0, 'rgba(90,70,10,0)'); gr.addColorStop(1, 'rgba(90,70,10,.28)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f3f4f0'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(120,130,125,${rnd() * .035})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  g.fillStyle = 'rgba(150,160,155,.35)'; g.fillRect(w / 2 - 1, 0, 2, h * .93); g.fillRect(0, 0, 2, h * .93);
+  g.fillStyle = '#c9cec9'; g.fillRect(0, h * .93, w, h * .012);
+  g.fillStyle = '#e1e4df'; g.fillRect(0, h * .942, w, h * .058);
 });
 const carpetTex = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#8d7b45'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 9000; i++) { const v = rnd(); g.fillStyle = v > .5 ? `rgba(60,48,15,${v * .25})` : `rgba(190,170,100,${v * .25})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
+  g.fillStyle = '#2f5a4e'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { const v = rnd(); g.fillStyle = v > .5 ? `rgba(15,40,34,${v * .3})` : `rgba(90,140,122,${v * .22})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
 }, [COLS * 2, ROWS * 2]);
 const ceilTex = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#e3dcae'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 2000; i++) { g.fillStyle = `rgba(120,110,60,${rnd() * .12})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
-  g.strokeStyle = '#a89d63'; g.lineWidth = 6; g.strokeRect(0, 0, w, h);
-}, [COLS * C / 2, ROWS * C / 2]);
+  g.fillStyle = '#f2f3ef'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(140,145,140,${rnd() * .12})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
+  g.strokeStyle = '#c8ccc6'; g.lineWidth = 5; g.strokeRect(0, 0, w, h);
+}, [COLS * C / 1.2, ROWS * C / 1.2]);
 
 // ---------- geometry ----------
 const wallMat = new THREE.MeshLambertMaterial({ map: wallTex });
@@ -115,21 +122,21 @@ for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
   if (MAP[z][x] === '#') { m4.makeTranslation(x * C, WH / 2, z * C); wallMesh.setMatrixAt(wi++, m4); }
   if (MAP[z][x] === 'S') start = [x, z];
 }
-wallTex.repeat.set(2.4, 1.8);
+wallTex.repeat.set(1.4, 1);
 scene.add(wallMesh);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshLambertMaterial({ map: carpetTex }));
 floor.rotation.x = -Math.PI / 2; floor.position.set((COLS - 1) * C / 2, 0, (ROWS - 1) * C / 2); scene.add(floor);
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshBasicMaterial({ map: ceilTex, color: 0xd8d0a0 }));
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshBasicMaterial({ map: ceilTex, color: 0xf4f6f2 }));
 ceil.rotation.x = Math.PI / 2; ceil.position.set((COLS - 1) * C / 2, WH, (ROWS - 1) * C / 2); scene.add(ceil);
 // fluorescent panels
-const panelGeo = new THREE.PlaneGeometry(1.2, .6);
+const panelGeo = new THREE.PlaneGeometry(1.15, 1.15);
 const panels = [];
-for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) if (!wall(x, z) && (x + z) % 2 === 0) {
-  const m = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xfffbe0 }));
+for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) if (!wall(x, z)) {
+  const m = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }));
   m.rotation.x = Math.PI / 2; m.position.set(x * C, WH - .01, z * C); scene.add(m); panels.push(m);
 }
-scene.add(new THREE.HemisphereLight(0xfff6cc, 0x6b5a25, 1.25));
-scene.add(new THREE.AmbientLight(0xfff2b0, .55));
+scene.add(new THREE.HemisphereLight(0xf4fbff, 0x2f5a4e, 1.5));
+scene.add(new THREE.AmbientLight(0xffffff, .55));
 
 // ---------- artworks ----------
 const slots = [];
@@ -148,9 +155,9 @@ const artMeshes = []; let loaded = 0;
 const loadBar = document.getElementById('load');
 function label(a) {
   return canvasTex(512, 128, (g, w, h) => {
-    g.fillStyle = '#f4efe2'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#0b0b0b'; g.font = '900 44px "RL Aqva", Archivo, sans-serif'; g.fillText(a.t.toUpperCase().slice(0, 22), 22, 58);
-    g.font = '700 22px Archivo, sans-serif'; g.globalAlpha = .7; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(' · '), 22, 98);
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#2e5a4f'; g.fillRect(0, 0, 8, h);
+    g.fillStyle = '#14231f'; g.font = '700 40px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillText(a.t.toUpperCase().slice(0, 22), 22, 58);
+    g.font = '400 22px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .7; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(' · '), 22, 98);
   });
 }
 await document.fonts.load('900 40px "RL Aqva"').catch(() => {});
@@ -158,9 +165,9 @@ chosen.forEach((s, i) => {
   const a = ARTS[i]; const r = a.w / a.h;
   let h = 1.55, w = h * r; if (w > 2.6) { w = 2.6; h = w / r; }
   const grp = new THREE.Group();
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), new THREE.MeshLambertMaterial({ color: 0x14110a }));
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), new THREE.MeshLambertMaterial({ color: 0xb9bdb8 }));
   grp.add(frame);
-  const mat = new THREE.MeshBasicMaterial({ color: 0x2a2614 });
+  const mat = new THREE.MeshBasicMaterial({ color: 0xd8dbd6 });
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); pic.position.z = .032; grp.add(pic);
   const lab = new THREE.Mesh(new THREE.PlaneGeometry(.56, .14), new THREE.MeshBasicMaterial({ map: label(a) }));
   lab.position.set(w / 2 + .42, -h / 2 + .1, .01); grp.add(lab);
@@ -177,11 +184,14 @@ for (const [dx, dz, yaw] of [[0, 1, Math.PI], [0, -1, 0], [1, 0, -Math.PI / 2], 
 let yaw = cam.rotation.y, pitch = 0; const keys = {}; let active = false;
 const startEl = document.getElementById('start'), info = document.getElementById('info');
 const cnt = document.getElementById('count'); const seen = new Set(); const upd = () => cnt.textContent = `Obras vistas ${seen.size} / ${ARTS.length}`; upd();
-function enter() { startEl.style.display = 'none'; active = true; if (!touch) renderer.domElement.requestPointerLock?.(); }
+function enter() { startEl.style.display = 'none'; active = true; document.getElementById('pad').style.display = 'grid'; try { const p = renderer.domElement.requestPointerLock?.(); p && p.catch && p.catch(() => {}); } catch (e) {} }
+const padK = {};
+document.querySelectorAll('#pad button').forEach(b => { const k = b.dataset.k; const on = e => { e.preventDefault(); padK[k] = 1; b.classList.add('on'); }; const off = () => { padK[k] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
+addEventListener('keydown', e => { if (e.code === 'Escape') document.exitPointerLock?.(); if (e.code.startsWith('Arrow')) e.preventDefault(); });
 startEl.addEventListener('click', enter);
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !touch) { active = false; startEl.style.display = 'flex'; } });
+
 let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
-addEventListener('mousemove', e => { if (document.pointerLockElement || (drag && active && !touch)) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
+addEventListener('mousemove', e => { if (active && !touch) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
 addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
 const ray = new THREE.Raycaster(); ray.far = 6;
 function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes)[0]; return h && h.object.userData; }
@@ -219,7 +229,8 @@ function tick() {
   if (active) {
     if (keys.KeyW || keys.ArrowUp) f++; if (keys.KeyS || keys.ArrowDown) f--;
     if (keys.KeyD) s++; if (keys.KeyA) s--;
-    if (keys.ArrowLeft || keys.KeyQ) yaw += 2.2 * dt; if (keys.ArrowRight || keys.KeyE) yaw -= 2.2 * dt;
+    if (keys.ArrowLeft || keys.KeyQ || padK.tl) yaw += 2.2 * dt; if (keys.ArrowRight || keys.KeyE || padK.tr) yaw -= 2.2 * dt;
+    if (padK.f) f++; if (padK.b) f--;
     f -= mv.dy || 0; s += mv.dx || 0;
   }
   const sp = (keys.ShiftLeft ? 5.5 : 3.2) * dt;
@@ -229,7 +240,7 @@ function tick() {
   if (!blocked(cam.position.x, nz)) cam.position.z = nz;
   cam.position.y = 1.65 + ((f || s) ? Math.sin(t * 9) * .025 : 0);
   // flicker a few panels
-  panels.forEach((p, i) => { if (i % 7 === 3) p.material.color.setScalar(Math.sin(t * 23 + i) > .92 ? .55 : 1); });
+  panels.forEach((p, i) => { if (i % 13 === 5) p.material.color.setScalar(Math.sin(t * 23 + i) > .92 ? .55 : 1); });
   // mark seen
   const a = pick(0, 0); if (a && !seen.has(a.s)) { seen.add(a.s); upd(); }
   renderer.render(scene, cam); requestAnimationFrame(tick);
