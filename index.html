@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caramurú Baumgartner</title>
 <meta name="description" content="Diretor Criativo & Head of Art, ilustrador e especialista em motion e IA. Aberturas premiadas para a TV Globo (Emmy Internacional, New York Festivals, PromaxBDA), pôsteres, livros, marcas e moda.">
@@ -301,7 +302,7 @@ img,video{display:block;max-width:100%}
 #full button{position:absolute;top:14px;right:14px;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;min-height:40px}
 </style>
 <div id="pv" role="dialog" aria-modal="true" aria-labelledby="ptitle">
-  <div class="bar"><span class="cap" id="pidx"></span><div class="nav"><button id="pprev" aria-label="Projeto anterior">← Ant. / Prev</button><button id="pnext2" aria-label="Próximo projeto">Próx. / Next →</button><button id="pclose" aria-label="Fechar">Fechar ✕</button></div></div>
+  <div class="bar"><span class="cap" id="pidx"></span><div class="nav"><button id="pshare" aria-label="Compartilhar projeto">Compartilhar ↗</button><button id="pprev" aria-label="Projeto anterior">← Ant. / Prev</button><button id="pnext2" aria-label="Próximo projeto">Próx. / Next →</button><button id="pclose" aria-label="Fechar">Fechar ✕</button></div></div>
   <div class="head"><h3 id="ptitle"></h3><dl id="pmeta"></dl></div>
   <div class="media" id="pmedia"></div>
   <button class="next" id="pnext"></button>
@@ -376,11 +377,11 @@ function render(){
   $('#list').innerHTML=L.map(p=>`<button class="lr" data-s="${esc(p.s)}"><b>${esc(p.t)}</b><span class="c2">${esc(p.c)}</span><span class="c3">${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</span><span style="text-align:right">${esc(p.y)}</span></button>`).join('');
 }
 function route(){
-  const s=decodeURIComponent(location.hash.slice(1));const i=D.findIndex(p=>p.s===s);
+  let s=decodeURIComponent(location.hash.slice(1));if(!s&&location.pathname.startsWith('/p/'))s=decodeURIComponent(location.pathname.slice(3));const i=D.findIndex(p=>p.s===s);
   if(i<0){closeP();return}openP(i);
 }
 function openP(i){
-  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);
+  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s)}catch(e){}$('#pshare').textContent='Compartilhar ↗';
   $('#ptitle').textContent=p.t;
   $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
   $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
@@ -398,8 +399,9 @@ addEventListener('resize',()=>{if(cur>=0)layoutMos()});
 let vio;function watchVids(){if(vio)vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{root:document.getElementById('pv'),rootMargin:'200px'});document.querySelectorAll('#pmedia .mos video,#pmedia .hero video').forEach(v=>vio.observe(v))}
 
 function closeP(){const pv=$('#pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');pv.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';document.title='Caramurú Baumgartner';cur=-1}
+$('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s;try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').textContent='Link copiado ✓'}catch(e){prompt('Link:',url)}};
 const go=d=>{location.hash=D[(cur+d+D.length)%D.length].s};
-$('#pclose').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);closeP();document.getElementById('work').scrollIntoView({block:'start'})};
+$('#pclose').onclick=()=>{history.replaceState(null,'','/');closeP();document.getElementById('work').scrollIntoView({block:'start'})};
 $('#pnext').onclick=()=>go(1);$('#pnext2').onclick=()=>go(1);$('#pprev').onclick=()=>go(-1);
 addEventListener('keydown',e=>{if($('#full').classList.contains('on')){if(e.key==='Escape')$('#fullx').click();return}if(cur<0)return;if(e.key==='Escape')$('#pclose').click();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 }
