@@ -335,6 +335,8 @@ img,video{display:block;max-width:100%}
 #pv .ci{position:relative;overflow:hidden;width:100%}
 #pv .ci img{display:block;width:100%;height:auto;max-width:none}
 #pv .media video{aspect-ratio:16/9;background:#000}
+#pv .media .emb{position:relative;aspect-ratio:16/9;background:#26282d}
+#pv .media .emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #pv .media .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #pv .media .vgrid video{aspect-ratio:3/4}
 @media(max-width:700px){#pv .media .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -431,7 +433,7 @@ function openP(i){
   $('#ptitle').textContent=p.t;
   $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
   $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
-  $('#pmedia').innerHTML=(p.vm&&p.ve?`<div class="vm"><iframe src="https://player.vimeo.com/video/${esc(p.vm)}?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.t)}"></iframe></div>`:'')+(p.vm&&!p.ve?`<a class="vml" href="https://vimeo.com/${esc(p.vm)}" target="_blank" rel="noopener">▶ Assistir no Vimeo <span>/ Watch on Vimeo ↗</span></a>`:'')+(p.ve?'':(p.vg?'<div class="vgrid">':'')+(p.vs||(p.v?[p.v]:[])).map((v,j)=>`<video controls playsinline preload="metadata" ${j||p.vg?'':`poster="${cov(p.s)}"`} src="v/${esc(v)}.mp4${p.vg?'#t=0.5':''}"></video>`).join('')+(p.vg?'</div>':''))+p.im.map(x=>`<div class="ci" style="aspect-ratio:1280/${x.h};background:${esc(x.c)}"><img src="s/${esc(p.s)}-${x.k}.webp" loading="lazy" alt="${esc(p.t)}" style="transform:translateY(-${(x.y/x.H*100).toFixed(4)}%)"></div>`).join('');
+  $('#pmedia').innerHTML=(p.emb?`<div class="emb"><iframe src="${esc(p.emb)}" title="${esc(p.t)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div><a class="vml" href="${esc(p.emb)}" target="_blank" rel="noopener">↗ Abrir apresentação em tela cheia <span>/ Open full screen</span></a>`:'')+(p.emb?'':(p.vm&&p.ve?`<div class="vm"><iframe src="https://player.vimeo.com/video/${esc(p.vm)}?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.t)}"></iframe></div>`:'')+(p.vm&&!p.ve?`<a class="vml" href="https://vimeo.com/${esc(p.vm)}" target="_blank" rel="noopener">▶ Assistir no Vimeo <span>/ Watch on Vimeo ↗</span></a>`:'')+(p.ve?'':(p.vg?'<div class="vgrid">':'')+(p.vs||(p.v?[p.v]:[])).map((v,j)=>`<video controls playsinline preload="metadata" ${j||p.vg?'':`poster="${cov(p.s)}"`} src="v/${esc(v)}.mp4${p.vg?'#t=0.5':''}"></video>`).join('')+(p.vg?'</div>':''))+p.im.map(x=>`<div class="ci" style="aspect-ratio:1280/${x.h};background:${esc(x.c)}"><img src="s/${esc(p.s)}-${x.k}.webp" loading="lazy" alt="${esc(p.t)}" style="transform:translateY(-${(x.y/x.H*100).toFixed(4)}%)"></div>`).join(''));
   const n=D[(i+1)%D.length];$('#pnext').innerHTML=`<span class="cap" style="opacity:.6">Próximo / Next</span><b>${esc(n.t)} →</b>`;
   pv.classList.add('on');pv.scrollTop=0;document.body.style.overflow='hidden';
   document.title=p.t+' — Caramurú Baumgartner';
