@@ -197,6 +197,7 @@ img,video{display:block;max-width:100%}
 .card .meta{display:flex;justify-content:space-between;gap:10px;padding-top:8px}
 .card .meta b{font-size:15px;font-weight:800;line-height:1.15;text-transform:uppercase;letter-spacing:-.01em}
 .card .meta span{font-size:12px;opacity:.6;text-align:right;flex:none;max-width:45%}
+.card .awb{position:absolute;top:8px;right:8px;background:#ffd400;color:#0b0b0b;font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;text-transform:uppercase;max-width:calc(100% - 90px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .vid{position:absolute;top:8px;left:8px;background:var(--red);color:var(--ink);font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;text-transform:uppercase}
 #list{display:none}
 #list .lr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) 56px;gap:14px;padding:9px 0;border-top:1px solid #333;width:100%;text-align:left;cursor:pointer;align-items:baseline}
@@ -360,7 +361,7 @@ function init(){
 function render(){
   const L=D.filter(p=>filt==='all'||p.k===filt);
   $('#count').textContent=L.length;
-  $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}">${c?`<img src="${cov(p.s)}" loading="lazy" alt="">`:(p.v?`<img src="${cov(p.s)}" loading="lazy" alt="">`:'')}<div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
+  $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}">${c?`<img src="${cov(p.s)}" loading="lazy" alt="">`:(p.v?`<img src="${cov(p.s)}" loading="lazy" alt="">`:'')}<div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}${p.a?`<span class="awb">★ ${esc(p.ab||p.a)}</span>`:''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
   $('#list').innerHTML=L.map(p=>`<button class="lr" data-s="${esc(p.s)}"><b>${esc(p.t)}</b><span class="c2">${esc(p.c)}</span><span class="c3">${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</span><span style="text-align:right">${esc(p.y)}</span></button>`).join('');
 }
 function route(){
