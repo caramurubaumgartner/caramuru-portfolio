@@ -91,7 +91,7 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const wallTex = canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#d6c56f'; g.fillRect(0, 0, w, h);
   for (let x = 0; x < w; x += 32) { g.fillStyle = x % 64 ? 'rgba(120,100,20,.10)' : 'rgba(255,245,180,.12)'; g.fillRect(x, 0, 16, h); }
-  g.strokeStyle = 'rgba(110,90,20,.25)'; g.lineWidth = 2;
+  g.strokeStyle = 'rgba(110,90,20,.16)'; g.lineWidth = 1.5;
   for (let y = 24; y < h; y += 64) for (let x = 16; x < w; x += 64) { g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x + 8, y); g.lineTo(x, y + 8); g.lineTo(x - 8, y); g.closePath(); g.stroke(); }
   for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(80,60,0,${rnd() * .06})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
   const gr = g.createLinearGradient(0, h * .82, 0, h); gr.addColorStop(0, 'rgba(90,70,10,0)'); gr.addColorStop(1, 'rgba(90,70,10,.28)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -115,11 +115,11 @@ for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
   if (MAP[z][x] === '#') { m4.makeTranslation(x * C, WH / 2, z * C); wallMesh.setMatrixAt(wi++, m4); }
   if (MAP[z][x] === 'S') start = [x, z];
 }
-wallTex.repeat.set(1.3, 1);
+wallTex.repeat.set(2.4, 1.8);
 scene.add(wallMesh);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshLambertMaterial({ map: carpetTex }));
 floor.rotation.x = -Math.PI / 2; floor.position.set((COLS - 1) * C / 2, 0, (ROWS - 1) * C / 2); scene.add(floor);
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshLambertMaterial({ map: ceilTex }));
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshBasicMaterial({ map: ceilTex, color: 0xd8d0a0 }));
 ceil.rotation.x = Math.PI / 2; ceil.position.set((COLS - 1) * C / 2, WH, (ROWS - 1) * C / 2); scene.add(ceil);
 // fluorescent panels
 const panelGeo = new THREE.PlaneGeometry(1.2, .6);
@@ -233,6 +233,7 @@ function tick() {
   renderer.render(scene, cam); requestAnimationFrame(tick);
 }
 tick();
+window.__dbg={cam,chosen,C,setYaw:v=>yaw=v,setPitch:v=>pitch=v};
 </script>
 </body>
 </html>
