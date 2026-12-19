@@ -338,9 +338,9 @@ function flashMode(){
   const step=()=>{if(D.length)f.src=cov(D[k++%D.length].s)};step();flashT=setInterval(step,170);
 }
 rv.addEventListener('error',()=>{if(D.length)flashMode();else window._flash=1},true);
-rv.src='reel.mp4?v=4';
+rv.src='reel.mp4?v=5';
 rv.play?.().catch(()=>{});
-$('#reelbtn').onclick=()=>openFull('reel.mp4?v=4');
+$('#reelbtn').onclick=()=>openFull('reel.mp4?v=5');
 function openFull(src){const v=$('#fullv');v.src=src;$('#full').classList.add('on');v.play().catch(()=>{});}
 $('#fullx').onclick=()=>{const v=$('#fullv');v.pause();$('#full').classList.remove('on')};
 
