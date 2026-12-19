@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caramurú Baumgartner</title>
+<meta name="claude:search" content="Bilingual portfolio site of a Brazilian creative director and illustrator. It opens with a full-screen video reel under a giant wordmark, then awards, a bio in Portuguese and English, and an index of over a hundred projects that open into image and video galleries. Bold flat colour bands in acid green, red and magenta on black, like an art studio or illustrator portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#f1ede4;--acid:#2bdc4b;--red:#ff2d1a;--mag:#ff3fa0;--blue:#2337ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--ink);color:var(--paper);font:15px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+.cap{font-size:11px;line-height:1.25;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.pt{opacity:1}.en{opacity:.55}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding:14px 18px;mix-blend-mode:difference;color:#fff;pointer-events:none}
+#top>*{pointer-events:auto}
+#top nav{justify-self:end;display:flex;gap:18px;text-align:right}
+#top .mid{text-align:center}
+#top a:hover{color:var(--acid)}
+@media(max-width:700px){#top{grid-template-columns:1fr auto}#top .mid{display:none}#top nav{gap:12px}}
+</style>
+<header id="top">
+  <a href="#" class="cap">Caramurú Baumgartner<br><span style="opacity:.7">Diretor Criativo / Creative Director</span></a>
+  <div class="cap mid">Recife — Brasil<br><span style="opacity:.7" id="clock">&nbsp;</span></div>
+  <nav class="cap"><a href="#work">Trabalhos<br><span style="opacity:.6">Work</span></a><a href="#about">Sobre<br><span style="opacity:.6">About</span></a><a href="#contact">Contato<br><span style="opacity:.6">Contact</span></a></nav>
+</header>
+
+<style>
+#hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#000}
+#hero video,#hero .flash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero .flash{opacity:0}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+#word{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;overflow:visible;pointer-events:none;color:#fff;user-select:none}
+#word span{display:block;font-weight:900;font-stretch:112.5%;line-height:1;letter-spacing:-.05em;white-space:nowrap;font-size:18vw;width:max-content;transform:translateY(.17em)}
+#hero .tag{position:absolute;z-index:3;left:18px;right:18px;top:84px;display:flex;justify-content:space-between;gap:16px;color:#fff}
+#hero .tag p{max-width:34ch}
+#reelbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;border-radius:99px;padding:8px 14px;min-height:40px}
+#reelbtn:hover{background:#fff;color:#000}
+</style>
+<section id="hero" aria-label="Reel">
+  <video id="reel" muted playsinline loop autoplay preload="auto" poster="reel_poster.jpg"></video>
+  <img class="flash" id="flash" alt="">
+  <div class="tag">
+    <p class="cap">Direção criativa, ilustração, motion &amp; IA<br><span style="opacity:.7">Creative direction, illustration, motion &amp; AI</span></p>
+    <button id="reelbtn" class="cap" aria-label="Ver reel em tela cheia">▶ Reel <span style="opacity:.6">/ Play</span></button>
+  </div>
+  <h1 id="word" aria-label="Caramurú"><span>CARAMURÚ</span></h1>
+</section>
+
+<style>
+.marq{background:var(--acid);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.marq div{display:inline-block;padding:12px 0;font-weight:900;font-stretch:100%;font-size:clamp(20px,3.2vw,40px);letter-spacing:-.02em;text-transform:uppercase;animation:mq 38s linear infinite}
+.marq span{margin-inline:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+#about{background:var(--paper);color:var(--ink);padding:56px 18px 64px}
+#about .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 22px;max-width:1600px;margin:auto}
+#about h2{font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:12px;border-top:2px solid var(--ink);padding-top:8px}
+#about p{font-size:14px;margin-bottom:10px}
+#about .en p{color:#55504a}
+#about li{list-style:none;font-size:13px;margin-bottom:9px;line-height:1.3}
+#about li b{display:block;font-weight:800}
+#about li i{font-style:normal;color:var(--red)}
+#about .big{grid-column:1/-1;font-weight:900;font-size:clamp(34px,6.2vw,96px);line-height:.92;letter-spacing:-.04em;margin-bottom:22px}
+#about .big em{font-style:normal;color:var(--red)}
+#about .port{width:100%;aspect-ratio:1;object-fit:cover;background:#f4bcd0;margin-bottom:12px}
+@media(max-width:1100px){#about .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#about .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about">
+  <div class="grid">
+    <p class="big">Aberturas premiadas, pôsteres, livros e marcas — <em>15 anos</em> desenhando cultura brasileira.</p>
+    <div>
+      <h2>Sobre</h2>
+      <p>Sou diretor criativo e artista visual há mais de 15 anos, com trajetória consolidada como designer e ilustrador. Integro inteligência artificial, storytelling visual, motion design e identidade criativa, conectando conceito, narrativa e execução em projetos entre direção audiovisual, design gráfico, arte e tecnologia.</p>
+      <p>Na TV Globo, como diretor de arte, roteirista e ilustrador, liderei a criação de aberturas premiadas de novelas e assinei o conceito da abertura da versão remasterizada de <b>O Auto da Compadecida</b> (2020).</p>
+      <p>Também atuo como educador. Minha obra autoral já passou por exposições no Brasil, Japão, Austrália e Tailândia.</p>
+    </div>
+    <div class="en">
+      <h2>About</h2>
+      <p>Creative director and visual artist for over 15 years, with a solid background as a designer and illustrator. I bring together artificial intelligence, visual storytelling, motion design and creative identity, linking concept, narrative and execution across film direction, graphic design, art and technology.</p>
+      <p>At TV Globo, as art director, scriptwriter and illustrator, I led award-winning telenovela opening titles and created the concept for the opening of the remastered <b>O Auto da Compadecida</b> (2020).</p>
+      <p>I also teach. My personal work has been shown in Brazil, Japan, Australia and Thailand.</p>
+    </div>
+    <div>
+      <h2>Prêmios / Awards</h2>
+      <ul>
+        <li><b>International Emmy Awards 2022</b>Indicado / Nominee — <i>Nos Tempos do Imperador</i></li>
+        <li><b>New York Festivals</b>Gold &amp; Silver — <i>Copa do Brasil</i>, <i>Quanto Mais Vida, Melhor!</i></li>
+        <li><b>PromaxBDA Latin America &amp; Global Excellence</b>2× Gold, 3× Silver, 1× Bronze — <i>O Sétimo Guardião</i>, <i>O Auto da Compadecida</i>, <i>Cara e Coragem</i></li>
+        <li><b>14ª Bienal Brasileira de Design 2024</b>Vencedor / Winner, Motion — <i>10 Segundos para Vencer</i> · Júri / Jury</li>
+        <li><b>Top 100 capistas editoriais do Brasil 2025</b>Editora Selva</li>
+        <li><b>Festival Pixel Show</b>Palestrante / Speaker</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trajetória / Experience</h2>
+      <ul>
+        <li><b>Agência Terruá</b>Atual / Current</li>
+        <li><b>no.id</b>Chief Creative Officer</li>
+        <li><b>TV Globo</b>Diretor de arte, roteirista e ilustrador — aberturas / Art director, opening titles</li>
+        <li><b>Droga5 São Paulo × Spotify</b>Caminhos Racionais — ilustração / illustration</li>
+        <li><b>OIO</b>Agência de ilustração / Illustration agency (representação)</li>
+        <li><b>Universidade Federal de Pernambuco</b>Formação / Education</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Clientes / Clients</h2>
+      <p style="font-size:13px">TV Globo, Globoplay, Spotify, WeTransfer, Wacom, Rolling Stone, Superinteressante, Mundo Estranho, Época Negócios, Runner's World, Intrínseca, Cobogó, Reserva, Flamengo, Botafogo, Jack Daniel's, Beetronics.</p>
+      <img class="port" id="port" alt="Autorretrato ilustrado" loading="lazy" style="background:#5a0a0a">
+    </div>
+  </div>
+</section>
+
+<style>
+#film{background:var(--red);color:var(--ink);padding:56px 0 30px;position:relative}
+#film .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:0 18px 18px}
+#film h2,#work h2{font-weight:900;font-size:clamp(44px,9vw,150px);line-height:.82;letter-spacing:-.05em;text-transform:uppercase}
+#film .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) 60px;gap:16px;align-items:baseline;padding:10px 18px 8px;border-top:2px solid var(--ink);cursor:pointer;width:100%;text-align:left}
+#film .row:last-child{border-bottom:2px solid var(--ink)}
+#film .row .t{font-weight:900;font-size:clamp(26px,4.6vw,72px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+#film .row .aw{display:inline-block;vertical-align:middle;margin-left:10px;font-size:11px;font-weight:800;background:var(--ink);color:var(--acid);padding:4px 8px;border-radius:99px;letter-spacing:0;text-transform:uppercase}
+#film .row:hover{background:var(--ink);color:var(--red)}
+#film .row:hover .aw{background:var(--red);color:var(--ink)}
+#peek{position:fixed;z-index:30;width:min(420px,34vw);aspect-ratio:16/9;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .15s,transform .15s;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#peek video,#peek img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){#film .row{grid-template-columns:minmax(0,1fr) 44px}#film .row .cl{display:none}#peek{display:none}}
+</style>
+<section id="film">
+  <div class="hd"><h2>Aberturas<br><span style="opacity:.55">Opening titles</span></h2><p class="cap" style="max-width:30ch;text-align:right">Motion, direção de arte e ilustração para TV Globo e Globoplay<br><span style="opacity:.6">Motion, art direction &amp; illustration for TV Globo and Globoplay</span></p></div>
+  <div id="filmlist"></div>
+</section>
+<div id="peek"><video muted playsinline loop preload="none"></video></div>
+
+<style>
+#work{background:var(--ink);padding:56px 18px 80px}
+#work .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+#work h2{color:var(--acid)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--paper);border-radius:99px;padding:8px 14px;min-height:40px;font-size:12px;font-weight:800;text-transform:uppercase}
+.chip small{opacity:.55;font-weight:600}
+.chip[aria-pressed=true]{background:var(--acid);border-color:var(--acid);color:var(--ink)}
+.chip:hover{border-color:var(--acid)}
+#view{display:flex;gap:8px}
+#grid{columns:4 250px;column-gap:14px}
+.card{break-inside:avoid;margin-bottom:22px;display:block;width:100%;text-align:left;cursor:pointer}
+.card .im{position:relative;overflow:hidden;background:#222}
+.card img{width:100%;height:auto;min-height:60px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card .ov{position:absolute;inset:0;background:var(--h,var(--acid));mix-blend-mode:multiply;opacity:0;transition:opacity .2s}
+.card:hover .ov{opacity:.85}
+.card .meta{display:flex;justify-content:space-between;gap:10px;padding-top:8px}
+.card .meta b{font-size:15px;font-weight:800;line-height:1.15;text-transform:uppercase;letter-spacing:-.01em}
+.card .meta span{font-size:12px;opacity:.6;text-align:right;flex:none;max-width:45%}
+.card .vid{position:absolute;top:8px;left:8px;background:var(--red);color:var(--ink);font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;text-transform:uppercase}
+#list{display:none}
+#list .lr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr) 56px;gap:14px;padding:9px 0;border-top:1px solid #333;width:100%;text-align:left;cursor:pointer;align-items:baseline}
+#list .lr b{font-weight:800;text-transform:uppercase}
+#list .lr span{opacity:.65;font-size:13px}
+#list .lr:hover{color:var(--acid)}
+#list .lr:hover span{opacity:1}
+#work.listmode #grid{display:none}#work.listmode #list{display:block}
+@media(max-width:600px){#list .lr{grid-template-columns:minmax(0,1fr) 46px}#list .lr .c2,#list .lr .c3{display:none}}
+</style>
+<section id="work">
+  <div class="hd">
+    <h2>Trabalhos<br><span style="opacity:.5">Work</span> <sup class="cap" id="count" style="font-size:14px;letter-spacing:0;vertical-align:top"></sup></h2>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+      <div id="view" role="group" aria-label="Visualização"><button class="chip" id="vg" aria-pressed="true">Grade <small>Grid</small></button><button class="chip" id="vl" aria-pressed="false">Lista <small>List</small></button></div>
+    </div>
+  </div>
+  <div id="grid"></div>
+  <div id="list"></div>
+</section>
+
+<style>
+#stats{background:var(--mag);color:var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:2px solid var(--ink)}
+#stats div{padding:26px 18px;border-right:2px solid var(--ink)}
+#stats div:last-child{border-right:0}
+#stats b{display:block;font-weight:900;font-size:clamp(48px,8vw,120px);line-height:.85;letter-spacing:-.05em}
+@media(max-width:700px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats div:nth-child(2){border-right:0}#stats div:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+</style>
+<section id="stats" aria-label="Números">
+  <div><b>15+</b><span class="cap">Anos / Years</span></div>
+  <div><b>6</b><span class="cap">Prêmios Promax / Promax awards</span></div>
+  <div><b>1</b><span class="cap">Indicação ao Emmy / Emmy nomination</span></div>
+  <div><b>4</b><span class="cap">Países expostos / Countries exhibited</span></div>
+</section>
+
+<style>
+#contact{background:var(--ink);padding:56px 18px 0;overflow:hidden}
+#contact .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1600px;margin:auto}
+#contact h3{font-size:11px;font-weight:800;text-transform:uppercase;border-top:2px solid var(--paper);padding-top:8px;margin-bottom:10px}
+#contact a{display:block;font-size:clamp(18px,2vw,26px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+#contact a:hover{color:var(--acid)}
+#contact .lead{font-weight:900;font-size:clamp(36px,7vw,110px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:36px;max-width:1600px;margin-inline:auto}
+#contact .lead span{color:var(--acid)}
+#foot{width:max-content;margin-inline:auto;font-weight:900;font-stretch:112%;font-size:18vw;line-height:.78;letter-spacing:-.045em;color:var(--acid);white-space:nowrap;text-align:center;margin-top:48px;transform:translateY(.1em)}
+#contact .copy{display:flex;justify-content:space-between;gap:12px;padding:14px 0 10px;border-top:1px solid #333;margin-top:28px;opacity:.7}
+@media(max-width:800px){#contact .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="contact">
+  <p class="lead">Vamos criar algo <span>ousado</span>.<br><span style="opacity:.45;color:var(--paper)">Let's make something bold.</span></p>
+  <div class="cols">
+    <div><h3>Representação / Agency</h3><a href="mailto:caramurubaumgartner@oio.ag">caramurubaumgartner@oio.ag</a><p class="cap" style="margin-top:8px;opacity:.6">OIO — Agência de Ilustrações</p></div>
+    <div><h3>Social</h3><a href="https://www.instagram.com/caramurubaumgartner" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.behance.net/caramuru" target="_blank" rel="noopener">Behance ↗</a></div>
+    <div><h3>Profissional / Professional</h3><a href="https://www.linkedin.com/in/caramurubaumgartner/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://caramuru.art.br/" target="_blank" rel="noopener">caramuru.art.br ↗</a></div>
+    <div><h3>Base</h3><a>Recife, PE</a><p class="cap" style="margin-top:8px;opacity:.6">Disponível em São Paulo, presencial ou híbrido<br>Available in São Paulo, on-site or hybrid</p></div>
+  </div>
+  <div class="copy cap"><span>© Caramurú Baumgartner, 2026</span><a href="#" style="font-size:11px;display:inline">Topo / Top ↑</a></div>
+  <div id="foot" aria-hidden="true">CARAMURÚ</div>
+</section>
+
+<style>
+#pv{position:fixed;inset:0;z-index:60;background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);visibility:hidden}
+#pv.on{transform:none;visibility:visible}
+#pv .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;background:var(--paper);border-bottom:2px solid var(--ink)}
+#pv .bar .nav{display:flex;gap:8px}
+#pv .bar button{border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:12px;font-weight:800;text-transform:uppercase}
+#pv .bar button:hover{background:var(--ink);color:var(--paper)}
+#pv .bar #pclose{background:var(--ink);color:var(--paper)}
+#pv .head{padding:34px 18px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:end;max-width:1600px;margin:auto}
+#pv h3{font-weight:900;font-size:clamp(42px,8vw,130px);line-height:.85;letter-spacing:-.05em;text-transform:uppercase}
+#pv dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13px}
+#pv dt{font-weight:800;text-transform:uppercase;font-size:11px;padding-top:2px}
+#pv .aw{color:var(--red);font-weight:800}
+#pv .media{display:flex;flex-direction:column;gap:14px;padding:0 18px 40px;max-width:1500px;margin:auto}
+#pv .media video{width:100%;height:auto}
+#pv .ci{position:relative;overflow:hidden;width:100%}
+#pv .ci img{display:block;width:100%;height:auto;max-width:none}
+#pv .media video{aspect-ratio:16/9;background:#000}
+#pv .next{display:block;width:100%;background:var(--ink);color:var(--paper);padding:30px 18px 40px;text-align:left}
+#pv .next b{display:block;font-weight:900;font-size:clamp(36px,6vw,96px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+#pv .next:hover{color:var(--acid)}
+@media(max-width:700px){#pv .head{grid-template-columns:minmax(0,1fr)}}
+#full{position:fixed;inset:0;z-index:80;background:#000;display:none;align-items:center;justify-content:center}
+#full.on{display:flex}
+#full video{width:100%;max-height:100%}
+#full button{position:absolute;top:14px;right:14px;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;min-height:40px}
+</style>
+<div id="pv" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="bar"><span class="cap" id="pidx"></span><div class="nav"><button id="pprev" aria-label="Projeto anterior">← Ant. / Prev</button><button id="pnext2" aria-label="Próximo projeto">Próx. / Next →</button><button id="pclose" aria-label="Fechar">Fechar ✕</button></div></div>
+  <div class="head"><h3 id="ptitle"></h3><dl id="pmeta"></dl></div>
+  <div class="media" id="pmedia"></div>
+  <button class="next" id="pnext"></button>
+</div>
+<div id="full"><video id="fullv" controls playsinline></video><button id="fullx">Fechar ✕</button></div>
+
+<script>
+{
+const CAT={film:['Filme & Motion','Film & Motion','#ff2d1a'],music:['Pôsteres & Música','Posters & Music','#ff3fa0'],editorial:['Editorial','Editorial','#2337ff'],brand:['Marca','Branding','#2bdc4b'],fashion:['Moda','Fashion','#ff2d1a'],art:['Arte autoral','Personal art','#ffd21a']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const cov=s=>`c/${s}.webp`;
+let D=[],cur=-1,filt='all';
+
+// clock
+const ck=()=>{try{$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Recife',hour:'2-digit',minute:'2-digit'})+' BRT'}catch(e){}};ck();setInterval(ck,30000);
+
+// marquee
+const mqt=['Emmy Internacional — indicado','New York Festivals Gold','PromaxBDA 2× Gold','Bienal Brasileira de Design 2024','Top 100 capistas 2025','O Auto da Compadecida','Rede Globo','Spotify × Racionais MC\'s'];
+const mqh=mqt.map(t=>`<span>${esc(t)}</span><span>✺</span>`).join('');$('#mq').innerHTML=mqh+mqh;
+
+// fit wordmark
+const fit=el=>{el.style.fontSize='100px';const w=el.scrollWidth;el.style.fontSize=(100*innerWidth*0.985/w)+'px'};
+function fitHero(){const sp=$('#word span'),H=$('#hero').clientHeight;sp.style.transform='none';fit(sp);const fs=parseFloat(sp.style.fontSize);
+  try{const c=document.createElement('canvas').getContext('2d');c.font=`900 ${fs}px Archivo`;try{c.fontStretch='semi-expanded'}catch(e){}c.letterSpacing=(-0.045*fs)+'px';const m=c.measureText('CARAMURÚ');
+  const a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent,fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent;const base=(fs-(fa+fd))/2+fa;const off=base-(a-d)/2-fs/2;
+  const k=(H*0.97)/(a+d);sp.style.transform=`scaleY(${k}) translateY(${-off}px)`}catch(e){sp.style.transform='scaleY(2.2)'}}
+const fitAll=()=>{fit($('#word span'));fit($('#foot'))};
+if(document.fonts)document.fonts.ready.then(fitAll);addEventListener('resize',fitAll);fitAll();
+
+// reel
+const rv=$('#reel');let flashT;
+function flashMode(){
+  rv.style.display='none';const f=$('#flash');f.style.opacity=1;
+  let k=0;
+  const step=()=>{if(D.length)f.src=cov(D[k++%D.length].s)};step();flashT=setInterval(step,170);
+}
+rv.addEventListener('error',()=>{if(D.length)flashMode();else window._flash=1},true);
+rv.src='reel.mp4';
+rv.play?.().catch(()=>{});
+$('#reelbtn').onclick=()=>openFull('reel.mp4');
+function openFull(src){const v=$('#fullv');v.src=src;$('#full').classList.add('on');v.play().catch(()=>{});}
+$('#fullx').onclick=()=>{const v=$('#fullv');v.pause();$('#full').classList.remove('on')};
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init();if(window._flash)flashMode()});
+
+function init(){
+  $('#port').src=cov('self-portrait');
+  // film rows
+  const F=D.filter(p=>p.k==='film'&&(p.v||p.a));
+  $('#filmlist').innerHTML=F.map(p=>`<button class="row" data-s="${esc(p.s)}"><span class="t">${esc(p.t)}${p.a?`<span class="aw">${esc(p.a)}</span>`:''}</span><span class="cap cl">${esc(p.c)}</span><span class="cap" style="text-align:right">${esc(p.y)}</span></button>`).join('');
+  // chips
+  const cats=['all',...Object.keys(CAT)];
+  $('#chips').innerHTML=cats.map(c=>{const n=c==='all'?D.length:D.filter(p=>p.k===c).length;const l=c==='all'?['Tudo','All']:CAT[c];return `<button class="chip" data-c="${c}" aria-pressed="${c==='all'}">${esc(l[0])} <small>${esc(l[1])} · ${n}</small></button>`}).join('');
+  $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.c;document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+  $('#vg').onclick=()=>{$('#work').classList.remove('listmode');$('#vg').setAttribute('aria-pressed',true);$('#vl').setAttribute('aria-pressed',false)};
+  $('#vl').onclick=()=>{$('#work').classList.add('listmode');$('#vl').setAttribute('aria-pressed',true);$('#vg').setAttribute('aria-pressed',false)};
+  render();
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.preventDefault();location.hash=b.dataset.s}});
+  addEventListener('hashchange',route);route();
+  // peek
+  const pk=$('#peek'),pv=pk.querySelector('video');
+  $('#filmlist').addEventListener('pointermove',e=>{pk.style.left=e.clientX+'px';pk.style.top=e.clientY+'px'});
+  $('#filmlist').addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(!r)return;const p=D.find(x=>x.s===r.dataset.s);if(p.v){if(!pv.src.includes(`v/${p.v}.mp4`)){pv.src=`v/${p.v}.mp4#t=12`;}pv.play().catch(()=>{})}else{pv.removeAttribute('src');pv.poster=cov(p.s)}pv.poster=cov(p.s);pk.classList.add('on')});
+  $('#filmlist').addEventListener('pointerleave',()=>{pk.classList.remove('on');pv.pause()});
+}
+function render(){
+  const L=D.filter(p=>filt==='all'||p.k===filt);
+  $('#count').textContent=L.length;
+  $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}">${c?`<img src="${cov(p.s)}" loading="lazy" alt="">`:(p.v?`<img src="${cov(p.s)}" loading="lazy" alt="">`:'')}<div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
+  $('#list').innerHTML=L.map(p=>`<button class="lr" data-s="${esc(p.s)}"><b>${esc(p.t)}</b><span class="c2">${esc(p.c)}</span><span class="c3">${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</span><span style="text-align:right">${esc(p.y)}</span></button>`).join('');
+}
+function route(){
+  const s=decodeURIComponent(location.hash.slice(1));const i=D.findIndex(p=>p.s===s);
+  if(i<0){closeP();return}openP(i);
+}
+function openP(i){
+  cur=i;const p=D[i];const pv=$('#pv');
+  $('#ptitle').textContent=p.t;
+  $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
+  $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
+  $('#pmedia').innerHTML=(p.v?`<video controls playsinline preload="metadata" poster="${cov(p.s)}" src="v/${esc(p.v)}.mp4"></video>`:'')+p.im.map(x=>`<div class="ci" style="aspect-ratio:1280/${x.h};background:${esc(x.c)}"><img src="s/${esc(p.s)}-${x.k}.webp" loading="lazy" alt="${esc(p.t)}" style="transform:translateY(-${(x.y/x.H*100).toFixed(4)}%)"></div>`).join('');
+  const n=D[(i+1)%D.length];$('#pnext').innerHTML=`<span class="cap" style="opacity:.6">Próximo / Next</span><b>${esc(n.t)} →</b>`;
+  pv.classList.add('on');pv.scrollTop=0;document.body.style.overflow='hidden';
+  document.title=p.t+' — Caramurú Baumgartner';
+}
+function closeP(){const pv=$('#pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');pv.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';document.title='Caramurú Baumgartner';cur=-1}
+const go=d=>{location.hash=D[(cur+d+D.length)%D.length].s};
+$('#pclose').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);closeP();document.getElementById('work').scrollIntoView({block:'start'})};
+$('#pnext').onclick=()=>go(1);$('#pnext2').onclick=()=>go(1);$('#pprev').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if($('#full').classList.contains('on')){if(e.key==='Escape')$('#fullx').click();return}if(cur<0)return;if(e.key==='Escape')$('#pclose').click();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+}
+</script>
+</body>
+</html>
