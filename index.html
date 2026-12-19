@@ -276,6 +276,8 @@ img,video{display:block;max-width:100%}
 #pv .bar .nav{display:flex;gap:8px}
 #pv .bar button{border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:12px;font-weight:800;text-transform:uppercase}
 #pv .bar button:hover{background:var(--ink);color:var(--paper)}
+#pv .bar button{white-space:nowrap}
+@media(max-width:700px){#pv .bar{padding:8px 12px;gap:8px}#pv .bar #pidx{font-size:10px;line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#pv .bar .nav{gap:6px;flex:none}#pv .bar .lg{display:none}#pv .bar button{min-width:40px;min-height:40px;padding:0 12px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}#pv .head{padding:22px 14px 16px}#pv h3{font-size:clamp(34px,11vw,60px);overflow-wrap:anywhere}#pv .media{padding:0 12px 30px}#pv .next{padding:22px 14px 30px}#pv .next b{font-size:clamp(28px,10vw,48px);overflow-wrap:anywhere}#pv .vml{font-size:20px;padding:16px 14px;flex-wrap:wrap}}
 #pv .bar #pclose{background:var(--ink);color:var(--paper)}
 #pv .head{padding:34px 18px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:end;max-width:1600px;margin:auto}
 #pv h3{font-weight:900;font-size:clamp(42px,8vw,130px);line-height:.85;letter-spacing:-.05em;text-transform:uppercase}
@@ -311,7 +313,7 @@ img,video{display:block;max-width:100%}
 #full button{position:absolute;top:14px;right:14px;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800;min-height:40px}
 </style>
 <div id="pv" role="dialog" aria-modal="true" aria-labelledby="ptitle">
-  <div class="bar"><span class="cap" id="pidx"></span><div class="nav"><button id="pshare" aria-label="Compartilhar projeto">Compartilhar ↗</button><button id="pprev" aria-label="Projeto anterior">← Ant. / Prev</button><button id="pnext2" aria-label="Próximo projeto">Próx. / Next →</button><button id="pclose" aria-label="Fechar">Fechar ✕</button></div></div>
+  <div class="bar"><span class="cap" id="pidx"></span><div class="nav"><button id="pshare" aria-label="Compartilhar projeto"><span class="lg">Compartilhar </span>↗</button><button id="pprev" aria-label="Projeto anterior">←<span class="lg"> Ant. / Prev</span></button><button id="pnext2" aria-label="Próximo projeto"><span class="lg">Próx. / Next </span>→</button><button id="pclose" aria-label="Fechar"><span class="lg">Fechar </span>✕</button></div></div>
   <div class="head"><h3 id="ptitle"></h3><dl id="pmeta"></dl></div>
   <div class="media" id="pmedia"></div>
   <button class="next" id="pnext"></button>
@@ -390,7 +392,7 @@ function route(){
   if(i<0){closeP();return}openP(i);
 }
 function openP(i){
-  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s)}catch(e){}$('#pshare').textContent='Compartilhar ↗';
+  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s)}catch(e){}$('#pshare').innerHTML='<span class="lg">Compartilhar </span>↗';
   $('#ptitle').textContent=p.t;
   $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
   $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
@@ -425,7 +427,7 @@ addEventListener('resize',()=>{if(cur>=0)layoutMos()});
 let vio;function watchVids(){if(vio)vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{root:document.getElementById('pv'),rootMargin:'200px'});document.querySelectorAll('#pmedia video').forEach(v=>{v.muted=true;vio.observe(v)})}
 
 function closeP(){const pv=$('#pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');pv.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';document.title='Caramurú Baumgartner';cur=-1}
-$('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s;try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').textContent='Link copiado ✓'}catch(e){prompt('Link:',url)}};
+$('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s;try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').innerHTML='<span class="lg">Link copiado </span>✓'}catch(e){prompt('Link:',url)}};
 const go=d=>{location.hash=D[(cur+d+D.length)%D.length].s};
 $('#pclose').onclick=()=>{history.replaceState(null,'','/');closeP();document.getElementById('work').scrollIntoView({block:'start'})};
 $('#pnext').onclick=()=>go(1);$('#pnext2').onclick=()=>go(1);$('#pprev').onclick=()=>go(-1);
