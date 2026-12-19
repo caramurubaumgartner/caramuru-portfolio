@@ -235,7 +235,7 @@ img,video{display:block;max-width:100%}
 
 <style>
 #contact{background:var(--ink);padding:56px 18px 0;overflow:hidden}
-#contact .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1600px;margin:auto}
+#contact .cols{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:28px;max-width:1600px;margin:auto}
 #contact h3{font-size:11px;font-weight:800;text-transform:uppercase;border-top:2px solid var(--paper);padding-top:8px;margin-bottom:10px}
 #contact a{display:block;font-size:clamp(18px,2vw,26px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
 #contact a:hover{color:var(--acid)}
@@ -243,14 +243,16 @@ img,video{display:block;max-width:100%}
 #contact .lead span{color:var(--acid)}
 #foot{width:max-content;margin-inline:auto;font-weight:900;font-stretch:112%;font-size:18vw;line-height:.78;letter-spacing:-.045em;color:var(--acid);white-space:nowrap;text-align:center;margin-top:48px;transform:translateY(.1em)}
 #contact .copy{display:flex;justify-content:space-between;gap:12px;padding:14px 0 10px;border-top:1px solid #333;margin-top:28px;opacity:.7}
-@media(max-width:800px){#contact .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#contact .mail{font-size:clamp(18px,1.85vw,30px);overflow-wrap:anywhere}
+@media(max-width:1100px){#contact .cols{grid-template-columns:repeat(2,minmax(0,1fr))}#contact .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){#contact .cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="contact">
   <p class="lead">Vamos criar algo <span>ousado</span>.<br><span style="opacity:.45;color:var(--paper)">Let's make something bold.</span></p>
   <div class="cols">
-    <div><h3>E-mail</h3><a href="mailto:caramurubaumgartner@gmail.com">caramurubaumgartner@gmail.com</a><p class="cap" style="margin-top:8px;opacity:.6">Projetos, convites e oportunidades<br>Projects, commissions &amp; opportunities</p></div>
+    <div><h3>E-mail</h3><a class="mail" href="mailto:caramurubaumgartner@gmail.com">caramurubaumgartner@gmail.com</a><p class="cap" style="margin-top:8px;opacity:.6">Projetos, convites e oportunidades<br>Projects, commissions &amp; opportunities</p></div>
     <div><h3>Social</h3><a href="https://www.instagram.com/caramurubaumgartner" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.behance.net/caramuru" target="_blank" rel="noopener">Behance ↗</a></div>
-    <div><h3>Profissional / Professional</h3><a href="https://www.linkedin.com/in/caramurubaumgartner/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://caramuru.art.br/" target="_blank" rel="noopener">caramuru.art.br ↗</a></div>
+    <div><h3>Profissional / Professional</h3><a href="https://www.linkedin.com/in/caramurubaumgartner/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     <div><h3>Base</h3><a>Recife, PE</a><p class="cap" style="margin-top:8px;opacity:.6">Disponível em São Paulo, presencial ou híbrido<br>Available in São Paulo, on-site or hybrid</p></div>
   </div>
   <div class="copy cap"><span>© Caramurú Baumgartner, 2026</span><a href="#" style="font-size:11px;display:inline">Topo / Top ↑</a></div>
