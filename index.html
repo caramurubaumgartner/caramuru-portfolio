@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="preload" href="/fonts/rl-aqva-black.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -40,6 +41,11 @@ img,video{display:block;max-width:100%}
 .pt{opacity:1}.en{opacity:.55}
 :focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style id="aqva">
+@font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900;font-style:normal;font-display:swap}
+#about .big,#film h2,#work h2,#film .row .t,#stats b,#contact .lead,#pv h3,#pv .next b,.card .meta b,.marq div,#pv .vml{font-family:"RL Aqva",Archivo,sans-serif;font-weight:900;font-stretch:normal;letter-spacing:-.01em}
+#film h2,#work h2,#pv h3,#contact .lead{line-height:.86}
 </style>
 </head>
 <body>
