@@ -373,7 +373,7 @@ $('#reelbtn').onclick=()=>openFull('reel.mp4?v=5');
 function openFull(src){const v=$('#fullv');v.src=src;$('#full').classList.add('on');v.play().catch(()=>{});}
 $('#fullx').onclick=()=>{const v=$('#fullv');v.pause();$('#full').classList.remove('on')};
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;init();if(window._flash)flashMode()});
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;init();if(window._flash)flashMode()});
 
 function init(){
   $('#port').src='perfil.webp';
