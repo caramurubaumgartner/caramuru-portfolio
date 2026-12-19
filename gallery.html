@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Galeria — Caramurú Baumgartner</title>
+<meta name="description" content="Galeria virtual de arte autoral de Caramurú Baumgartner, no estilo Backrooms.">
+<meta property="og:title" content="Galeria virtual — Caramurú Baumgartner">
+<meta property="og:image" content="https://caramuru.art.br/og.jpg?v=3">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900}
+html,body{margin:0;height:100%;background:#0b0b0b;overflow:hidden;font-family:Archivo,system-ui,sans-serif;color:#f1ede4;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{display:block}
+#ui{position:fixed;inset:0;pointer-events:none}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,rgba(40,34,10,.55),rgba(0,0,0,.85));pointer-events:auto;cursor:pointer;text-align:center;padding:20px}
+#start h1{font-family:"RL Aqva",sans-serif;font-size:clamp(40px,8vw,120px);line-height:.86;margin:0;color:#f3e7a0;letter-spacing:-.01em;text-shadow:0 0 30px rgba(255,230,120,.35)}
+#start p{margin:0;font-size:14px;font-weight:700;text-transform:uppercase;opacity:.8;max-width:46ch;line-height:1.5}
+#start b.go{display:inline-block;background:#2bdc4b;color:#0b0b0b;font-family:"RL Aqva",sans-serif;font-size:22px;padding:14px 26px;border-radius:99px;margin-top:6px}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;mix-blend-mode:difference;opacity:.8}
+#info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b0b0b;border:2px solid #f3e7a0;border-radius:14px;padding:12px 16px;display:none;align-items:center;gap:16px;pointer-events:auto;max-width:92vw}
+#info .t{font-family:"RL Aqva",sans-serif;font-size:24px;line-height:1}
+#info .c{font-size:12px;opacity:.7;margin-top:4px}
+#info a{background:#2bdc4b;color:#0b0b0b;font-weight:900;font-size:12px;text-transform:uppercase;padding:10px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
+#hint{position:fixed;left:14px;top:12px;font-size:11px;font-weight:800;text-transform:uppercase;opacity:.75;line-height:1.5;text-shadow:0 1px 2px #000}
+#count{position:fixed;right:14px;top:12px;font-size:11px;font-weight:800;text-transform:uppercase;opacity:.75;text-shadow:0 1px 2px #000}
+#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:none;pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.35)}
+#load{position:fixed;left:0;bottom:0;height:3px;background:#2bdc4b;width:0;transition:width .3s}
+</style>
+</head>
+<body>
+<div id="ui">
+  <div id="cross"></div>
+  <div id="hint">W A S D / setas — andar · mouse — olhar · clique na obra — detalhes · ESC — sair</div>
+  <div id="count"></div>
+  <div id="joy"><i></i></div>
+  <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
+  <div id="start"><h1>GALERIA<br>CARAMURÚ</h1><p>Uma galeria sem fim. Ande pelos corredores amarelos e encontre as obras de arte autoral.<br><span style="opacity:.6">An endless gallery. Walk the yellow halls and find the artworks.</span></p><b class="go">Entrar / Enter</b></div>
+  <div id="load"></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const ARTS = await (await fetch('/g/arts.json')).json();
+const touch = matchMedia('(pointer:coarse)').matches;
+if (touch) document.getElementById('hint').textContent = 'Arraste à esquerda — andar · à direita — olhar · toque na obra — detalhes';
+
+// ---------- map ----------
+const MAP = [
+'###############',
+'#.....#.......#',
+'#.###.#.#####.#',
+'#.#.....#...#.#',
+'#.#.###.#.#.#.#',
+'#...#S#...#...#',
+'###.#.#####.###',
+'#.....#.....#.#',
+'#.###...###.#.#',
+'#.#.#.#.#.....#',
+'#.#.###.#.###.#',
+'#.......#...#.#',
+'#.#####.###.#.#',
+'#.......#.....#',
+'###############'];
+const C = 4, WH = 3.1, ROWS = MAP.length, COLS = MAP[0].length;
+const wall = (x, z) => x < 0 || z < 0 || x >= COLS || z >= ROWS || MAP[z][x] === '#';
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xb9a858);
+scene.fog = new THREE.Fog(0xb9a858, 6, 30);
+const cam = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.05, 80);
+cam.rotation.order = 'YXZ';
+
+// ---------- procedural textures ----------
+function canvasTex(w, h, draw, rep) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; if (rep) t.repeat.set(rep[0], rep[1]);
+  t.anisotropy = 8; return t;
+}
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const wallTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#d6c56f'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 32) { g.fillStyle = x % 64 ? 'rgba(120,100,20,.10)' : 'rgba(255,245,180,.12)'; g.fillRect(x, 0, 16, h); }
+  g.strokeStyle = 'rgba(110,90,20,.25)'; g.lineWidth = 2;
+  for (let y = 24; y < h; y += 64) for (let x = 16; x < w; x += 64) { g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x + 8, y); g.lineTo(x, y + 8); g.lineTo(x - 8, y); g.closePath(); g.stroke(); }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(80,60,0,${rnd() * .06})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  const gr = g.createLinearGradient(0, h * .82, 0, h); gr.addColorStop(0, 'rgba(90,70,10,0)'); gr.addColorStop(1, 'rgba(90,70,10,.28)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+const carpetTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#8d7b45'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { const v = rnd(); g.fillStyle = v > .5 ? `rgba(60,48,15,${v * .25})` : `rgba(190,170,100,${v * .25})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
+}, [COLS * 2, ROWS * 2]);
+const ceilTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#e3dcae'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2000; i++) { g.fillStyle = `rgba(120,110,60,${rnd() * .12})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  g.strokeStyle = '#a89d63'; g.lineWidth = 6; g.strokeRect(0, 0, w, h);
+}, [COLS * C / 2, ROWS * C / 2]);
+
+// ---------- geometry ----------
+const wallMat = new THREE.MeshLambertMaterial({ map: wallTex });
+const nWalls = MAP.join('').split('#').length - 1;
+const wallMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(C, WH, C), wallMat, nWalls);
+const m4 = new THREE.Matrix4(); let wi = 0; let start = [1, 1];
+for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
+  if (MAP[z][x] === '#') { m4.makeTranslation(x * C, WH / 2, z * C); wallMesh.setMatrixAt(wi++, m4); }
+  if (MAP[z][x] === 'S') start = [x, z];
+}
+wallTex.repeat.set(1.3, 1);
+scene.add(wallMesh);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshLambertMaterial({ map: carpetTex }));
+floor.rotation.x = -Math.PI / 2; floor.position.set((COLS - 1) * C / 2, 0, (ROWS - 1) * C / 2); scene.add(floor);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(COLS * C, ROWS * C), new THREE.MeshLambertMaterial({ map: ceilTex }));
+ceil.rotation.x = Math.PI / 2; ceil.position.set((COLS - 1) * C / 2, WH, (ROWS - 1) * C / 2); scene.add(ceil);
+// fluorescent panels
+const panelGeo = new THREE.PlaneGeometry(1.2, .6);
+const panels = [];
+for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) if (!wall(x, z) && (x + z) % 2 === 0) {
+  const m = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xfffbe0 }));
+  m.rotation.x = Math.PI / 2; m.position.set(x * C, WH - .01, z * C); scene.add(m); panels.push(m);
+}
+scene.add(new THREE.HemisphereLight(0xfff6cc, 0x6b5a25, 1.25));
+scene.add(new THREE.AmbientLight(0xfff2b0, .55));
+
+// ---------- artworks ----------
+const slots = [];
+for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
+  if (wall(x, z)) continue;
+  for (const [dx, dz, ry] of [[1, 0, -Math.PI / 2], [-1, 0, Math.PI / 2], [0, 1, Math.PI], [0, -1, 0]])
+    if (wall(x + dx, z + dz)) slots.push({ x, z, dx, dz, ry, d: Math.abs(x - start[0]) + Math.abs(z - start[1]) });
+}
+// spread slots: shuffle deterministically, then prefer variety
+seed = 42; slots.sort(() => rnd() - .5);
+const used = new Set(), chosen = [];
+for (const s of slots) { const k = s.x + ',' + s.z; if (used.has(k)) continue; used.add(k); chosen.push(s); if (chosen.length >= ARTS.length) break; }
+chosen.sort((a, b) => a.d - b.d);
+const loader = new THREE.TextureLoader();
+const artMeshes = []; let loaded = 0;
+const loadBar = document.getElementById('load');
+function label(a) {
+  return canvasTex(512, 128, (g, w, h) => {
+    g.fillStyle = '#f4efe2'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#0b0b0b'; g.font = '900 44px "RL Aqva", Archivo, sans-serif'; g.fillText(a.t.toUpperCase().slice(0, 22), 22, 58);
+    g.font = '700 22px Archivo, sans-serif'; g.globalAlpha = .7; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(' · '), 22, 98);
+  });
+}
+await document.fonts.load('900 40px "RL Aqva"').catch(() => {});
+chosen.forEach((s, i) => {
+  const a = ARTS[i]; const r = a.w / a.h;
+  let h = 1.55, w = h * r; if (w > 2.6) { w = 2.6; h = w / r; }
+  const grp = new THREE.Group();
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), new THREE.MeshLambertMaterial({ color: 0x14110a }));
+  grp.add(frame);
+  const mat = new THREE.MeshBasicMaterial({ color: 0x2a2614 });
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); pic.position.z = .032; grp.add(pic);
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(.56, .14), new THREE.MeshBasicMaterial({ map: label(a) }));
+  lab.position.set(w / 2 + .42, -h / 2 + .1, .01); grp.add(lab);
+  const wx = s.x * C + s.dx * (C / 2 - .04), wz = s.z * C + s.dz * (C / 2 - .04);
+  grp.position.set(wx, 1.62, wz); grp.rotation.y = s.ry; scene.add(grp);
+  pic.userData = a; artMeshes.push(pic);
+  loader.load('/g/' + a.s + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; loaded++; loadBar.style.width = (loaded / chosen.length * 100) + '%'; if (loaded === chosen.length) setTimeout(() => loadBar.style.opacity = 0, 600); });
+});
+
+// ---------- controls ----------
+cam.position.set(start[0] * C, 1.65, start[1] * C);
+// face the open direction
+for (const [dx, dz, yaw] of [[0, 1, Math.PI], [0, -1, 0], [1, 0, -Math.PI / 2], [-1, 0, Math.PI / 2]]) if (!wall(start[0] + dx, start[1] + dz)) { cam.rotation.y = yaw; break; }
+let yaw = cam.rotation.y, pitch = 0; const keys = {}; let active = false;
+const startEl = document.getElementById('start'), info = document.getElementById('info');
+const cnt = document.getElementById('count'); const seen = new Set(); const upd = () => cnt.textContent = `Obras vistas ${seen.size} / ${ARTS.length}`; upd();
+function enter() { startEl.style.display = 'none'; active = true; if (!touch) renderer.domElement.requestPointerLock?.(); }
+startEl.addEventListener('click', enter);
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !touch) { active = false; startEl.style.display = 'flex'; } });
+addEventListener('mousemove', e => { if (document.pointerLockElement) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
+addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
+const ray = new THREE.Raycaster(); ray.far = 6;
+function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes)[0]; return h && h.object.userData; }
+function show(a) {
+  if (!a) { info.style.display = 'none'; return; }
+  info.querySelector('.t').textContent = a.t; info.querySelector('.c').textContent = [a.c, a.y].filter(Boolean).join(' · ');
+  info.querySelector('a').href = '/p/' + a.s; info.style.display = 'flex';
+}
+renderer.domElement.addEventListener('click', () => { if (active && !touch) show(pick(0, 0)); });
+// touch: left = move, right = look, tap = pick
+const joy = document.getElementById('joy'), knob = joy.querySelector('i'); let mv = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, lk = { id: null, x: 0, y: 0, t: 0, moved: 0 };
+renderer.domElement.addEventListener('pointerdown', e => {
+  if (!touch || !active) return;
+  if (e.clientX < innerWidth / 2 && mv.id === null) { mv = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; joy.style.display = 'block'; joy.style.left = (e.clientX - 60) + 'px'; joy.style.top = (e.clientY - 60) + 'px'; }
+  else if (lk.id === null) lk = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+});
+addEventListener('pointermove', e => {
+  if (e.pointerId === mv.id) { mv.dx = Math.max(-1, Math.min(1, (e.clientX - mv.x) / 50)); mv.dy = Math.max(-1, Math.min(1, (e.clientY - mv.y) / 50)); knob.style.transform = `translate(${mv.dx * 37}px,${mv.dy * 37}px)`; }
+  if (e.pointerId === lk.id) { const dx = e.clientX - lk.x, dy = e.clientY - lk.y; lk.moved += Math.abs(dx) + Math.abs(dy); yaw -= dx * .005; pitch = Math.max(-1.2, Math.min(1.2, pitch - dy * .005)); lk.x = e.clientX; lk.y = e.clientY; }
+});
+const endP = e => {
+  if (e.pointerId === mv.id) { mv = { id: null, dx: 0, dy: 0 }; joy.style.display = 'none'; knob.style.transform = ''; }
+  if (e.pointerId === lk.id) { if (lk.moved < 10 && performance.now() - lk.t < 350) show(pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1)); lk = { id: null }; }
+};
+addEventListener('pointerup', endP); addEventListener('pointercancel', endP);
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// ---------- loop ----------
+const R = .32; const clk = new THREE.Clock(); const fwd = new THREE.Vector3(), side = new THREE.Vector3();
+function blocked(x, z) { for (const [ox, oz] of [[R, R], [R, -R], [-R, R], [-R, -R]]) if (wall(Math.round((x + ox) / C), Math.round((z + oz) / C))) return true; return false; }
+function tick() {
+  const dt = Math.min(clk.getDelta(), .05), t = clk.elapsedTime;
+  cam.rotation.set(pitch, yaw, 0);
+  let f = 0, s = 0;
+  if (active) {
+    if (keys.KeyW || keys.ArrowUp) f++; if (keys.KeyS || keys.ArrowDown) f--;
+    if (keys.KeyD || keys.ArrowRight) s++; if (keys.KeyA || keys.ArrowLeft) s--;
+    f -= mv.dy || 0; s += mv.dx || 0;
+  }
+  const sp = (keys.ShiftLeft ? 5.5 : 3.2) * dt;
+  fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); side.set(Math.cos(yaw), 0, -Math.sin(yaw));
+  const nx = cam.position.x + (fwd.x * f + side.x * s) * sp, nz = cam.position.z + (fwd.z * f + side.z * s) * sp;
+  if (!blocked(nx, cam.position.z)) cam.position.x = nx;
+  if (!blocked(cam.position.x, nz)) cam.position.z = nz;
+  cam.position.y = 1.65 + ((f || s) ? Math.sin(t * 9) * .025 : 0);
+  // flicker a few panels
+  panels.forEach((p, i) => { if (i % 7 === 3) p.material.color.setScalar(Math.sin(t * 23 + i) > .92 ? .55 : 1); });
+  // mark seen
+  const a = pick(0, 0); if (a && !seen.has(a.s)) { seen.add(a.s); upd(); }
+  renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
