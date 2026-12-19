@@ -32,11 +32,11 @@ canvas{display:block}
 <body>
 <div id="ui">
   <div id="cross"></div>
-  <div id="hint">W A S D / setas — andar · mouse — olhar · clique na obra — detalhes · ESC — sair</div>
+  <div id="hint">W/S ou ↑↓ — andar · ←→ ou mouse — virar · A/D — lateral · Shift — correr · clique na obra — detalhes · ESC — sair</div>
   <div id="count"></div>
   <div id="joy"><i></i></div>
   <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
-  <div id="start"><h1>GALERIA<br>CARAMURÚ</h1><p>Uma galeria sem fim. Ande pelos corredores amarelos e encontre as obras de arte autoral.<br><span style="opacity:.6">An endless gallery. Walk the yellow halls and find the artworks.</span></p><b class="go">Entrar / Enter</b></div>
+  <div id="start"><h1>GALERIA<br>CARAMURÚ</h1><p>Uma galeria sem fim. Ande pelos corredores amarelos e encontre as obras de arte autoral.<br><span style="opacity:.6">An endless gallery. Walk the yellow halls and find the artworks.</span></p><b class="go">Entrar / Enter</b><p style="font-size:12px;opacity:.7">↑↓ andar · ←→ virar · mouse olhar em volta</p></div>
   <div id="load"></div>
 </div>
 <script type="module">
@@ -180,7 +180,8 @@ const cnt = document.getElementById('count'); const seen = new Set(); const upd 
 function enter() { startEl.style.display = 'none'; active = true; if (!touch) renderer.domElement.requestPointerLock?.(); }
 startEl.addEventListener('click', enter);
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !touch) { active = false; startEl.style.display = 'flex'; } });
-addEventListener('mousemove', e => { if (document.pointerLockElement) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
+let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
+addEventListener('mousemove', e => { if (document.pointerLockElement || (drag && active && !touch)) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
 addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
 const ray = new THREE.Raycaster(); ray.far = 6;
 function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes)[0]; return h && h.object.userData; }
@@ -217,7 +218,8 @@ function tick() {
   let f = 0, s = 0;
   if (active) {
     if (keys.KeyW || keys.ArrowUp) f++; if (keys.KeyS || keys.ArrowDown) f--;
-    if (keys.KeyD || keys.ArrowRight) s++; if (keys.KeyA || keys.ArrowLeft) s--;
+    if (keys.KeyD) s++; if (keys.KeyA) s--;
+    if (keys.ArrowLeft || keys.KeyQ) yaw += 2.2 * dt; if (keys.ArrowRight || keys.KeyE) yaw -= 2.2 * dt;
     f -= mv.dy || 0; s += mv.dx || 0;
   }
   const sp = (keys.ShiftLeft ? 5.5 : 3.2) * dt;
