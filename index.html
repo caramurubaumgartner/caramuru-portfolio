@@ -235,47 +235,57 @@ img,video{display:block;max-width:100%}
 </section>
 
 <style>
-#insta{background:var(--paper);color:var(--ink);padding:56px 18px 18px}
-#insta .hd{max-width:1600px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
-#insta h2{font-weight:900;font-size:clamp(34px,6.4vw,104px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
-#insta h2 span{color:var(--mag)}
-#insta .sub{font-size:clamp(15px,1.3vw,19px);font-weight:700;max-width:34ch;margin-top:12px}
-#insta .sub small{display:block;opacity:.55;font-weight:600}
-#insta .fol{display:inline-block;background:var(--ink);color:var(--paper);font-weight:900;text-transform:uppercase;font-size:14px;padding:14px 20px;border-radius:99px;white-space:nowrap}
-#insta .fol:hover{background:var(--mag);color:var(--ink)}
-#insta .g{max-width:1600px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:6px}
-#insta .t{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#222}
-#insta .t.big{grid-column:span 2;grid-row:span 2}
-#insta .t.wide{grid-column:span 2;aspect-ratio:2/1}
-#insta .t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-#insta .t:hover img{transform:scale(1.05)}
-#insta .rk{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--paper);font-weight:900;font-size:12px;padding:3px 8px;border-radius:99px}
-#insta .t.big .rk{font-size:clamp(14px,1.6vw,22px);padding:4px 12px}
-#insta .st{position:absolute;inset:auto 0 0 0;display:flex;gap:14px;align-items:center;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-weight:900;font-size:clamp(13px,1.2vw,17px);opacity:0;transform:translateY(6px);transition:.25s}
-#insta .st i{font-style:normal;opacity:.85;font-weight:700}
-#insta .t:hover .st,#insta .t:focus-visible .st{opacity:1;transform:none}
-#insta .t.big .st{opacity:1;transform:none;font-size:clamp(18px,2.2vw,34px)}
-@media(hover:none){#insta .st{opacity:1;transform:none}}
-@media(max-width:700px){#insta .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#insta{background:var(--ink);color:var(--paper);padding:64px 18px;border-top:2px solid var(--paper)}
+#insta .lab{max-width:935px;margin:0 auto 18px;display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+#insta .lab span{opacity:.5}
+#insta .ig{max-width:935px;margin:auto;background:#000;border:1px solid #262626;font-family:inherit}
+#insta .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #262626;font-weight:800;font-size:15px}
+#insta .bar i{font-style:normal;display:flex;gap:16px;opacity:.9}
+#insta .vf{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-left:4px}
+#insta .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,6vw,80px);align-items:center;padding:clamp(20px,4vw,40px) clamp(16px,5vw,60px) 26px}
+#insta .av{width:clamp(84px,14vw,150px);aspect-ratio:1;border-radius:50%;padding:4px;background:var(--acid)}
+#insta .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #000;display:block}
+#insta .h1{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:16px}
+#insta .h1 b{font-size:20px;font-weight:600}
+#insta .btn{font-size:14px;font-weight:700;padding:7px 16px;border-radius:8px;background:#262626;color:#fff}
+#insta .btn.f{background:var(--acid);color:var(--ink)}
+#insta .btn:hover{filter:brightness(1.15)}
+#insta .nums{display:flex;gap:clamp(16px,3vw,40px);font-size:15px;margin-bottom:14px}
+#insta .nums b{font-weight:800}
+#insta .bio{font-size:14px;line-height:1.45}
+#insta .bio b{font-weight:700}
+#insta .bio span{opacity:.55}
+#insta .bio a{color:#e0f1ff;font-weight:700}
+#insta .tabs{display:flex;justify-content:center;gap:56px;border-top:1px solid #262626;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#insta .tabs span{padding:16px 0;opacity:.45;border-top:1px solid transparent;margin-top:-1px}
+#insta .tabs span.on{opacity:1;border-color:#fff}
+#insta .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#insta .g a{position:relative;aspect-ratio:1;overflow:hidden;background:#111;display:block}
+#insta .g img{width:100%;height:100%;object-fit:cover;display:block}
+#insta .g .rl{position:absolute;top:10px;right:10px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 1px 2px #0008)}
+#insta .ov{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;gap:28px;font-weight:800;font-size:16px;color:#fff;opacity:0;transition:opacity .15s}
+#insta .ov b,#insta .lk{display:flex;align-items:center;gap:7px}
+#insta svg{width:19px;height:19px;flex:none}
+#insta .g a:hover .ov,#insta .g a:focus-visible .ov{opacity:1}
+#insta .lk{position:absolute;left:8px;bottom:8px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000a;display:none}
+#insta .lk svg{width:13px;height:13px}
+@media(hover:none){#insta .lk{display:flex}}
+@media(max-width:600px){#insta .tabs{gap:28px}#insta .nums{font-size:13px}#insta .h1 b{font-size:17px}}
 </style>
 <section id="insta" aria-label="Instagram">
-  <div class="hd">
-    <div><h2>Mais <span>curtidos</span><br>no Instagram</h2><p class="sub">Os 12 posts com mais curtidas no @caramurubaumgartner.<small>The 12 most liked posts on my Instagram.</small></p></div>
-    <a class="fol" href="https://www.instagram.com/caramurubaumgartner/" target="_blank" rel="noopener">Seguir / Follow @caramurubaumgartner ↗</a>
-  </div>
-  <div class="g">
-    <a class="t big" href="https://www.instagram.com/p/CC7E_zFnKta/" target="_blank" rel="noopener"><img src="ig/01.webp" alt="Post do Instagram #1" loading="lazy" width="654" height="814"><span class="rk">01</span><span class="st"><b>♥ 6.093</b><i>💬 106</i></span></a>
-    <a class="t" href="https://www.instagram.com/reel/B7Ej1pBHURL/" target="_blank" rel="noopener"><img src="ig/02.webp" alt="Post do Instagram #2" loading="lazy" width="720" height="404"><span class="rk">02</span><span class="st"><b>♥ 4.966</b><i>💬 135</i></span></a>
-    <a class="t" href="https://www.instagram.com/reel/CRAB3xtlC7r/" target="_blank" rel="noopener"><img src="ig/03.webp" alt="Post do Instagram #3" loading="lazy" width="720" height="720"><span class="rk">03</span><span class="st"><b>♥ 3.136</b><i>💬 17</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/CBvdn6_nQ4i/" target="_blank" rel="noopener"><img src="ig/04.webp" alt="Post do Instagram #4" loading="lazy" width="654" height="814"><span class="rk">04</span><span class="st"><b>♥ 2.937</b><i>💬 82</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/B7RF6SBnwNb/" target="_blank" rel="noopener"><img src="ig/05.webp" alt="Post do Instagram #5" loading="lazy" width="720" height="720"><span class="rk">05</span><span class="st"><b>♥ 2.572</b><i>💬 93</i></span></a>
-    <a class="t" href="https://www.instagram.com/reel/CQj1iY7FE6r/" target="_blank" rel="noopener"><img src="ig/06.webp" alt="Post do Instagram #6" loading="lazy" width="640" height="640"><span class="rk">06</span><span class="st"><b>♥ 2.409</b><i>💬 7</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/CQMi3m3rx0h/" target="_blank" rel="noopener"><img src="ig/07.webp" alt="Post do Instagram #7" loading="lazy" width="654" height="814"><span class="rk">07</span><span class="st"><b>♥ 2.185</b><i>💬 27</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/CPykQGXLcsa/" target="_blank" rel="noopener"><img src="ig/08.webp" alt="Post do Instagram #8" loading="lazy" width="650" height="814"><span class="rk">08</span><span class="st"><b>♥ 2.179</b><i>💬 21</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/CP6ebZYrfSr/" target="_blank" rel="noopener"><img src="ig/09.webp" alt="Post do Instagram #9" loading="lazy" width="650" height="814"><span class="rk">09</span><span class="st"><b>♥ 1.987</b><i>💬 31</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/COjGz3pL3DL/" target="_blank" rel="noopener"><img src="ig/10.webp" alt="Post do Instagram #10" loading="lazy" width="650" height="814"><span class="rk">10</span><span class="st"><b>♥ 1.960</b><i>💬 10</i></span></a>
-    <a class="t" href="https://www.instagram.com/p/CBs8XEmnhxz/" target="_blank" rel="noopener"><img src="ig/11.webp" alt="Post do Instagram #11" loading="lazy" width="720" height="720"><span class="rk">11</span><span class="st"><b>♥ 1.811</b><i>💬 18</i></span></a>
-    <a class="t wide" href="https://www.instagram.com/p/DVwN7OckZlx/" target="_blank" rel="noopener"><img src="ig/12.webp" alt="Post do Instagram #12" loading="lazy" width="1162" height="814"><span class="rk">12</span><span class="st"><b>♥ 1.809</b><i>💬 103</i></span></a>
+  <div class="lab">Instagram — 12 mais curtidos <span>12 most liked posts</span></div>
+  <div class="ig">
+    <div class="bar">caramurubaumgartner<i aria-hidden="true">＋&nbsp;&nbsp;☰</i></div>
+    <div class="hd">
+      <div class="av"><img src="perfil.webp" alt="Caramurú Baumgartner"></div>
+      <div>
+        <div class="h1"><b>caramurubaumgartner<svg class="vf" viewBox="0 0 24 24" aria-label="Verificado"><path d="M12 1l2.6 2.3 3.4-.5 1 3.3 3 1.7-1 3.2 1 3.2-3 1.7-1 3.3-3.4-.5L12 23l-2.6-2.3-3.4.5-1-3.3-3-1.7 1-3.2-1-3.2 3-1.7 1-3.3 3.4.5z" fill="#3897f0"/><path d="M7.5 12.2l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.2"/></svg></b><a class="btn f" href="https://www.instagram.com/caramurubaumgartner/" target="_blank" rel="noopener">Seguir</a><a class="btn" href="https://www.instagram.com/caramurubaumgartner/" target="_blank" rel="noopener">Ver perfil ↗</a></div>
+        <div class="nums"><span><b>417</b> posts</span><span><b>22,1 mil</b> seguidores</span><span><b>3.248</b> seguindo</span></div>
+        <p class="bio"><b>Caramurú Baumgartner</b><br><span>Artista</span><br>✹ Visual Alchemist 🌈✨<br><a href="https://caramuru.art.br">caramuru.art.br</a></p>
+      </div>
+    </div>
+    <div class="tabs"><span class="on">▦ Mais curtidos</span><span>Reels</span><span>Marcados</span></div>
+    <div class="g"><a href="https://www.instagram.com/p/CC7E_zFnKta/" target="_blank" rel="noopener" aria-label="Post 1: 6.093 curtidas"><img src="ig/01.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>6.093</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>106</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>6.093</span></a><a href="https://www.instagram.com/reel/B7Ej1pBHURL/" target="_blank" rel="noopener" aria-label="Post 2: 4.966 curtidas"><img src="ig/02.webp" alt="" loading="lazy"><svg class="rl" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8h19M9 2.5l3 5.5M15 2.5l3 5.5" stroke="currentColor" stroke-width="2"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>4.966</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>135</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>4.966</span></a><a href="https://www.instagram.com/reel/CRAB3xtlC7r/" target="_blank" rel="noopener" aria-label="Post 3: 3.136 curtidas"><img src="ig/03.webp" alt="" loading="lazy"><svg class="rl" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8h19M9 2.5l3 5.5M15 2.5l3 5.5" stroke="currentColor" stroke-width="2"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>3.136</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>17</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>3.136</span></a><a href="https://www.instagram.com/p/CBvdn6_nQ4i/" target="_blank" rel="noopener" aria-label="Post 4: 2.937 curtidas"><img src="ig/04.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.937</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>82</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.937</span></a><a href="https://www.instagram.com/p/B7RF6SBnwNb/" target="_blank" rel="noopener" aria-label="Post 5: 2.572 curtidas"><img src="ig/05.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.572</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>93</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.572</span></a><a href="https://www.instagram.com/reel/CQj1iY7FE6r/" target="_blank" rel="noopener" aria-label="Post 6: 2.409 curtidas"><img src="ig/06.webp" alt="" loading="lazy"><svg class="rl" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8h19M9 2.5l3 5.5M15 2.5l3 5.5" stroke="currentColor" stroke-width="2"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.409</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>7</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.409</span></a><a href="https://www.instagram.com/p/CQMi3m3rx0h/" target="_blank" rel="noopener" aria-label="Post 7: 2.185 curtidas"><img src="ig/07.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.185</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>27</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.185</span></a><a href="https://www.instagram.com/p/CPykQGXLcsa/" target="_blank" rel="noopener" aria-label="Post 8: 2.179 curtidas"><img src="ig/08.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.179</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>21</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>2.179</span></a><a href="https://www.instagram.com/p/CP6ebZYrfSr/" target="_blank" rel="noopener" aria-label="Post 9: 1.987 curtidas"><img src="ig/09.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.987</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>31</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.987</span></a><a href="https://www.instagram.com/p/COjGz3pL3DL/" target="_blank" rel="noopener" aria-label="Post 10: 1.960 curtidas"><img src="ig/10.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.960</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>10</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.960</span></a><a href="https://www.instagram.com/p/CBs8XEmnhxz/" target="_blank" rel="noopener" aria-label="Post 11: 1.811 curtidas"><img src="ig/11.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.811</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>18</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.811</span></a><a href="https://www.instagram.com/p/DVwN7OckZlx/" target="_blank" rel="noopener" aria-label="Post 12: 1.809 curtidas"><img src="ig/12.webp" alt="" loading="lazy"><span class="ov"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.809</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22z" fill="currentColor"/></svg>103</b></span><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.6h2C13.8 6.2 15.3 5 17.4 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>1.809</span></a></div>
   </div>
 </section>
 
@@ -378,9 +388,9 @@ function flashMode(){
   const step=()=>{if(D.length)f.src=cov(D[k++%D.length].s)};step();flashT=setInterval(step,170);
 }
 rv.addEventListener('error',()=>{if(D.length)flashMode();else window._flash=1},true);
-rv.src='reel.mp4';
+rv.src='reel.mp4?v=3';
 rv.play?.().catch(()=>{});
-$('#reelbtn').onclick=()=>openFull('reel.mp4');
+$('#reelbtn').onclick=()=>openFull('reel.mp4?v=3');
 function openFull(src){const v=$('#fullv');v.src=src;$('#full').classList.add('on');v.play().catch(()=>{});}
 $('#fullx').onclick=()=>{const v=$('#fullv');v.pause();$('#full').classList.remove('on')};
 
