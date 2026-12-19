@@ -9,30 +9,32 @@
 <meta property="og:image" content="https://caramuru.art.br/og.jpg?v=3">
 <link rel="icon" href="/favicon.ico">
 <style>
+@font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900;font-display:block}
 html,body{margin:0;height:100%;background:#0d1b22;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#e9f1f2;-webkit-user-select:none;user-select:none;touch-action:none}
 canvas{display:block;cursor:grab}
 #ui{position:fixed;inset:0;pointer-events:none}
 #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at center,#123344 0%,#08141b 75%);pointer-events:auto;cursor:pointer;text-align:center;padding:24px}
 #start:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
 #start .lg{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#7fd3f2;opacity:.85}
-#start h1{font-weight:300;font-size:clamp(34px,6.5vw,86px);letter-spacing:.06em;margin:0;line-height:1.02;color:#d9f2ff;text-shadow:0 0 22px rgba(120,210,255,.45)}
-#start h1 b{font-weight:700}
+#start h1{font-family:"RL Aqva",sans-serif;font-weight:900;font-size:clamp(34px,6.5vw,86px);letter-spacing:.06em;margin:0;line-height:1.02;color:#d9f2ff;text-shadow:0 0 22px rgba(120,210,255,.45)}
+#start h1 b{font-weight:900;color:#9fe3ff}
 #start p{margin:0;font-size:14px;letter-spacing:.04em;opacity:.75;max-width:48ch;line-height:1.55}
 #start .go{display:inline-block;border:1px solid #9fe3ff;color:#d9f2ff;font-size:13px;letter-spacing:.3em;text-transform:uppercase;padding:14px 30px;margin-top:8px;background:rgba(127,211,242,.08)}
 #start:hover .go{background:#d9f2ff;color:#0d1b22}
 #start .k{font-size:12px;opacity:.55;letter-spacing:.06em}
 #cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#123;opacity:.55}
 #info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#f6f7f4;color:#14231f;border-top:3px solid #2e5a4f;padding:14px 18px;display:none;align-items:center;gap:18px;pointer-events:auto;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-#info .t{font-size:20px;font-weight:700;letter-spacing:.02em}
+#info .t{font-family:"RL Aqva",sans-serif;font-size:26px;font-weight:900;line-height:1}
 #info .c{font-size:12px;opacity:.65;margin-top:4px;letter-spacing:.03em}
 #info a{background:#2e5a4f;color:#fff;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:11px 15px;text-decoration:none;white-space:nowrap}
+#hint,#count,#cross{display:none!important}
 #hint{position:fixed;left:16px;top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1d3a33;opacity:.75;line-height:1.6}
 #count{position:fixed;right:16px;top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1d3a33;opacity:.8}
 #pad{position:fixed;right:18px;bottom:18px;display:none;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;pointer-events:auto}
 #pad button{all:unset;display:flex;align-items:center;justify-content:center;background:rgba(246,247,244,.82);color:#1d3a33;font-size:20px;border:1px solid rgba(29,58,51,.35);cursor:pointer;touch-action:none}
 #pad button:active,#pad button.on{background:#2e5a4f;color:#fff}
 #pad .u{grid-column:2}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
-#exit{position:fixed;left:16px;bottom:18px;pointer-events:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1d3a33;text-decoration:none;background:rgba(246,247,244,.82);padding:10px 14px;border:1px solid rgba(29,58,51,.35)}
+#exit{display:none!important;position:fixed;left:16px;bottom:18px;pointer-events:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1d3a33;text-decoration:none;background:rgba(246,247,244,.82);padding:10px 14px;border:1px solid rgba(29,58,51,.35)}
 #joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(29,58,51,.45);display:none;pointer-events:none}#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(46,90,79,.45)}
 #load{position:fixed;left:0;bottom:0;height:2px;background:#7fd3f2;width:0;transition:width .3s}
 </style>
@@ -46,7 +48,7 @@ canvas{display:block;cursor:grab}
   <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
   <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
   <a id="exit" href="/" target="_top">← Sair / Exit</a>
-  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
+  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><a href="/" target="_top" style="pointer-events:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3ff;opacity:.7;position:relative;z-index:2">← Voltar ao site</a><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
   <div id="load"></div>
 </div>
 <script type="module">
@@ -86,8 +88,30 @@ document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe8ecea);
 scene.fog = new THREE.Fog(0xe8ecea, 7, 34);
-const cam = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.05, 80);
+const cam = new THREE.PerspectiveCamera(100, innerWidth / innerHeight, 0.05, 80);
 cam.rotation.order = 'YXZ';
+const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4 }); rt.texture.colorSpace = THREE.SRGBColorSpace;
+const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.texture }, time: { value: 0 }, aspect: { value: innerWidth / innerHeight } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time; uniform float aspect; varying vec2 vUv;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time*37.1) * 43758.5453); }
+  vec2 barrel(vec2 uv, float k){ vec2 c = uv - .5; c.x *= aspect; float r2 = dot(c,c); c *= (1. + k * r2) / (1. + k * .25 * aspect * aspect * .55); c.x /= aspect; return c + .5; }
+  void main(){
+    vec2 c = vUv - .5; float r = length(c);
+    float k = .55;
+    vec2 uR = barrel(vUv, k*1.012), uG = barrel(vUv, k), uB = barrel(vUv, k*.988);
+    vec3 col = vec3(texture2D(tDiffuse, uR).r, texture2D(tDiffuse, uG).g, texture2D(tDiffuse, uB).b);
+    col = pow(col, vec3(1.0/2.2));
+    col *= 1. - .38 * pow(r * 1.35, 2.4);
+    col += (hash(vUv * 900.) - .5) * .075;
+    gl_FragColor = vec4(col, 1.);
+  }` });
+post.toneMapped = false;
+const postScene = new THREE.Scene(); const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
+requestAnimationFrame(()=>{});
+function sizeRT(){ const pr = renderer.getPixelRatio(); rt.setSize(Math.floor(innerWidth * pr), Math.floor(innerHeight * pr)); post.uniforms.aspect.value = innerWidth / innerHeight; }
+sizeRT();
 
 // ---------- procedural textures ----------
 function canvasTex(w, h, draw, rep) {
@@ -155,10 +179,12 @@ chosen.sort((a, b) => a.d - b.d);
 const loader = new THREE.TextureLoader();
 const artMeshes = []; let loaded = 0;
 const loadBar = document.getElementById('load');
+const shadowTex = canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * .3, w / 2, h / 2, w * .52); g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, w, h); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(14, 14, w - 28, h - 28); });
+shadowTex.wrapS = shadowTex.wrapT = THREE.ClampToEdgeWrapping;
 function label(a) {
   return canvasTex(512, 128, (g, w, h) => {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#2e5a4f'; g.fillRect(0, 0, 8, h);
-    g.fillStyle = '#14231f'; g.font = '700 40px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillText(a.t.toUpperCase().slice(0, 22), 22, 58);
+    g.fillStyle = '#14231f'; g.font = '900 44px "RL Aqva", sans-serif'; g.fillText(a.t.toUpperCase().slice(0, 22), 22, 60);
     g.font = '400 22px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .7; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(' · '), 22, 98);
   });
 }
@@ -167,12 +193,16 @@ chosen.forEach((s, i) => {
   const a = ARTS[i]; const r = a.w / a.h;
   let h = 1.55, w = h * r; if (w > 2.6) { w = 2.6; h = w / r; }
   const grp = new THREE.Group();
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + .12, h + .12, .06), new THREE.MeshLambertMaterial({ color: 0xb9bdb8 }));
-  grp.add(frame);
+  const fw = .035, fd = .045, FM = new THREE.MeshLambertMaterial({ color: 0xfbfbf8, emissive: 0x2a2a28 });
+  for (const [bw, bh, bx, by] of [[w + 2 * fw, fw, 0, h / 2 + fw / 2], [w + 2 * fw, fw, 0, -h / 2 - fw / 2], [fw, h, -w / 2 - fw / 2, 0], [fw, h, w / 2 + fw / 2, 0]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, fd), FM); b.position.set(bx, by, fd / 2); grp.add(b);
+  }
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0xffffff })); back.position.z = .006; grp.add(back);
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(w + .3, h + .3), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); sh.position.set(.03, -.05, .002); grp.add(sh);
   const mat = new THREE.MeshBasicMaterial({ color: 0xd8dbd6 });
-  const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); pic.position.z = .032; grp.add(pic);
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(w - .02, h - .02), mat); pic.position.z = .012; grp.add(pic);
   const lab = new THREE.Mesh(new THREE.PlaneGeometry(.56, .14), new THREE.MeshBasicMaterial({ map: label(a) }));
-  lab.position.set(w / 2 + .42, -h / 2 + .1, .01); grp.add(lab);
+  lab.position.set(w / 2 + .44, -h / 2 + .07, .01); grp.add(lab);
   const wx = s.x * C + s.dx * (C / 2 - .04), wz = s.z * C + s.dz * (C / 2 - .04);
   grp.position.set(wx, 1.62, wz); grp.rotation.y = s.ry; scene.add(grp);
   pic.userData = a; artMeshes.push(pic);
@@ -186,10 +216,10 @@ for (const [dx, dz, yaw] of [[0, 1, Math.PI], [0, -1, 0], [1, 0, -Math.PI / 2], 
 let yaw = cam.rotation.y, pitch = 0; const keys = {}; let active = false;
 const startEl = document.getElementById('start'), info = document.getElementById('info');
 const cnt = document.getElementById('count'); const seen = new Set(); const upd = () => cnt.textContent = `Obras vistas ${seen.size} / ${ARTS.length}`; upd();
-function enter() { startEl.style.display = 'none'; active = true; document.getElementById('pad').style.display = 'grid'; try { const p = renderer.domElement.requestPointerLock?.(); p && p.catch && p.catch(() => {}); } catch (e) {} }
+function enter() { startEl.style.display = 'none'; active = true; if (touch) document.getElementById('pad').style.display = 'grid'; try { const p = renderer.domElement.requestPointerLock?.(); p && p.catch && p.catch(() => {}); } catch (e) {} }
 const padK = {};
 document.querySelectorAll('#pad button').forEach(b => { const k = b.dataset.k; const on = e => { e.preventDefault(); padK[k] = 1; b.classList.add('on'); }; const off = () => { padK[k] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
-addEventListener('keydown', e => { if (e.code === 'Escape') document.exitPointerLock?.(); if (e.code.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keydown', e => { if (e.code === 'Escape') { document.exitPointerLock?.(); active = false; startEl.style.display = 'flex'; show(null); } if (e.code.startsWith('Arrow')) e.preventDefault(); });
 startEl.addEventListener('click', enter);
 
 let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
@@ -219,7 +249,7 @@ const endP = e => {
   if (e.pointerId === lk.id) { if (lk.moved < 10 && performance.now() - lk.t < 350) show(pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1)); lk = { id: null }; }
 };
 addEventListener('pointerup', endP); addEventListener('pointercancel', endP);
-addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); sizeRT(); });
 
 // ---------- loop ----------
 const R = .32; const clk = new THREE.Clock(); const fwd = new THREE.Vector3(), side = new THREE.Vector3();
@@ -245,7 +275,7 @@ function tick() {
   panels.forEach((p, i) => { if (i % 13 === 5) p.material.color.setScalar(Math.sin(t * 23 + i) > .92 ? .55 : 1); });
   // mark seen
   const a = pick(0, 0); if (a && !seen.has(a.s)) { seen.add(a.s); upd(); }
-  renderer.render(scene, cam); requestAnimationFrame(tick);
+  post.uniforms.time.value = t; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam); requestAnimationFrame(tick);
 }
 tick();
 window.__dbg={cam,chosen,C,setYaw:v=>yaw=v,setPitch:v=>pitch=v};
