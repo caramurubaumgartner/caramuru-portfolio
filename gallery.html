@@ -53,7 +53,10 @@ canvas{display:block;cursor:grab}
 #pad button{all:unset;display:flex;align-items:center;justify-content:center;background:rgba(246,247,244,.82);color:#1d3a33;font-size:20px;border:1px solid rgba(29,58,51,.35);cursor:pointer;touch-action:none}
 #pad button:active,#pad button.on{background:#2e5a4f;color:#fff}
 #pad .u{grid-column:2}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
-#exit{display:none!important;position:fixed;left:16px;bottom:18px;pointer-events:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1d3a33;text-decoration:none;background:rgba(246,247,244,.82);padding:10px 14px;border:1px solid rgba(29,58,51,.35)}
+#exit{position:fixed;left:16px;top:16px;z-index:6;display:none;pointer-events:auto;align-items:center;gap:14px;padding:8px 12px 7px;border:1px solid rgba(21,26,24,.55);border-radius:12px;color:#151a18;text-decoration:none;font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:color .2s,border-color .2s}
+#exit span{font-weight:300;opacity:.55;letter-spacing:.08em}
+#exit:hover{color:#e8251a;border-color:#e8251a}
+body.in #exit{display:inline-flex}
 #joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(29,58,51,.45);display:none;pointer-events:none}#joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(46,90,79,.45)}
 #load{position:fixed;left:0;bottom:0;height:2px;background:#7fd3f2;width:0;transition:width .3s}
 </style>
@@ -66,7 +69,7 @@ canvas{display:block;cursor:grab}
   <div id="joy"><i></i></div>
   <div id="info"><div class="n"><span class="k">Obra</span><span class="i"></span></div><div class="t"></div><div class="c"></div><a target="_top" href="#"><span class="l">Ver projeto</span><span>→</span></a></div>
   <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
-  <a id="exit" href="/" target="_top">← Sair / Exit</a>
+  <a id="exit" href="/" target="_top">Escapar / Escape <span>↗</span></a>
   <div id="start">
     <div class="top"><span>Caramurú Baumgartner</span><span>Departamento de Arte Autoral</span></div>
     <div class="mid">
@@ -326,10 +329,10 @@ for (const [dx, dz, yaw] of [[0, 1, Math.PI], [0, -1, 0], [1, 0, -Math.PI / 2], 
 let yaw = cam.rotation.y, pitch = 0; const keys = {}; let active = false;
 const startEl = document.getElementById('start'), info = document.getElementById('info');
 const cnt = document.getElementById('count'); const seen = new Set(); const upd = () => cnt.textContent = `Obras vistas ${seen.size} / ${ARTS.length}`; upd();
-function enter() { startEl.style.display = 'none'; active = true; if (touch) document.getElementById('pad').style.display = 'grid'; try { const p = renderer.domElement.requestPointerLock?.(); p && p.catch && p.catch(() => {}); } catch (e) {} }
+function enter() { startEl.style.display = 'none'; active = true; document.body.classList.add('in'); if (touch) document.getElementById('pad').style.display = 'grid'; try { const p = renderer.domElement.requestPointerLock?.(); p && p.catch && p.catch(() => {}); } catch (e) {} }
 const padK = {};
 document.querySelectorAll('#pad button').forEach(b => { const k = b.dataset.k; const on = e => { e.preventDefault(); padK[k] = 1; b.classList.add('on'); }; const off = () => { padK[k] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
-addEventListener('keydown', e => { if (e.code === 'Escape') { document.exitPointerLock?.(); active = false; startEl.style.display = 'flex'; show(null); } if (e.code.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keydown', e => { if (e.code === 'Escape') { document.exitPointerLock?.(); active = false; document.body.classList.remove('in'); startEl.style.display = 'flex'; show(null); } if (e.code.startsWith('Arrow')) e.preventDefault(); });
 startEl.addEventListener('click', e => { if (e.target.closest('a') || !e.target.closest('.go')) return; if (e.target.closest('.fs')) { const de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen)?.call(de)?.catch?.(() => {}); } enter(); });
 
 let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
@@ -362,6 +365,8 @@ function show(a, px, py) { if (a && a.site && px === undefined) { location.href 
   info.querySelector('a').href = a.site ? '/' : '/p/' + a.s; info.querySelector('.l').textContent = a.site ? 'Voltar ao site' : 'Ver projeto';
   info.style.display = 'grid'; requestAnimationFrame(() => info.classList.add('on'));
 }
+// escape to a random project
+document.getElementById('exit').addEventListener('click', async e => { e.preventDefault(); try { const d = await (await fetch('/data.json', { cache: 'no-store' })).json(); const p = d[Math.floor(Math.random() * d.length)]; location.href = '/p/' + p.s; } catch (_) { location.href = '/'; } });
 // hover popup (mouse)
 ['pointerdown','pointerup','click'].forEach(ev => info.addEventListener(ev, e => e.stopPropagation()));
 info.querySelector('a').addEventListener('click', e => { e.preventDefault(); location.href = info.querySelector('a').href; });
