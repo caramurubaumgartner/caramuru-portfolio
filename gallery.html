@@ -205,9 +205,6 @@ if (desk) {
   add(new THREE.BoxGeometry(2.0, .06, 1.1), white, 0, .74, 0);
   for (const [lx, lz] of [[-.95,-.5],[.95,-.5],[-.95,.5],[.95,.5]]) add(new THREE.BoxGeometry(.05, .74, .05), white, lx, .37, lz);
   // Lumon low green partitions (back + sides)
-  add(new THREE.BoxGeometry(2.0, .42, .04), green, 0, .98, .55);
-  add(new THREE.BoxGeometry(.04, .42, 1.1), green, -1.0, .98, 0);
-  add(new THREE.BoxGeometry(.04, .42, 1.1), green, 1.0, .98, 0);
   // CRT monitor (beige box + bezel) on top of CPU tower
   add(new THREE.BoxGeometry(.62, .16, .52), beige, 0, .85, .12);             // desktop CPU case
   add(new THREE.BoxGeometry(.04, .03, .01), dark, .2, .86, -.141);          // floppy slot
@@ -225,9 +222,6 @@ if (desk) {
   add(new THREE.BoxGeometry(.5, .03, .17), beige, -.05, .785, -.28);
   const tb = add(new THREE.SphereGeometry(.04, 16, 12), new THREE.MeshLambertMaterial({ color: 0x2f5a4e }), .3, .8, -.28);
   // chair
-  add(new THREE.BoxGeometry(.48, .06, .48), green, 0, .48, -.85);
-  add(new THREE.BoxGeometry(.48, .5, .06), green, 0, .76, -1.08);
-  add(new THREE.CylinderGeometry(.03, .03, .45, 8), dark, 0, .23, -.85);
   g.traverse(o => { if (o.isMesh && o !== scr) o.material = o.material; });
   scene.add(g);
   // retro 8/16/64-bit style site on screen
@@ -342,7 +336,7 @@ addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.up
 
 // ---------- loop ----------
 const R = .32; const clk = new THREE.Clock(); const fwd = new THREE.Vector3(), side = new THREE.Vector3();
-function inDesk(x, z) { const D = window.__deskBox; if (!D) return false; const dx = x - D.x, dz = z - D.z, c = Math.cos(D.ry), s = Math.sin(D.ry); const lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < 1.25 && lz > -1.35 && lz < .9; }
+function inDesk(x, z) { const D = window.__deskBox; if (!D) return false; const dx = x - D.x, dz = z - D.z, c = Math.cos(D.ry), s = Math.sin(D.ry); const lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < 1.25 && lz > -.85 && lz < .9; }
 function blocked(x, z) { if (inDesk(x, z)) return true; for (const [ox, oz] of [[R, R], [R, -R], [-R, R], [-R, -R]]) if (wall(Math.round((x + ox) / C), Math.round((z + oz) / C))) return true; return false; }
 function tick() {
   const dt = Math.min(clk.getDelta(), .05), t = clk.elapsedTime;
