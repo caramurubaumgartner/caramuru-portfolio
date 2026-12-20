@@ -101,7 +101,9 @@ const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.textur
     vec2 uR = barrel(vUv, k*1.012), uG = barrel(vUv, k), uB = barrel(vUv, k*.988);
     vec3 col = vec3(texture2D(tDiffuse, uR).r, texture2D(tDiffuse, uG).g, texture2D(tDiffuse, uB).b);
     col = pow(col, vec3(1.0/2.2));
-    col *= 1. - .38 * pow(r * 1.35, 2.4);
+    vec2 vc = (vUv - .5) * vec2(aspect, 1.); float vr = length(vc) / length(vec2(aspect, 1.) * .5);
+    float vig = smoothstep(1.05, .32, vr); vig = mix(.12, 1., vig);
+    col *= vig * (1. - .05 * sin(time * 11.) * vr);
     col += (hash(vUv * 900.) - .5) * .075;
     gl_FragColor = vec4(col, 1.);
   }` });
