@@ -267,8 +267,8 @@ shadowTex.wrapS = shadowTex.wrapT = THREE.ClampToEdgeWrapping;
 function label(a) {
   return canvasTex(512, 128, (g, w, h) => {
     g.clearRect(0, 0, w, h);
-    g.fillStyle = '#1b2421'; g.font = '500 30px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillText(a.t.slice(0, 30), 4, 52);
-    g.font = '400 21px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .62; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(', '), 4, 86);
+    g.fillStyle = '#1b2421'; g.font = '500 46px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillText(a.t.slice(0, 24), 4, 56);
+    g.font = '400 30px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .62; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(', '), 4, 100);
   });
 }
 await Promise.all([document.fonts.load('900 40px "RL Aqva"'), document.fonts.load('500 30px "HNeue"'), document.fonts.load('400 21px "HNeue"')]).catch(() => {});
