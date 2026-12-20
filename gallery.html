@@ -387,6 +387,12 @@ const endP = e => {
   if (e.pointerId === mv.id) { mv = { id: null, dx: 0, dy: 0 }; joy.style.display = 'none'; knob.style.transform = ''; }
   if (e.pointerId === lk.id) { if (lk.moved < 10 && performance.now() - lk.t < 350) { const a = pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); if (a && a.site) location.href = '/'; else if (a && e.pointerType === 'mouse') location.href = '/p/' + a.s; else show(a, a ? e.clientX : undefined, a ? e.clientY : undefined); } lk = { id: null }; }
 };
+let md = null; renderer.domElement.addEventListener('mousedown', e => { md = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('click', e => {
+  if (!active || touch || !md || Math.abs(e.clientX - md[0]) + Math.abs(e.clientY - md[1]) > 6) return;
+  const a = pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  if (a) location.href = a.site ? '/' : '/p/' + a.s;
+});
 addEventListener('pointerup', endP); addEventListener('pointercancel', endP);
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); sizeRT(); });
 
