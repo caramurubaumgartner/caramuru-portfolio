@@ -93,13 +93,13 @@ const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4 }); rt.texture.colorSp
 const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.texture }, time: { value: 0 }, aspect: { value: innerWidth / innerHeight } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `uniform sampler2D tDiffuse; uniform float time; uniform float aspect; varying vec2 vUv;
-  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time*37.1) * 43758.5453); }
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + floor(time*2.)*0.) * 43758.5453); }
   vec2 barrel(vec2 uv, float k){ vec2 c = uv - .5; c.x *= aspect; float r2 = dot(c,c); c *= (1. + k * r2) / (1. + k * .25 * aspect * aspect * .55); c.x /= aspect; return c + .5; }
   void main(){
     vec2 c = vUv - .5; float r = length(c);
     float k = .55;
     vec2 uv0 = vUv;
-    float band = smoothstep(.0, .02, abs(fract(uv0.y*.6 - time*.07) - .5) - .47);
+    float band = 1.;
     
     float bleed = .004;
     vec2 uR = barrel(uv0 + vec2(bleed,0.), k*1.012), uG = barrel(uv0, k), uB = barrel(uv0 - vec2(bleed,0.), k*.988);
@@ -108,7 +108,7 @@ const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.textur
     col = mix(col, vec3(dot(col, vec3(.299,.587,.114))), .18);
     col *= vec3(1.04, 1.0, .93);
     col *= .9 + .1 * sin(gl_FragCoord.y * 1.6);
-    col += (1.-band) * .06;
+    
     vec2 vc = (vUv - .5) * vec2(aspect, 1.); float vr = length(vc) / length(vec2(aspect, 1.) * .5);
     float vig = smoothstep(1.15, .35, vr); vig = mix(.55, 1., vig);
     col *= vig;
@@ -281,7 +281,7 @@ function tick() {
   if (!blocked(cam.position.x, nz)) cam.position.z = nz;
   cam.position.y = 1.65;
   // flicker a few panels
-  panels.forEach((p, i) => { if (i % 13 === 5) p.material.color.setScalar(Math.sin(t * 23 + i) > .92 ? .55 : 1); });
+  
   // mark seen
   const a = pick(0, 0); if (a && !seen.has(a.s)) { seen.add(a.s); upd(); }
   post.uniforms.time.value = t; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam); requestAnimationFrame(tick);
