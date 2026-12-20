@@ -8,6 +8,9 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Caramurú Baumgartner"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://caramuru.art.br/gallery"><meta property="og:title" content="Galeria virtual — Caramurú Baumgartner"><meta property="og:description" content="Caminhe pelos corredores e encontre 30 obras de arte autoral de Caramurú Baumgartner."><meta property="og:image" content="https://caramuru.art.br/og-gallery.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Galeria virtual — Caramurú Baumgartner"><meta name="twitter:image" content="https://caramuru.art.br/og-gallery.jpg?v=2">
 <link rel="icon" href="/favicon.ico">
 <style>
+@font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-medium.woff2) format("woff2");font-weight:500}
+
 @font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900;font-display:block}
 html,body{margin:0;height:100%;background:#0d1b22;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#e9f1f2;-webkit-user-select:none;user-select:none;touch-action:none}
 canvas{display:block;cursor:grab}
@@ -24,7 +27,7 @@ canvas{display:block;cursor:grab}
 #cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#123;opacity:.55}
 #info{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#f6f7f4;color:#14231f;border-top:3px solid #2e5a4f;padding:14px 18px;display:none;align-items:center;gap:18px;pointer-events:auto;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #info .t{font-family:"RL Aqva",sans-serif;font-size:26px;font-weight:900;line-height:1}
-#info .c{font-size:12px;opacity:.65;margin-top:4px;letter-spacing:.03em}
+#info .c{font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;opacity:.65;margin-top:4px;letter-spacing:.03em}
 #info a{background:#2e5a4f;color:#fff;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:11px 15px;text-decoration:none;white-space:nowrap}
 #hint,#count,#cross{display:none!important}
 #hint{position:fixed;left:16px;top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1d3a33;opacity:.75;line-height:1.6}
@@ -217,6 +220,7 @@ if (desk) {
   scr.rotation.y = Math.PI;
   scr.userData = { site: true, s: '__site', t: 'CARAMURÚ.EXE', c: 'Voltar ao site / Back to the website' };
   deskMeshes.push(scr);
+  const hit = add(new THREE.BoxGeometry(1.0, .9, .9), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), 0, 1.1, .1); hit.userData = scr.userData; deskMeshes.push(hit);
   // keyboard + trackball
   add(new THREE.BoxGeometry(.5, .03, .17), beige, -.05, .785, -.28);
   const tb = add(new THREE.SphereGeometry(.04, 16, 12), new THREE.MeshLambertMaterial({ color: 0x2f5a4e }), .3, .8, -.28);
@@ -268,12 +272,12 @@ const shadowTex = canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGr
 shadowTex.wrapS = shadowTex.wrapT = THREE.ClampToEdgeWrapping;
 function label(a) {
   return canvasTex(512, 128, (g, w, h) => {
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#2e5a4f'; g.fillRect(0, 0, 8, h);
-    g.fillStyle = '#14231f'; g.font = '900 44px "RL Aqva", sans-serif'; g.fillText(a.t.toUpperCase().slice(0, 22), 22, 60);
-    g.font = '400 22px "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .7; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(' · '), 22, 98);
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#1b2421'; g.font = '500 30px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillText(a.t.slice(0, 30), 4, 52);
+    g.font = '400 21px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .62; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(', '), 4, 86);
   });
 }
-await document.fonts.load('900 40px "RL Aqva"').catch(() => {});
+await Promise.all([document.fonts.load('900 40px "RL Aqva"'), document.fonts.load('500 30px "HNeue"'), document.fonts.load('400 21px "HNeue"')]).catch(() => {});
 chosen.forEach((s, i) => {
   const a = ARTS[i]; const r = a.w / a.h;
   let h = 1.55, w = h * r; if (w > 2.6) { w = 2.6; h = w / r; }
@@ -286,8 +290,8 @@ chosen.forEach((s, i) => {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(w + .3, h + .3), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); sh.position.set(.03, -.05, .002); grp.add(sh);
   const mat = new THREE.MeshBasicMaterial({ color: 0xd8dbd6 });
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(w - .02, h - .02), mat); pic.position.z = .012; grp.add(pic);
-  const lab = new THREE.Mesh(new THREE.PlaneGeometry(.56, .14), new THREE.MeshBasicMaterial({ map: label(a) }));
-  lab.position.set(w / 2 + .44, -h / 2 + .07, .01); grp.add(lab);
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(.56, .14), new THREE.MeshBasicMaterial({ map: label(a), transparent: true, depthWrite: false }));
+  lab.position.set(w / 2 + .38, -h / 2 + .07, .004); grp.add(lab);
   const wx = s.x * C + s.dx * (C / 2 - .04), wz = s.z * C + s.dz * (C / 2 - .04);
   grp.position.set(wx, 1.62, wz); grp.rotation.y = s.ry; scene.add(grp);
   pic.userData = a; artMeshes.push(pic);
