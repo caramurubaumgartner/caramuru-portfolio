@@ -25,11 +25,13 @@ canvas{display:block;cursor:grab}
 #start:hover .go{background:#d9f2ff;color:#0d1b22}
 #start .k{font-size:12px;opacity:.55;letter-spacing:.06em}
 #cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#123;opacity:.55}
-#info{position:fixed;left:0;top:0;transform:translate(-50%,calc(-100% - 22px));background:rgba(250,250,247,.86);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#151a18;border:1px solid rgba(21,26,24,.12);padding:16px 20px 15px;display:none;flex-direction:column;gap:0;pointer-events:auto;min-width:220px;max-width:min(340px,86vw);box-shadow:0 18px 50px rgba(0,0,0,.18);font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;opacity:0;transition:opacity .18s ease}
+#info{position:fixed;left:0;top:0;z-index:5;display:none;grid-template-columns:auto;row-gap:0;width:188px;padding:11px 13px 10px;border:1px solid rgba(21,26,24,.55);border-radius:12px;background:transparent;color:#151a18;pointer-events:auto;font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;opacity:0;transition:opacity .18s ease}
 #info.on{opacity:1}
-#info .t{font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:19px;font-weight:500;line-height:1.15;letter-spacing:-.01em}
-#info .c{font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;opacity:.55;margin-top:5px;letter-spacing:.01em}
-#info a{display:inline-block;margin-top:13px;padding-top:11px;border-top:1px solid rgba(21,26,24,.14);color:#151a18;font-weight:500;font-size:12px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;align-self:stretch}#info a:hover{color:#e8251a}
+#info .n{font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.5;margin-bottom:9px;display:flex;justify-content:space-between}
+#info .t{font-size:14px;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+#info .c{font-size:10.5px;font-weight:400;opacity:.6;margin-top:3px}
+#info a{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:7px;border-top:1px solid rgba(21,26,24,.3);color:#151a18;font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+#info a:hover{color:#e8251a}
 #hint,#count,#cross{display:none!important}
 #hint{position:fixed;left:16px;top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1d3a33;opacity:.75;line-height:1.6}
 #count{position:fixed;right:16px;top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1d3a33;opacity:.8}
@@ -48,7 +50,7 @@ canvas{display:block;cursor:grab}
   <div id="hint">↑↓ andar · ←→ virar · clique e arraste para olhar · clique na obra</div>
   <div id="count"></div>
   <div id="joy"><i></i></div>
-  <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto →</a></div>
+  <div id="info"><div class="n"><span class="k">Obra</span><span class="i"></span></div><div class="t"></div><div class="c"></div><a target="_top" href="#"><span class="l">Ver projeto</span><span>→</span></a></div>
   <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
   <a id="exit" href="/" target="_top">← Sair / Exit</a>
   <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><span class="go fs" style="position:relative;z-index:2;pointer-events:auto;background:#d9f2ff;color:#0d1b22">⛶ Tela cheia / Full screen</span><a href="/" target="_top" style="pointer-events:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3ff;opacity:.7;position:relative;z-index:2">← Voltar ao site</a><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
@@ -312,18 +314,33 @@ addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('ke
 const ray = new THREE.Raycaster(); ray.far = 6;
 function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes.concat(deskMeshes))[0]; return h && h.object.userData; }
 let infoHide = 0, infoCur = null;
+const _v = new THREE.Vector3();
+function anchor(a) {
+  const m = artMeshes.find(o => o.userData === a) || deskMeshes.find(o => o.userData === a); if (!m) return null;
+  const p = m.geometry.parameters, w = (p.width || 1) / 2, hh = (p.height || 1) / 2;
+  m.localToWorld(_v.set(w + .12, hh, 0)); _v.project(cam);
+  if (_v.z > 1) return null;
+  const k = .82; // compensate fisheye toward center
+  return [(_v.x * k * .5 + .5) * innerWidth, (-_v.y * k * .5 + .5) * innerHeight];
+}
 function show(a, px, py) { if (a && a.site && px === undefined) { location.href = '/'; return; }
   clearTimeout(infoHide);
-  if (!a) { info.classList.remove('on'); infoCur = null; infoHide = setTimeout(() => info.style.display = 'none', 180); return; }
-  if (px === undefined) { px = innerWidth / 2; py = innerHeight * .72; }
-  const x = Math.max(130, Math.min(innerWidth - 130, px)), y = Math.max(150, py);
-  info.style.left = x + 'px'; info.style.top = y + 'px';
+  if (!a) { info.classList.remove('on'); infoCur = null; infoHide = setTimeout(() => { if (!infoCur) info.style.display = 'none'; }, 180); return; }
   if (infoCur === a) return; infoCur = a;
-  info.querySelector('.t').textContent = a.t; info.querySelector('.c').textContent = a.site ? 'Terminal · Lumon' : ['Caramurú Baumgartner', a.y].filter(Boolean).join(', ');
-  info.querySelector('a').href = a.site ? '/' : '/p/' + a.s; info.querySelector('a').textContent = a.site ? '← Voltar ao site' : 'Ver projeto →';
-  info.style.display = 'flex'; requestAnimationFrame(() => info.classList.add('on'));
+  let pos = anchor(a) || [innerWidth / 2 + 120, innerHeight / 2 - 80];
+  let x = pos[0] + 14, y = Math.max(14, pos[1]);
+  if (x + 200 > innerWidth) x = innerWidth - 204; if (y + 130 > innerHeight) y = innerHeight - 134;
+  info.style.left = x + 'px'; info.style.top = y + 'px';
+  const idx = ARTS.indexOf(a);
+  info.querySelector('.k').textContent = a.site ? 'Terminal' : 'Obra';
+  info.querySelector('.i').textContent = a.site ? 'Lumon' : 'Nº ' + String(idx + 1).padStart(2, '0');
+  info.querySelector('.t').textContent = a.t; info.querySelector('.c').textContent = a.site ? 'caramuru.art.br' : ['Caramurú Baumgartner', a.y].filter(Boolean).join(', ');
+  info.querySelector('a').href = a.site ? '/' : '/p/' + a.s; info.querySelector('.l').textContent = a.site ? 'Voltar ao site' : 'Ver projeto';
+  info.style.display = 'grid'; requestAnimationFrame(() => info.classList.add('on'));
 }
 // hover popup (mouse)
+['pointerdown','pointerup','click'].forEach(ev => info.addEventListener(ev, e => e.stopPropagation()));
+info.querySelector('a').addEventListener('click', e => { e.preventDefault(); location.href = info.querySelector('a').href; });
 let overInfo = false; info.addEventListener('pointerenter', () => { overInfo = true; clearTimeout(infoHide); }); info.addEventListener('pointerleave', () => { overInfo = false; show(null); });
 renderer.domElement.addEventListener('pointermove', e => {
   if (!active || e.pointerType !== 'mouse' || e.buttons) return;
