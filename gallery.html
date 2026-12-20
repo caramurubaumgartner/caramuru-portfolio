@@ -369,7 +369,8 @@ let overInfo = false; info.addEventListener('pointerenter', () => { overInfo = t
 renderer.domElement.addEventListener('pointermove', e => {
   if (!active || e.pointerType !== 'mouse' || e.buttons) return;
   const a = pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-  if (a) show(a, e.clientX, e.clientY); else if (!overInfo) { clearTimeout(infoHide); infoHide = setTimeout(() => { if (!overInfo) show(null); }, 250); }
+  renderer.domElement.style.cursor = a ? 'pointer' : '';
+  if (a) show(a, e.clientX, e.clientY); else if (!overInfo) { clearTimeout(infoHide); infoHide = setTimeout(() => { if (!overInfo) show(null); }, 700); }
 });
 // touch: left = move, right = look, tap = pick
 const joy = document.getElementById('joy'), knob = joy.querySelector('i'); let mv = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, lk = { id: null, x: 0, y: 0, t: 0, moved: 0 };
@@ -384,7 +385,7 @@ addEventListener('pointermove', e => {
 });
 const endP = e => {
   if (e.pointerId === mv.id) { mv = { id: null, dx: 0, dy: 0 }; joy.style.display = 'none'; knob.style.transform = ''; }
-  if (e.pointerId === lk.id) { if (lk.moved < 10 && performance.now() - lk.t < 350) { const a = pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); if (a && a.site) location.href = '/'; else show(a, a ? e.clientX : undefined, a ? e.clientY : undefined); } lk = { id: null }; }
+  if (e.pointerId === lk.id) { if (lk.moved < 10 && performance.now() - lk.t < 350) { const a = pick(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); if (a && a.site) location.href = '/'; else if (a && e.pointerType === 'mouse') location.href = '/p/' + a.s; else show(a, a ? e.clientX : undefined, a ? e.clientY : undefined); } lk = { id: null }; }
 };
 addEventListener('pointerup', endP); addEventListener('pointercancel', endP);
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); sizeRT(); });
