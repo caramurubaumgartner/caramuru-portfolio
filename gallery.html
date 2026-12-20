@@ -173,12 +173,88 @@ for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) if (!wall(x, z)) {
 scene.add(new THREE.HemisphereLight(0xf4fbff, 0x2f5a4e, 1.5));
 scene.add(new THREE.AmbientLight(0xffffff, .55));
 
+// ---------- Lumon-style desk with retro computer ----------
+let desk = null;
+{
+  const dead = [];
+  for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
+    if (wall(x, z) || MAP[z][x] === 'S') continue;
+    const open = [[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dz]) => !wall(x+dx, z+dz));
+    if (open.length === 1) dead.push({ x, z, ox: open[0][0], oz: open[0][1], d: Math.abs(x-start[0]) + Math.abs(z-start[1]) });
+  }
+  dead.sort((a, b) => a.d - b.d);
+  desk = dead.find(c => c.d >= 3) || dead[0];
+}
+const deskMeshes = [];
+let screenTex = null, screenCtx = null;
+if (desk) {
+  const g = new THREE.Group();
+  const cx = desk.x * C, cz = desk.z * C;
+  // face toward open side: local -z points into the cell's open direction
+  g.position.set(cx - desk.ox * 0.55, 0, cz - desk.oz * 0.55);
+  g.rotation.y = Math.atan2(desk.ox, desk.oz);
+  const white = new THREE.MeshLambertMaterial({ color: 0xf2f3ef, emissive: 0x3a3c39 });
+  const green = new THREE.MeshLambertMaterial({ color: 0x2f5a4e, emissive: 0x0c1a16 });
+  const beige = new THREE.MeshLambertMaterial({ color: 0xd9d1b8, emissive: 0x2a281f });
+  const dark = new THREE.MeshLambertMaterial({ color: 0x2b2b28 });
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
+  // desk top + legs
+  add(new THREE.BoxGeometry(2.0, .06, 1.1), white, 0, .74, 0);
+  for (const [lx, lz] of [[-.95,-.5],[.95,-.5],[-.95,.5],[.95,.5]]) add(new THREE.BoxGeometry(.05, .74, .05), white, lx, .37, lz);
+  // Lumon low green partitions (back + sides)
+  add(new THREE.BoxGeometry(2.0, .42, .04), green, 0, .98, .55);
+  add(new THREE.BoxGeometry(.04, .42, 1.1), green, -1.0, .98, 0);
+  add(new THREE.BoxGeometry(.04, .42, 1.1), green, 1.0, .98, 0);
+  // CRT monitor (beige box + bezel) on top of CPU tower
+  add(new THREE.BoxGeometry(.62, .16, .52), beige, 0, .85, .12);             // desktop CPU case
+  add(new THREE.BoxGeometry(.04, .03, .01), dark, .2, .86, -.141);          // floppy slot
+  add(new THREE.BoxGeometry(.56, .46, .5), beige, 0, 1.16, .16);             // CRT body
+  add(new THREE.BoxGeometry(.40, .34, .3), beige, 0, 1.15, .45);             // CRT back
+  // screen
+  const sc = document.createElement('canvas'); sc.width = 160; sc.height = 120; screenCtx = sc.getContext('2d');
+  screenTex = new THREE.CanvasTexture(sc); screenTex.magFilter = THREE.NearestFilter; screenTex.minFilter = THREE.NearestFilter; screenTex.colorSpace = THREE.SRGBColorSpace;
+  const scr = add(new THREE.PlaneGeometry(.46, .345), new THREE.MeshBasicMaterial({ map: screenTex }), 0, 1.17, -.092);
+  scr.rotation.y = Math.PI;
+  scr.userData = { site: true, s: '__site', t: 'CARAMURÚ.EXE', c: 'Voltar ao site / Back to the website' };
+  deskMeshes.push(scr);
+  // keyboard + trackball
+  add(new THREE.BoxGeometry(.5, .03, .17), beige, -.05, .785, -.28);
+  const tb = add(new THREE.SphereGeometry(.04, 16, 12), new THREE.MeshLambertMaterial({ color: 0x2f5a4e }), .3, .8, -.28);
+  // chair
+  add(new THREE.BoxGeometry(.48, .06, .48), green, 0, .48, -.85);
+  add(new THREE.BoxGeometry(.48, .5, .06), green, 0, .76, -1.08);
+  add(new THREE.CylinderGeometry(.03, .03, .45, 8), dark, 0, .23, -.85);
+  g.traverse(o => { if (o.isMesh && o !== scr) o.material = o.material; });
+  scene.add(g);
+  // retro 8/16/64-bit style site on screen
+  const logo = new Image(); logo.src = '/reel_poster.jpg';
+  let blink = 0;
+  window.__drawScreen = t => {
+    const c = screenCtx, W = 160, H = 120;
+    c.imageSmoothingEnabled = false;
+    c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, W, H);
+    if (logo.complete && logo.naturalWidth) { c.globalAlpha = .55; c.drawImage(logo, 0, 0, W, 70); c.globalAlpha = 1; }
+    c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, W, 9);
+    c.fillStyle = '#f1ede4'; c.font = 'bold 6px monospace'; c.textBaseline = 'top';
+    c.fillText('CARAMURU.ART.BR', 3, 2); c.fillText('WORK ABOUT', 110, 2);
+    c.fillStyle = '#ffffff'; c.font = 'bold 22px "RL Aqva", sans-serif'; c.fillText('CARAMURÚ', 6, 44);
+    c.fillStyle = '#2bdc4b'; c.fillRect(0, 70, W, 9); c.fillStyle = '#0b0b0b'; c.font = 'bold 6px monospace'; c.fillText('EMMY * PROMAX GOLD * NYF GOLD *', 3 - ((t * 20) % 60), 72);
+    c.fillStyle = '#ff2d1a'; c.fillRect(0, 79, W, 41);
+    c.fillStyle = '#0b0b0b'; c.font = 'bold 7px monospace'; c.fillText('> VOLTAR AO SITE', 6, 88); c.fillText('> BACK TO WEBSITE', 6, 99);
+    if (Math.floor(t * 2) % 2) c.fillRect(80, 99, 5, 7);
+    // scanlines
+    c.fillStyle = 'rgba(0,0,0,.25)'; for (let y = 0; y < H; y += 2) c.fillRect(0, y, W, 1);
+    screenTex.needsUpdate = true;
+  };
+  window.__deskBox = { x: g.position.x, z: g.position.z, ry: g.rotation.y };
+}
+
 // ---------- artworks ----------
 const slots = [];
 for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
   if (wall(x, z)) continue;
   for (const [dx, dz, ry] of [[1, 0, -Math.PI / 2], [-1, 0, Math.PI / 2], [0, 1, Math.PI], [0, -1, 0]])
-    if (wall(x + dx, z + dz)) slots.push({ x, z, dx, dz, ry, d: Math.abs(x - start[0]) + Math.abs(z - start[1]) });
+    if (wall(x + dx, z + dz) && !(desk && x === desk.x && z === desk.z)) slots.push({ x, z, dx, dz, ry, d: Math.abs(x - start[0]) + Math.abs(z - start[1]) });
 }
 // spread slots: shuffle deterministically, then prefer variety
 seed = 42; slots.sort(() => rnd() - .5);
@@ -235,13 +311,13 @@ let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true})
 addEventListener('mousemove', e => { if (active && !touch && (document.pointerLockElement || drag)) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
 addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
 const ray = new THREE.Raycaster(); ray.far = 6;
-function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes)[0]; return h && h.object.userData; }
+function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes.concat(deskMeshes))[0]; return h && h.object.userData; }
 function show(a) {
   if (!a) { info.style.display = 'none'; return; }
   info.querySelector('.t').textContent = a.t; info.querySelector('.c').textContent = [a.c, a.y].filter(Boolean).join(' · ');
-  info.querySelector('a').href = '/p/' + a.s; info.style.display = 'flex';
+  info.querySelector('a').href = a.site ? '/' : '/p/' + a.s; info.querySelector('a').textContent = a.site ? '← Voltar ao site' : 'Ver projeto ↗'; info.style.display = 'flex';
 }
-renderer.domElement.addEventListener('click', () => { if (active && !touch) show(pick(0, 0)); });
+renderer.domElement.addEventListener('click', () => { if (!active || touch) return; const a = pick(0, 0); if (a && a.site) { location.href = '/'; return; } show(a); });
 // touch: left = move, right = look, tap = pick
 const joy = document.getElementById('joy'), knob = joy.querySelector('i'); let mv = { id: null, x: 0, y: 0, dx: 0, dy: 0 }, lk = { id: null, x: 0, y: 0, t: 0, moved: 0 };
 renderer.domElement.addEventListener('pointerdown', e => {
@@ -262,7 +338,8 @@ addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.up
 
 // ---------- loop ----------
 const R = .32; const clk = new THREE.Clock(); const fwd = new THREE.Vector3(), side = new THREE.Vector3();
-function blocked(x, z) { for (const [ox, oz] of [[R, R], [R, -R], [-R, R], [-R, -R]]) if (wall(Math.round((x + ox) / C), Math.round((z + oz) / C))) return true; return false; }
+function inDesk(x, z) { const D = window.__deskBox; if (!D) return false; const dx = x - D.x, dz = z - D.z, c = Math.cos(D.ry), s = Math.sin(D.ry); const lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < 1.25 && lz > -1.35 && lz < .9; }
+function blocked(x, z) { if (inDesk(x, z)) return true; for (const [ox, oz] of [[R, R], [R, -R], [-R, R], [-R, -R]]) if (wall(Math.round((x + ox) / C), Math.round((z + oz) / C))) return true; return false; }
 function tick() {
   const dt = Math.min(clk.getDelta(), .05), t = clk.elapsedTime;
   cam.rotation.set(pitch, yaw, 0);
@@ -283,11 +360,11 @@ function tick() {
   // flicker a few panels
   
   // mark seen
-  const a = pick(0, 0); if (a && !seen.has(a.s)) { seen.add(a.s); upd(); }
-  post.uniforms.time.value = t; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam); requestAnimationFrame(tick);
+  const a = pick(0, 0); if (a && !a.site && !seen.has(a.s)) { seen.add(a.s); upd(); }
+  if (window.__drawScreen && (Math.floor(t * 8) !== window.__lastScr)) { window.__lastScr = Math.floor(t * 8); window.__drawScreen(t); } post.uniforms.time.value = t; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam); requestAnimationFrame(tick);
 }
 tick();
-window.__dbg={cam,chosen,C,setYaw:v=>yaw=v,setPitch:v=>pitch=v};
+window.__dbg={cam,chosen,C,desk,setYaw:v=>yaw=v,setPitch:v=>pitch=v};
 </script>
 </body>
 </html>
