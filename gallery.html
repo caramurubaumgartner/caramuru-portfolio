@@ -186,7 +186,7 @@ let desk = null;
     if (open.length === 1) dead.push({ x, z, ox: open[0][0], oz: open[0][1], d: Math.abs(x-start[0]) + Math.abs(z-start[1]) });
   }
   dead.sort((a, b) => a.d - b.d);
-  desk = dead.find(c => c.d >= 3) || dead[0];
+  desk = dead[dead.length - 1];
 }
 const deskMeshes = [];
 let screenTex = null, screenCtx = null;
