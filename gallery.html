@@ -47,7 +47,7 @@ canvas{display:block;cursor:grab}
   <div id="info"><div><div class="t"></div><div class="c"></div></div><a target="_top" href="#">Ver projeto ↗</a></div>
   <div id="pad"><button class="u" data-k="f">▲</button><button class="l" data-k="tl">◀</button><button class="d" data-k="b">▼</button><button class="r" data-k="tr">▶</button></div>
   <a id="exit" href="/" target="_top">← Sair / Exit</a>
-  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><a href="/" target="_top" style="pointer-events:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3ff;opacity:.7;position:relative;z-index:2">← Voltar ao site</a><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
+  <div id="start"><div class="lg">Caramurú · Departamento de Arte Autoral</div><h1>Bem-vindo à <b>galeria</b>.</h1><p>Os corredores são longos e as obras estão em algum lugar. Seu trabalho é encontrar todas.<br><span style="opacity:.6">The halls are long. The artworks are somewhere. Your task is to find them all.</span></p><span class="go">Iniciar / Begin</span><span class="go fs" style="position:relative;z-index:2;pointer-events:auto;background:#d9f2ff;color:#0d1b22">⛶ Tela cheia / Full screen</span><a href="/" target="_top" style="pointer-events:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3ff;opacity:.7;position:relative;z-index:2">← Voltar ao site</a><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
   <div id="load"></div>
 </div>
 <script type="module">
@@ -98,11 +98,19 @@ const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.textur
   void main(){
     vec2 c = vUv - .5; float r = length(c);
     float k = .55;
-    vec2 uR = barrel(vUv, k*1.012), uG = barrel(vUv, k), uB = barrel(vUv, k*.988);
+    vec2 uv0 = vUv;
+    float band = smoothstep(.0, .02, abs(fract(uv0.y*.6 - time*.07) - .5) - .47);
+    uv0.x += (sin(uv0.y*180. + time*6.)*.0009 + sin(time*1.7)*.0006) + (1.-band)*.004*sin(time*40.);
+    float bleed = .004;
+    vec2 uR = barrel(uv0 + vec2(bleed,0.), k*1.012), uG = barrel(uv0, k), uB = barrel(uv0 - vec2(bleed,0.), k*.988);
     vec3 col = vec3(texture2D(tDiffuse, uR).r, texture2D(tDiffuse, uG).g, texture2D(tDiffuse, uB).b);
     col = pow(col, vec3(1.0/2.2));
+    col = mix(col, vec3(dot(col, vec3(.299,.587,.114))), .18);
+    col *= vec3(1.04, 1.0, .93);
+    col *= .9 + .1 * sin(gl_FragCoord.y * 1.6);
+    col += (1.-band) * .06;
     vec2 vc = (vUv - .5) * vec2(aspect, 1.); float vr = length(vc) / length(vec2(aspect, 1.) * .5);
-    float vig = smoothstep(.95, .22, vr); vig = pow(mix(.02, 1., vig), 1.4);
+    float vig = smoothstep(1.15, .35, vr); vig = mix(.55, 1., vig);
     col *= vig * (1. - .05 * sin(time * 11.) * vr);
     col += (hash(vUv * 900.) - .5) * .075;
     gl_FragColor = vec4(col, 1.);
@@ -221,7 +229,7 @@ function enter() { startEl.style.display = 'none'; active = true; if (touch) doc
 const padK = {};
 document.querySelectorAll('#pad button').forEach(b => { const k = b.dataset.k; const on = e => { e.preventDefault(); padK[k] = 1; b.classList.add('on'); }; const off = () => { padK[k] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
 addEventListener('keydown', e => { if (e.code === 'Escape') { document.exitPointerLock?.(); active = false; startEl.style.display = 'flex'; show(null); } if (e.code.startsWith('Arrow')) e.preventDefault(); });
-startEl.addEventListener('click', enter);
+startEl.addEventListener('click', e => { if (e.target.closest('a')) return; if (e.target.closest('.fs')) { const de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen)?.call(de)?.catch?.(() => {}); } enter(); });
 
 let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
 addEventListener('mousemove', e => { if (active && !touch && (document.pointerLockElement || drag)) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
