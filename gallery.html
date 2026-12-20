@@ -100,7 +100,7 @@ const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.textur
     float k = .55;
     vec2 uv0 = vUv;
     float band = smoothstep(.0, .02, abs(fract(uv0.y*.6 - time*.07) - .5) - .47);
-    uv0.x += (sin(uv0.y*180. + time*6.)*.0009 + sin(time*1.7)*.0006) + (1.-band)*.004*sin(time*40.);
+    
     float bleed = .004;
     vec2 uR = barrel(uv0 + vec2(bleed,0.), k*1.012), uG = barrel(uv0, k), uB = barrel(uv0 - vec2(bleed,0.), k*.988);
     vec3 col = vec3(texture2D(tDiffuse, uR).r, texture2D(tDiffuse, uG).g, texture2D(tDiffuse, uB).b);
@@ -111,7 +111,7 @@ const post = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.textur
     col += (1.-band) * .06;
     vec2 vc = (vUv - .5) * vec2(aspect, 1.); float vr = length(vc) / length(vec2(aspect, 1.) * .5);
     float vig = smoothstep(1.15, .35, vr); vig = mix(.55, 1., vig);
-    col *= vig * (1. - .05 * sin(time * 11.) * vr);
+    col *= vig;
     col += (hash(vUv * 900.) - .5) * .075;
     gl_FragColor = vec4(col, 1.);
   }` });
@@ -279,7 +279,7 @@ function tick() {
   const nx = cam.position.x + (fwd.x * f + side.x * s) * sp, nz = cam.position.z + (fwd.z * f + side.z * s) * sp;
   if (!blocked(nx, cam.position.z)) cam.position.x = nx;
   if (!blocked(cam.position.x, nz)) cam.position.z = nz;
-  cam.position.y = 1.65 + ((f || s) ? Math.sin(t * 9) * .025 : 0);
+  cam.position.y = 1.65;
   // flicker a few panels
   panels.forEach((p, i) => { if (i % 13 === 5) p.material.color.setScalar(Math.sin(t * 23 + i) > .92 ? .55 : 1); });
   // mark seen
