@@ -312,7 +312,7 @@ addEventListener('mousemove', e => { if (active && !touch && (document.pointerLo
 addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
 const ray = new THREE.Raycaster(); ray.far = 6;
 function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes.concat(deskMeshes))[0]; return h && h.object.userData; }
-function show(a) {
+function show(a) { if (a && a.site) { location.href = '/'; return; }
   if (!a) { info.style.display = 'none'; return; }
   info.querySelector('.t').textContent = a.t; info.querySelector('.c').textContent = [a.c, a.y].filter(Boolean).join(' · ');
   info.querySelector('a').href = a.site ? '/' : '/p/' + a.s; info.querySelector('a').textContent = a.site ? '← Voltar ao site' : 'Ver projeto ↗'; info.style.display = 'flex';
