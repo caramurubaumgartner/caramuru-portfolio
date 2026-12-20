@@ -10,6 +10,7 @@
 <style>
 @font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-thin.woff2) format("woff2");font-weight:100}
 @font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-light.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-bold.woff2) format("woff2");font-weight:700}
 @font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-medium.woff2) format("woff2");font-weight:500}
 
@@ -22,13 +23,13 @@ canvas{display:block;cursor:grab}
 #start>*{grid-column:2;position:relative;z-index:2}
 #start .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(238,241,239,.18);padding-bottom:14px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 #start .top span:last-child{font-weight:300;opacity:.55;letter-spacing:.1em}
-#start .mid{align-self:center;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(24px,5vw,72px);align-items:end}
-#start h1{font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:100;font-size:clamp(44px,8.2vw,118px);letter-spacing:-.045em;line-height:.92;margin:0;color:#eef1ef;text-shadow:none}
-#start h1 b{font-weight:500;color:#eef1ef}
-#start .side{display:flex;flex-direction:column;gap:22px;padding-bottom:10px}
-#start p{margin:0;font-size:15px;font-weight:300;line-height:1.45;letter-spacing:0;opacity:1;max-width:34ch}
+#start .mid{align-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(22px,3vw,34px)}
+#start h1{font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(38px,7.4vw,108px);letter-spacing:-.035em;line-height:.9;margin:0;color:#eef1ef;text-shadow:none}
+#start h1 b{font-weight:700;color:#eef1ef}
+#start .side{display:flex;flex-direction:column;align-items:center;gap:22px}
+#start p{margin:0 auto;font-size:15px;font-weight:300;line-height:1.45;letter-spacing:0;opacity:1;max-width:40ch}
 #start p span{display:block;margin-top:8px;font-size:13px;opacity:.5}
-#start .btns{display:flex;flex-wrap:wrap;gap:10px}
+#start .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 #start .go{cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(238,241,239,.7);border-radius:999px;color:#eef1ef;font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none;padding:11px 20px;margin:0;background:transparent;transition:background .2s,color .2s}
 #start .go:hover{background:#eef1ef;color:#0c1114}
 #start .go.fs{background:transparent;color:#eef1ef;border-color:rgba(238,241,239,.3)}
@@ -36,7 +37,7 @@ canvas{display:block;cursor:grab}
 #start .bot{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid rgba(238,241,239,.18);padding-top:14px;font-size:11px;font-weight:300;letter-spacing:.04em}
 #start .bot a{color:#eef1ef;text-decoration:none;font-weight:500;pointer-events:auto}#start .bot a:hover{color:#e8251a}
 #start .k{opacity:.55}
-@media (max-width:760px){#start .mid{grid-template-columns:1fr;row-gap:28px}#start .bot{flex-direction:column;gap:6px}}
+@media (max-width:760px){#start .top,#start .bot{flex-direction:column;align-items:center;gap:6px;text-align:center}}
 #cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#123;opacity:.55}
 #info{position:fixed;left:0;top:0;z-index:5;display:none;grid-template-columns:auto;row-gap:0;width:188px;padding:11px 13px 10px;border:1px solid rgba(21,26,24,.55);border-radius:12px;background:transparent;color:#151a18;pointer-events:auto;font-family:"HNeue","Helvetica Neue",Helvetica,Arial,sans-serif;opacity:0;transition:opacity .18s ease}
 #info.on{opacity:1}
