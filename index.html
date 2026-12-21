@@ -423,7 +423,7 @@ function openP(i){
   const P2=s=>s.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('');
   $('#pseal').innerHTML=p.seal?sealSVG(p.seal):'';
   const TW=(pt,en,c)=>`<div class="tw${c||''}${pt&&en?'':' one'}">${pt?`<div>${P2(pt)}</div>`:''}${en?`<div class="en">${P2(en)}</div>`:''}</div>`;
-  $('#pin').innerHTML=(p.awt?p.awt.map(a=>`<p class="awt">★ ${esc(a)}</p>`).join(''):'')+(p.tin?p.tin.map(([pt,en])=>TW(pt,en,' lead')).join(''):'')+(p.tx?p.tx.map(([pt,en],i)=>TW(pt,en,i?' sub':'')).join(''):'');
+  $('#pin').innerHTML=(p.awt?p.awt.map(a=>`<p class="awt">★ ${esc(a)}</p>`).join(''):'')+(p.tin?p.tin.map(([pt,en])=>TW(pt,en,' lead')).join(''):'')+(p.tx?p.tx.map(([pt,en],i)=>TW(pt,en,i?' sub':(p.tin?' sub':' lead'))).join(''):'');
   $('#pout').innerHTML=(p.tout?p.tout.map(([hp,he,pt,en])=>`<div class="sec"><h4>${esc(hp)} <span>/ ${esc(he)}</span></h4><div class="tw"><div>${P2(pt)}</div><div class="en">${P2(en)}</div></div></div>`).join(''):'')+(p.cr?`<div class="sec"><h4>Ficha técnica <span>/ Credits</span></h4><dl class="crd">${p.cr.map(([r,n])=>`<div><dt>${esc(r)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl></div>`:'');
   $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
   $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
