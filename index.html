@@ -401,7 +401,7 @@ function init(){
   render();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.preventDefault();location.hash=b.dataset.s}});
   addEventListener('hashchange',route);route();
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||D.some(p=>p.s===id))return;e.preventDefault();if(document.getElementById('pv').classList.contains('on'))closeP();try{history.replaceState(null,'','/')}catch(_){}toSec(id,true);setTimeout(()=>toSec(id,true),700)});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||D.some(p=>p.s===id))return;e.preventDefault();if(document.getElementById('pv').classList.contains('on'))closeP();try{history.replaceState(null,'','/')}catch(_){}toSec(id)});
   // peek
   const pk=$('#peek'),pv=pk.querySelector('video');
   $('#filmlist').addEventListener('pointermove',e=>{pk.style.left=e.clientX+'px';pk.style.top=e.clientY+'px'});
@@ -414,10 +414,10 @@ function render(){
   $('#grid').innerHTML=L.map(p=>{const c=p.im.find(x=>x.i===p.cv)||p.im[0];const col=CAT[p.k][2];return `<button class="card" data-s="${esc(p.s)}" style="--h:${col}"><div class="im" style="background:${c?esc(c.c):'#222'}"><img src="${cov(p.s)}" loading="lazy" alt=""><div class="ov"></div>${p.v?'<span class="vid">▶ Vídeo</span>':''}${p.a?`<span class="awb">★ ${esc(p.ab||p.a)}</span>`:''}</div><div class="meta"><b>${esc(p.t)}</b><span>${esc(p.c)}</span></div></button>`}).join('');
   $('#list').innerHTML=L.map(p=>`<button class="lr" data-s="${esc(p.s)}"><b>${esc(p.t)}</b><span class="c2">${esc(p.c)}</span><span class="c3">${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</span><span style="text-align:right">${esc(p.y)}</span></button>`).join('');
 }
-function toSec(id,sm){const el=document.getElementById(id);if(!el)return false;el.scrollIntoView({behavior:sm?'smooth':'auto',block:'start'});return true}
+let secT=0;function toSec(id){const el=document.getElementById(id);if(!el)return false;clearInterval(secT);const de=document.documentElement,prev=de.style.scrollBehavior;de.style.scrollBehavior='auto';const off=()=>(parseFloat(getComputedStyle(el).scrollMarginTop)||0);const jump=()=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY-off());jump();let n=0,stop=false;const cancel=()=>{stop=true};addEventListener('wheel',cancel,{once:true,passive:true});addEventListener('touchstart',cancel,{once:true,passive:true});addEventListener('keydown',cancel,{once:true});secT=setInterval(()=>{if(stop||++n>40){clearInterval(secT);de.style.scrollBehavior=prev;return}if(Math.abs(el.getBoundingClientRect().top-off())>3)jump()},150);return true}
 function route(){
   let s=decodeURIComponent(location.hash.slice(1));if(!s&&location.pathname.startsWith('/p/'))s=decodeURIComponent(location.pathname.slice(3));const i=D.findIndex(p=>p.s===s);
-  if(i<0){closeP();if(s&&document.getElementById(s))[30,500,1300,2600].forEach(t=>setTimeout(()=>toSec(s),t));return}openP(i);
+  if(i<0){closeP();if(s&&document.getElementById(s))setTimeout(()=>toSec(s),30);return}openP(i);
 }
 function openP(i){
   cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s)}catch(e){}$('#pshare').innerHTML='<span class="lg">Compartilhar </span>↗';
