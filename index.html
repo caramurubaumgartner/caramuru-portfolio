@@ -330,7 +330,7 @@ img,video{display:block;max-width:100%}
 #pv .ptx .tw p{margin:0 0 12px;font-size:17px;line-height:1.5;max-width:62ch}#pv .ptx .tw .en p{opacity:.6}
 #pv .ptx .lead p{font-size:clamp(19px,1.8vw,26px);line-height:1.32;font-weight:600;letter-spacing:-.01em}#pv .ptx .lead .en p{font-weight:400}
 #pv .ptx h4{font-family:"RL Aqva",Archivo,sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,52px);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 14px;line-height:1}#pv .ptx h4 span{opacity:.35}
-#pv .ptx .sec{margin-top:42px}
+#pv .ptx .sec{margin-top:42px}#pv .ptx .tw.one{grid-template-columns:minmax(0,1fr)}#pv .ptx .tw.one .en p{opacity:.75}#pv .ptx .tw.sub{border-top:1px solid rgba(11,11,11,.2);margin-top:18px}#pv .ptx .awt{margin:0 0 14px;color:var(--red);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
 #pv .ptx .crd{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 28px;border-top:2px solid var(--ink);padding-top:18px}
 #pv .ptx .crd dt{font-size:11px;font-weight:800;text-transform:uppercase}#pv .ptx .crd dd{margin:3px 0 0;font-size:14px}
 @media (max-width:760px){#pv .ptx .tw{grid-template-columns:1fr;gap:6px}#pv .hr{flex-direction:column-reverse;align-items:flex-start;gap:14px}#pseal svg{width:92px;height:92px}}
@@ -422,7 +422,8 @@ function openP(i){
   $('#ptitle').textContent=p.t;
   const P2=s=>s.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('');
   $('#pseal').innerHTML=p.seal?sealSVG(p.seal):'';
-  $('#pin').innerHTML=p.tin?p.tin.map(([pt,en])=>`<div class="tw lead"><div>${P2(pt)}</div><div class="en">${P2(en)}</div></div>`).join(''):'';
+  const TW=(pt,en,c)=>`<div class="tw${c||''}${pt&&en?'':' one'}">${pt?`<div>${P2(pt)}</div>`:''}${en?`<div class="en">${P2(en)}</div>`:''}</div>`;
+  $('#pin').innerHTML=(p.awt?p.awt.map(a=>`<p class="awt">★ ${esc(a)}</p>`).join(''):'')+(p.tin?p.tin.map(([pt,en])=>TW(pt,en,' lead')).join(''):'')+(p.tx?p.tx.map(([pt,en],i)=>TW(pt,en,i?' sub':'')).join(''):'');
   $('#pout').innerHTML=(p.tout?p.tout.map(([hp,he,pt,en])=>`<div class="sec"><h4>${esc(hp)} <span>/ ${esc(he)}</span></h4><div class="tw"><div>${P2(pt)}</div><div class="en">${P2(en)}</div></div></div>`).join(''):'')+(p.cr?`<div class="sec"><h4>Ficha técnica <span>/ Credits</span></h4><dl class="crd">${p.cr.map(([r,n])=>`<div><dt>${esc(r)}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl></div>`:'');
   $('#pidx').textContent=`${pad(i+1)} / ${D.length} — ${CAT[p.k][0]} / ${CAT[p.k][1]}`;
   $('#pmeta').innerHTML=`<dt>Cliente / Client</dt><dd>${esc(p.c)}</dd><dt>Categoria</dt><dd>${esc(CAT[p.k][0])} / ${esc(CAT[p.k][1])}</dd>${p.y?`<dt>Ano / Year</dt><dd>${esc(p.y)}</dd>`:''}${p.a?`<dt>Prêmio / Award</dt><dd class="aw">${esc(p.a)}</dd>`:''}`;
