@@ -401,6 +401,9 @@ function init(){
   render();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.preventDefault();location.hash=b.dataset.s}});
   addEventListener('hashchange',route);route();
+  const toSec=(id,sm)=>{const el=document.getElementById(id);if(!el)return false;el.scrollIntoView({behavior:sm?'smooth':'auto',block:'start'});return true};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||D.some(p=>p.s===id))return;e.preventDefault();if(document.getElementById('pv').classList.contains('on'))closeP();try{history.replaceState(null,'','/')}catch(_){}toSec(id,true);setTimeout(()=>toSec(id,true),700)});
+  {const id=location.hash.slice(1);if(id&&document.getElementById(id)&&!D.some(p=>p.s===id)){[50,600,1500,3000].forEach(t=>setTimeout(()=>toSec(id),t))}}
   // peek
   const pk=$('#peek'),pv=pk.querySelector('video');
   $('#filmlist').addEventListener('pointermove',e=>{pk.style.left=e.clientX+'px';pk.style.top=e.clientY+'px'});
