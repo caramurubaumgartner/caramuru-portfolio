@@ -158,7 +158,7 @@ img,video{display:block;max-width:100%}
     </div>
     <div>
       <h2>Clientes / Clients</h2>
-      <p style="font-size:13px">TV Globo, Globoplay, Spotify, Racionais MC's, Accenture Song, Droga5, WeTransfer, Wacom, Rolling Stone, Superinteressante, Mundo Estranho, Época Negócios, Runner's World, Intrínseca, Cobogó, Reserva, Flamengo, Botafogo, Jack Daniel's, Beetronics.</p>
+      <p style="font-size:13px">Netflix, TV Globo, Globoplay, Spotify, Racionais MC's, Accenture Song, Droga5, WeTransfer, Wacom, Rolling Stone, Superinteressante, Mundo Estranho, Época Negócios, Runner's World, Intrínseca, Cobogó, Reserva, Flamengo, Botafogo, Jack Daniel's, Beetronics.</p>
       <img class="port" id="port" alt="Caramurú Baumgartner" loading="lazy" style="background:#5a0a0a">
     </div>
   </div>
@@ -359,8 +359,8 @@ let D=[],cur=-1,filt='all';
 const ck=()=>{try{$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'}catch(e){}};ck();setInterval(ck,30000);
 
 // marquee
-const mqt=['Emmy Internacional — indicado','New York Festivals Gold','PromaxBDA 2× Gold','Bienal Brasileira de Design 2024','Top 100 capistas 2025','O Auto da Compadecida','Rede Globo','Spotify × Racionais MC\'s'];
-const mqh=mqt.map(t=>`<span>${esc(t)}</span><span>✺</span>`).join('');$('#mq').innerHTML=mqh+mqh;
+const mqt=['Emmy Internacional — indicado','New York Festivals Gold','PromaxBDA 2× Gold','Bienal Brasileira de Design 2024','Top 100 capistas 2025','Netflix','TV Globo','Globoplay','Spotify','Racionais MC\'s','Jack Daniel\'s','Rolling Stone','WeTransfer','Wacom','Accenture Song','Droga5','Reserva','Flamengo','Botafogo','Superinteressante','Mundo Estranho','Época Negócios','Runner\'s World','Intrínseca','Cobogó','Beetronics'];
+const mqh=mqt.map(t=>`<span>${esc(t)}</span><span>✺</span>`).join('');$('#mq').innerHTML=mqh+mqh;$('#mq').style.animationDuration=Math.round(38*mqt.reduce((n,t)=>n+t.length+4,0)/209)+'s';
 
 // fit wordmark
 const fit=el=>{el.style.fontSize='100px';const w=el.scrollWidth;el.style.fontSize=(100*innerWidth*0.985/w)+'px'};
