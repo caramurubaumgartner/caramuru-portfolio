@@ -29,11 +29,20 @@
       ]
     },
     {
-      "source": "/(.*)\\.(mp4|webp|jpg)",
+      "source": "/(.*)\\.(mp4|webp|avif|jpg|png|svg)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     }
