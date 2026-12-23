@@ -380,12 +380,12 @@ function flashMode(){
   const step=()=>{if(D.length)f.src=cov(D[k++%D.length].s)};step();flashT=setInterval(step,170);
 }
 rv.addEventListener('error',()=>{if(D.length)flashMode();else window._flash=1},true);
-const heroMq=matchMedia('(max-width:560px) and (orientation:portrait)'),heroSrc=()=>heroMq.matches?'reel-m.mp4?v=11':'reel-bg.mp4?v=11';
+const heroMq=matchMedia('(max-width:560px) and (orientation:portrait)'),heroSrc=()=>heroMq.matches?'reel-m.mp4?v=12':'reel-bg.mp4?v=12';
 rv.src=heroSrc();
 rv.play?.().catch(()=>{});
 heroMq.addEventListener?.('change',()=>{if(rv.style.display==='none')return;const t=rv.currentTime||0;rv.src=heroSrc();rv.addEventListener('loadedmetadata',()=>{try{rv.currentTime=t}catch(e){}if(heroOn())rv.play().catch(()=>{})},{once:true})});
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on){if(rv.paused&&heroOn())rv.play().catch(()=>{})}else if(!rv.paused)rv.pause()},{threshold:.02}).observe(rv);
-$('#reelbtn').onclick=()=>openFull('reel.mp4?v=11');
+$('#reelbtn').onclick=()=>openFull('reel.mp4?v=12');
 const heroOn=()=>{const r=rv.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&rv.style.display!=='none'&&!$('#pv').classList.contains('on')&&!$('#full').classList.contains('on')};
 function openFull(src){const v=$('#fullv');if(!v.src.endsWith(src))v.src=src;else v.currentTime=0;$('#full').classList.add('on');rv.pause();v.play().catch(()=>{});}
 $('#fullx').onclick=()=>{const v=$('#fullv');v.pause();$('#full').classList.remove('on');if(heroOn())rv.play().catch(()=>{})};
