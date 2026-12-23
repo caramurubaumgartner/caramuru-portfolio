@@ -130,7 +130,7 @@ img,video{display:block;max-width:100%}
       <h2>Prêmios / Awards</h2>
       <ul>
         <li><b>International Emmy Awards 2022</b>Indicado / Nominee — <i>Nos Tempos do Imperador</i></li>
-        <li><b>New York Festivals</b>Gold &amp; Silver — <i>Copa do Brasil</i>, <i>Quanto Mais Vida, Melhor!</i></li>
+        <li><b>New York Festivals TV &amp; Film Awards</b>2× Gold &amp; Silver — <i>Copa do Brasil</i>, <i>Mar do Sertão</i> (efeitos especiais / special effects, 2023), <i>Quanto Mais Vida, Melhor!</i></li>
         <li><b>PromaxBDA Latin America &amp; Global Excellence</b>2× Gold, 3× Silver, 1× Bronze — <i>O Sétimo Guardião</i>, <i>O Auto da Compadecida</i>, <i>Cara e Coragem</i></li>
         <li><b>14ª Bienal Brasileira de Design 2024</b>Vencedor / Winner, Motion — <i>10 Segundos para Vencer</i> · Júri / Jury</li>
         <li><b>Catálogo de Capistas 2024–2025 — Top 100</b>Editora Selva</li>
@@ -360,7 +360,7 @@ let D=[],cur=-1,filt='all';
 const ck=()=>{try{$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+' BRT'}catch(e){}};ck();setInterval(ck,30000);
 
 // marquee
-const mqt=['Emmy Internacional — indicado','New York Festivals Gold','PromaxBDA 2× Gold','Bienal Brasileira de Design 2024','Top 100 capistas 2025','Netflix','TV Globo','Globoplay','Spotify','Racionais MC\'s','Jack Daniel\'s','Rolling Stone','WeTransfer','Wacom','Accenture Song','Droga5','Reserva','Flamengo','Botafogo','Superinteressante','Mundo Estranho','Época Negócios','Runner\'s World','Intrínseca','Cobogó','Beetronics'];
+const mqt=['Emmy Internacional — indicado','New York Festivals 2× Gold','PromaxBDA 2× Gold','Bienal Brasileira de Design 2024','Top 100 capistas 2025','Netflix','TV Globo','Globoplay','Spotify','Racionais MC\'s','Jack Daniel\'s','Rolling Stone','WeTransfer','Wacom','Accenture Song','Droga5','Reserva','Flamengo','Botafogo','Superinteressante','Mundo Estranho','Época Negócios','Runner\'s World','Intrínseca','Cobogó','Beetronics'];
 const mqh=mqt.map(t=>`<span>${esc(t)}</span><span>✺</span>`).join('');$('#mq').innerHTML=mqh+mqh;$('#mq').style.animationDuration=Math.round(38*mqt.reduce((n,t)=>n+t.length+4,0)/209)+'s';
 
 // fit wordmark
