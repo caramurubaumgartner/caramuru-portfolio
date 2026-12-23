@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Caramurú Baumgartner">
 <meta property="og:title" content="Caramurú Baumgartner — Diretor Criativo & Head of Art">
 <meta property="og:description" content="Aberturas premiadas, pôsteres, livros, marcas e moda. Direção criativa, ilustração, motion & IA.">
-<meta property="og:url" content="https://caramuru.art.br/">
+<meta property="og:url" content="https://caramuru.art.br/?v=4">
 <meta property="og:image" content="https://caramuru.art.br/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -407,7 +407,7 @@ function init(){
   {const kick=()=>setTimeout(warmGrid,1500);if(document.readyState==='complete')kick();else addEventListener('load',kick,{once:true})}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.preventDefault();location.hash=b.dataset.s}});
   addEventListener('hashchange',route);route();
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||D.some(p=>p.s===id))return;e.preventDefault();if(document.getElementById('pv').classList.contains('on'))closeP();try{history.replaceState(null,'','/')}catch(_){}toSec(id,true)});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id)||D.some(p=>p.s===id))return;e.preventDefault();if(document.getElementById('pv').classList.contains('on'))closeP();try{history.replaceState(null,'',HOME())}catch(_){}toSec(id,true)});
   // peek
   const pk=$('#peek'),pv=pk.querySelector('video');
   $('#filmlist').addEventListener('pointermove',e=>{pk.style.left=e.clientX+'px';pk.style.top=e.clientY+'px'});
@@ -427,9 +427,12 @@ function render(){
 // even if the page above it is still settling); otherwise it jumps. Any wheel, touch, key or pointer press hands control back.
 let secT=0,secRaf=0,flyEls=[];const flyEnd=()=>{flyEls.forEach(i=>i.style.display='');flyEls=[]};
 function toSec(id,smooth){const el=document.getElementById(id);if(!el)return false;clearInterval(secT);cancelAnimationFrame(secRaf);flyEnd();const de=document.documentElement;de.style.scrollBehavior='auto';const off=parseFloat(getComputedStyle(el).scrollMarginTop)||0;const dest=()=>Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off,de.scrollHeight-innerHeight));let stop=false,n=0,last=0;const cancel=()=>{stop=true};['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,cancel,{once:true,passive:true}));const done=()=>{clearInterval(secT);de.style.scrollBehavior=''};const settle=()=>{window.scrollTo(0,dest());last=scrollY;secT=setInterval(()=>{if(stop||++n>40||Math.abs(scrollY-last)>2)return done();const d=dest();if(Math.abs(scrollY-d)>3)window.scrollTo(0,d);last=scrollY},150)};const y0=scrollY,dist=Math.abs(dest()-y0);if(!smooth||dist<4||matchMedia('(prefers-reduced-motion:reduce)').matches){settle();return true}/* covers that have not arrived yet are held back while the page rolls past them, so the roll stays light; their boxes keep their size */flyEls=[...document.querySelectorAll('#grid .im img[loading="lazy"]')].filter(i=>!i.complete&&i.parentNode.parentNode.style.aspectRatio);flyEls.forEach(i=>i.style.display='none');/* a trip longer than 20 screens (the phone grid is 65 000 px tall) leaves, skips the middle at top speed and arrives, so the roll never turns into a strobe */const span=Math.min(dist,20*innerHeight),far=dist>span,dir=dest()>=y0?1:-1;const T=Math.min(1700,Math.max(700,500+span*.08)),t0=performance.now(),ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;const step=now=>{if(stop){flyEnd();return done()}const p=Math.min(1,Math.max(0,(now-t0)/T)),e=ease(p),d=dest();window.scrollTo(0,far?(p<.5?y0+dir*span*e:d-dir*span*(1-e)):y0+(d-y0)*e);if(p<1)secRaf=requestAnimationFrame(step);else{flyEnd();settle()}};secRaf=requestAnimationFrame(step);return true}
+// Endereço da home com a versão da miniatura de compartilhamento: os aplicativos guardam a prévia por endereço,
+// então o link copiado do site precisa mudar quando a miniatura muda. Trocar junto com og:url e og.jpg?v=N.
+function HOME(){return '/?v=4'}
 function route(){
   let s=decodeURIComponent(location.hash.slice(1));if(!s&&location.pathname.startsWith('/p/'))s=decodeURIComponent(location.pathname.slice(3));const i=D.findIndex(p=>p.s===s);
-  if(i<0){closeP();if(s&&document.getElementById(s))setTimeout(()=>toSec(s),30);return}openP(i);
+  if(i<0){closeP();try{if(location.pathname==='/'&&location.search!==HOME().slice(1))history.replaceState(null,'',HOME()+location.hash)}catch(_){}if(s&&document.getElementById(s))setTimeout(()=>toSec(s),30);return}openP(i);
 }
 function openP(i){
   cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s+(p.sv?'?v='+p.sv:''))}catch(e){}$('#pshare').innerHTML='<span class="lg">Compartilhar </span>↗';
@@ -489,7 +492,7 @@ let vio;function watchVids(){if(vio)vio.disconnect();vio=new IntersectionObserve
 function closeP(){const pv=$('#pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');setTimeout(()=>{try{if(heroOn())rv.play().catch(()=>{})}catch(e){}},60);pv.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';document.title='Caramurú Baumgartner';cur=-1}
 $('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s+(p.sv?'?v='+p.sv:'');try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').innerHTML='<span class="lg">Link copiado </span>✓'}catch(e){prompt('Link:',url)}};
 const go=d=>{location.hash=D[(cur+d+D.length)%D.length].s};
-$('#pclose').onclick=()=>{history.replaceState(null,'','/');closeP();document.getElementById('work').scrollIntoView({block:'start'})};
+$('#pclose').onclick=()=>{history.replaceState(null,'',HOME());closeP();document.getElementById('work').scrollIntoView({block:'start'})};
 $('#pnext').onclick=()=>go(1);$('#pnext2').onclick=()=>go(1);$('#pprev').onclick=()=>go(-1);
 addEventListener('keydown',e=>{if($('#full').classList.contains('on')){if(e.key==='Escape')$('#fullx').click();return}if(cur<0)return;if(e.key==='Escape')$('#pclose').click();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 }
