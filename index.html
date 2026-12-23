@@ -431,7 +431,7 @@ function route(){
   if(i<0){closeP();if(s&&document.getElementById(s))setTimeout(()=>toSec(s),30);return}openP(i);
 }
 function openP(i){
-  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s)}catch(e){}$('#pshare').innerHTML='<span class="lg">Compartilhar </span>↗';
+  cur=i;const p=D[i];const pv=$('#pv');pv.classList.toggle('full',!!p.emb);try{history.replaceState(null,'','/p/'+p.s+(p.sv?'?v='+p.sv:''))}catch(e){}$('#pshare').innerHTML='<span class="lg">Compartilhar </span>↗';
   $('#ptitle').textContent=p.t;
   const P2=s=>s.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('');
   $('#pseal').innerHTML=p.seal?sealSVG(p.seal):'';
