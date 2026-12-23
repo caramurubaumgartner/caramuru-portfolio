@@ -486,7 +486,7 @@ addEventListener('resize',()=>{if(cur>=0)layoutMos()});
 let vio;function watchVids(){if(vio)vio.disconnect();vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{root:document.getElementById('pv'),rootMargin:'200px'});document.querySelectorAll('#pmedia video').forEach(v=>{v.muted=true;vio.observe(v)})}
 
 function closeP(){const pv=$('#pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');setTimeout(()=>{try{if(heroOn())rv.play().catch(()=>{})}catch(e){}},60);pv.querySelectorAll('video').forEach(v=>v.pause());document.body.style.overflow='';document.title='Caramurú Baumgartner';cur=-1}
-$('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s;try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').innerHTML='<span class="lg">Link copiado </span>✓'}catch(e){prompt('Link:',url)}};
+$('#pshare').onclick=async()=>{const p=D[cur];const url=location.origin+'/p/'+p.s+(p.sv?'?v='+p.sv:'');try{if(navigator.share){await navigator.share({title:p.t+' — Caramurú Baumgartner',url});return}}catch(e){return}try{await navigator.clipboard.writeText(url);$('#pshare').innerHTML='<span class="lg">Link copiado </span>✓'}catch(e){prompt('Link:',url)}};
 const go=d=>{location.hash=D[(cur+d+D.length)%D.length].s};
 $('#pclose').onclick=()=>{history.replaceState(null,'','/');closeP();document.getElementById('work').scrollIntoView({block:'start'})};
 $('#pnext').onclick=()=>go(1);$('#pnext2').onclick=()=>go(1);$('#pprev').onclick=()=>go(-1);
