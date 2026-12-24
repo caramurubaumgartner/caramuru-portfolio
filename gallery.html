@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Galeria — Caramurú Baumgartner</title>
 <meta name="description" content="Galeria virtual de arte autoral de Caramurú Baumgartner, no estilo Backrooms.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Caramurú Baumgartner"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://caramuru.art.br/gallery"><meta property="og:title" content="Galeria virtual — Caramurú Baumgartner"><meta property="og:description" content="Caminhe pelos corredores e encontre 30 obras de arte autoral de Caramurú Baumgartner."><meta property="og:image" content="https://caramuru.art.br/og-gallery.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Galeria virtual — Caramurú Baumgartner"><meta name="twitter:image" content="https://caramuru.art.br/og-gallery.jpg?v=2">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Caramurú Baumgartner"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://caramuru.art.br/gallery"><meta property="og:title" content="Galeria virtual — Caramurú Baumgartner"><meta property="og:description" content="Caminhe pelos corredores e encontre 45 obras de arte autoral de Caramurú Baumgartner."><meta property="og:image" content="https://caramuru.art.br/og-gallery.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Galeria virtual — Caramurú Baumgartner"><meta name="twitter:image" content="https://caramuru.art.br/og-gallery.jpg?v=3">
 <link rel="icon" href="/favicon.ico">
 <style>
 @font-face{font-family:"HNeue";src:url(/fonts/helvetica-neue-thin.woff2) format("woff2");font-weight:100}
@@ -301,7 +301,9 @@ shadowTex.wrapS = shadowTex.wrapT = THREE.ClampToEdgeWrapping;
 function label(a) {
   return canvasTex(512, 128, (g, w, h) => {
     g.clearRect(0, 0, w, h);
-    g.fillStyle = '#1b2421'; g.font = '500 46px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.fillText(a.t.slice(0, 24), 4, 56);
+    // the whole title on one line: a long one ("Quem Mandou Matar Marielle?") gets a smaller size instead of being cut
+    const F = s => `500 ${s}px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+    g.fillStyle = '#1b2421'; g.font = F(46); const tw = g.measureText(a.t).width; if (tw > w - 8) g.font = F(Math.floor(46 * (w - 8) / tw)); g.fillText(a.t, 4, 56);
     g.font = '400 30px "HNeue", "Helvetica Neue", Helvetica, Arial, sans-serif'; g.globalAlpha = .62; g.fillText(['Caramurú Baumgartner', a.y].filter(Boolean).join(', '), 4, 100);
   });
 }
