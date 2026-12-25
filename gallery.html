@@ -105,7 +105,7 @@ const MAP = [
 '###.#.#####.###',
 '#.....#.....#.#',
 '#.###...###.#.#',
-'#.#.#.#.#.....#',
+'#.#P#.#.#.....#',
 '#.#.###.#.###.#',
 '#.......#...#.#',
 '#.#####.###.#.#',
@@ -211,28 +211,32 @@ scene.add(new THREE.HemisphereLight(0xf4fbff, 0x2f5a4e, 1.5));
 scene.add(new THREE.AmbientLight(0xffffff, .55));
 
 // ---------- reel projection room ----------
-// The dead end straight ahead of the entrance. The reel is thrown much larger than the end wall, so it runs past the corners onto the
-// side walls, the ceiling and the floor. The room's own light is off: what reaches each surface (dim room light + projector) is multiplied into it.
+// 'P' on the map marks the end of a dead-end room away from the entrance (it is not seen from the first view). The reel is thrown much larger
+// than the end wall, so it runs past the corners onto the side walls, the ceiling and the floor. The room's own light is off: what reaches
+// each surface (dim room light + projector) is multiplied into it.
 let PR = null, reelTick = () => {};
 {
-  const d = [[0, 1], [0, -1], [1, 0], [-1, 0]].find(([dx, dz]) => !wall(start[0] + dx, start[1] + dz));
-  let x = start[0], z = start[1]; while (!wall(x + d[0], z + d[1])) { x += d[0]; z += d[1]; }
-  PR = { x, z, dx: d[0], dz: d[1] };
-  const cx = x * C, cz = z * C;
+  let ex = -1, ez = -1; for (let z = 0; z < ROWS; z++) { const x = MAP[z].indexOf('P'); if (x >= 0) { ex = x; ez = z; } }
+  const o = [[0, 1], [0, -1], [1, 0], [-1, 0]].find(([dx, dz]) => !wall(ex + dx, ez + dz));   // the open side of the dead end
+  const d = [-o[0] || 0, -o[1] || 0];                                                                   // looking into the room
+  // the room runs back from its end while there are walls on both sides (two cells)
+  let n = 1; while (n < 2 && !wall(ex + o[0] * n, ez + o[1] * n) && wall(ex + o[0] * n + o[1], ez + o[1] * n + o[0]) && wall(ex + o[0] * n - o[1], ez + o[1] * n - o[0])) n++;
+  PR = { x: ex, z: ez, dx: d[0], dz: d[1], n, cells: Array.from({ length: n }, (_, i) => (ex + o[0] * i) + ',' + (ez + o[1] * i)) };
+  const cx = ex * C, cz = ez * C, L = n * C, back = L - C / 2;      // back: from the middle of the end cell to the room's mouth
   const vid = document.createElement('video');
-  vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.src = '/reel-bg.mp4?v=12';
+  vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.preload = 'metadata'; vid.src = '/reel-bg.mp4?v=12';
   const vtex = new THREE.VideoTexture(vid); vtex.minFilter = vtex.magFilter = THREE.LinearFilter; vtex.generateMipmaps = false;
-  // the projector: 5 m before the middle of the room, at eye height; 16:9, wide enough that less than half of the picture's width fits the end wall
-  const pj = new THREE.PerspectiveCamera(2 * Math.atan(.62 * 9 / 16) * 180 / Math.PI, 16 / 9, .1, 30);
-  pj.position.set(cx - d[0] * 5, 1.55, cz - d[1] * 5); pj.lookAt(cx + d[0] * 2, 1.55, cz + d[1] * 2); pj.updateMatrixWorld(); pj.updateProjectionMatrix();
+  // the projector: just inside the mouth, at eye height; 16:9, wide enough that less than half of the picture's width fits the end wall
+  const pj = new THREE.PerspectiveCamera(2 * Math.atan(.6 * 9 / 16) * 180 / Math.PI, 16 / 9, .1, 30);
+  pj.position.set(cx - d[0] * (back - .3), 1.55, cz - d[1] * (back - .3)); pj.lookAt(cx + d[0] * 2, 1.55, cz + d[1] * 2); pj.updateMatrixWorld(); pj.updateProjectionMatrix();
   const U = { tVid: { value: vtex }, projVP: { value: new THREE.Matrix4().multiplyMatrices(pj.projectionMatrix, pj.matrixWorldInverse) }, projPos: { value: pj.position.clone() },
-    mouth: { value: new THREE.Vector2(cx - d[0] * C / 2, cz - d[1] * C / 2) }, axis: { value: new THREE.Vector2(d[0], d[1]) }, on: { value: 0 } };
+    mouth: { value: new THREE.Vector2(cx - d[0] * back, cz - d[1] * back) }, axis: { value: new THREE.Vector2(d[0], d[1]) }, on: { value: 0 } };
   const mat = new THREE.ShaderMaterial({ uniforms: U, blending: THREE.MultiplyBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, toneMapped: false,
     vertexShader: 'varying vec3 vW; varying vec3 vN; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: `uniform sampler2D tVid; uniform mat4 projVP; uniform vec3 projPos; uniform vec2 mouth; uniform vec2 axis; uniform float on; varying vec3 vW; varying vec3 vN;
     void main(){
       float t = dot(vW.xz - mouth, axis);                      // metres into the room
-      vec3 light = vec3(mix(1., .05, smoothstep(0., 1.6, t)));   // the corridor's light dies out inside
+      vec3 light = vec3(mix(1., .05, smoothstep(0., 2., t)));    // the corridor's light dies out inside
       vec4 pc = projVP * vec4(vW, 1.);
       if (pc.w > 0.) {
         vec2 uv = pc.xy / pc.w * .5 + .5;
@@ -240,25 +244,27 @@ let PR = null, reelTick = () => {};
           float e = smoothstep(0., .008, uv.x) * smoothstep(0., .008, 1. - uv.x) * smoothstep(0., .014, uv.y) * smoothstep(0., .014, 1. - uv.y);
           vec3 v = pow(texture2D(tVid, uv).rgb, vec3(2.2)) * .965 + .035;   // a projector's black is not black
           float lam = mix(1., max(dot(normalize(vN), normalize(projPos - vW)), 0.), .45);   // walls hit at a slant catch less
-          light += v * 1.35 * e * lam * on;                         // a little over, so the highlights burn
+          light += v * 1.35 * e * lam * on;                        // a little over, so the highlights burn
         }
       }
       gl_FragColor = vec4(min(light, vec3(1.)), 1.);
     }` });
-  const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.atan2(d[0], d[1]);   // local +z points into the room
+  const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.atan2(d[0], d[1]);   // local +z points into the room, origin in the middle of the end cell
   const add = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); m.renderOrder = 5; g.add(m); };
-  const e = .006;
-  add(C, WH, 0, WH / 2, C / 2 - e, 0, Math.PI);          // end wall
-  add(C, WH, -C / 2 + e, WH / 2, 0, 0, Math.PI / 2);     // side walls
-  add(C, WH, C / 2 - e, WH / 2, 0, 0, -Math.PI / 2);
-  add(C, C, 0, e, 0, -Math.PI / 2, 0);                   // floor
-  add(C, C, 0, WH - .02, 0, Math.PI / 2, 0);             // ceiling, just under its light panel
+  const e = .006, zc = C / 2 - L / 2;
+  add(C, WH, 0, WH / 2, C / 2 - e, 0, Math.PI);           // end wall
+  add(L, WH, -C / 2 + e, WH / 2, zc, 0, Math.PI / 2);     // side walls, the whole depth of the room
+  add(L, WH, C / 2 - e, WH / 2, zc, 0, -Math.PI / 2);
+  add(C, L, 0, e, zc, -Math.PI / 2, 0);                   // floor
+  add(C, L, 0, WH - .02, zc, Math.PI / 2, 0);             // ceiling, just under its light panels
   scene.add(g);
+  // the film is fetched and runs only while the visitor is within reach of the room (it cannot be seen from farther away)
   const play = () => { const p = vid.play(); p && p.catch && p.catch(() => {}); };
   vid.addEventListener('playing', () => { U.on.value = 1; });
-  play(); ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, play, { once: true }));
-  // the film only runs while the visitor is within reach of the room
-  let chk = 0; reelTick = (px, pz, t) => { if (t - chk < .6) return; chk = t; const far = Math.hypot(px - cx, pz - cz) > 26; if (far && !vid.paused) vid.pause(); else if (!far && vid.paused) play(); };
+  const mx = cx - d[0] * (back - C / 2) / 2, mz = cz - d[1] * (back - C / 2) / 2;   // the middle of the room
+  let near = false, chk = -9;
+  reelTick = (px, pz, t) => { if (t - chk < .5) return; chk = t; near = Math.hypot(px - mx, pz - mz) < 17; if (!near && !vid.paused) vid.pause(); else if (near && vid.paused) play(); };
+  ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { if (near && vid.paused) play(); }));   // where autoplay waits for a gesture
   window.__reel = { vid, PR };
 }
 
@@ -338,7 +344,7 @@ const slots = [];
 for (let z = 0; z < ROWS; z++) for (let x = 0; x < COLS; x++) {
   if (wall(x, z)) continue;
   for (const [dx, dz, ry] of [[1, 0, -Math.PI / 2], [-1, 0, Math.PI / 2], [0, 1, Math.PI], [0, -1, 0]])
-    if (wall(x + dx, z + dz) && !(desk && x === desk.x && z === desk.z) && !(PR && x === PR.x && z === PR.z)) slots.push({ x, z, dx, dz, ry, d: Math.abs(x - start[0]) + Math.abs(z - start[1]) });
+    if (wall(x + dx, z + dz) && !(desk && x === desk.x && z === desk.z) && !(PR && PR.cells.includes(x + ',' + z))) slots.push({ x, z, dx, dz, ry, d: Math.abs(x - start[0]) + Math.abs(z - start[1]) });
 }
 // spread slots: shuffle deterministically, then prefer variety
 seed = 42; slots.sort(() => rnd() - .5);
