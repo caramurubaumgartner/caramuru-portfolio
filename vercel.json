@@ -1,4 +1,12 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/apresentacao",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
