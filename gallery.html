@@ -16,7 +16,7 @@
 
 @font-face{font-family:"RL Aqva";src:url(/fonts/rl-aqva-black.woff2) format("woff2");font-weight:900;font-display:block}
 html,body{margin:0;height:100%;background:#0d1b22;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#e9f1f2;-webkit-user-select:none;user-select:none;touch-action:none}
-canvas{display:block;cursor:grab}
+canvas{display:block;cursor:default}
 #ui{position:fixed;inset:0;pointer-events:none}
 #ch{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;image-rendering:pixelated;background:#111;pointer-events:none;transform-origin:50% 50%}
 #ch.off{animation:chOff .18s cubic-bezier(.6,0,.9,.4) forwards}
@@ -68,7 +68,7 @@ body.in #exit{display:inline-flex}
 <canvas id="ch" width="192" height="108"></canvas>
 <div id="ui">
   <div id="cross"></div>
-  <div id="hint">↑↓ andar · ←→ virar · clique e arraste para olhar · clique na obra</div>
+  <div id="hint">↑↓ andar · ←→ virar · mova o mouse para olhar · clique na obra</div>
   <div id="count"></div>
   <div id="joy"><i></i></div>
   <div id="info"><div class="n"><span class="k">Obra</span><span class="i"></span></div><div class="t"></div><div class="c"></div><a target="_top" href="#"><span class="l">Ver projeto</span><span>→</span></a></div>
@@ -83,7 +83,7 @@ body.in #exit{display:inline-flex}
         <div class="btns"><span class="go">Iniciar / Begin <span>→</span></span><span class="go fs">Tela cheia / Full screen</span></div>
       </div>
     </div>
-    <div class="bot"><a href="/" target="_top">← Voltar ao site</a><span class="k">↑↓ andar · ←→ virar · clique e arraste para olhar · celular: arraste</span></div>
+    <div class="bot"><a href="/" target="_top">← Voltar ao site</a><span class="k">↑↓ andar · ←→ virar · mova o mouse para olhar · celular: arraste</span></div>
   </div>
   <div id="load"></div>
 </div>
@@ -335,7 +335,7 @@ for (const [dx, dz, yaw] of [[0, 1, Math.PI], [0, -1, 0], [1, 0, -Math.PI / 2], 
 let yaw = cam.rotation.y, pitch = 0; const keys = {}; let active = false;
 const startEl = document.getElementById('start'), info = document.getElementById('info');
 const cnt = document.getElementById('count'); const seen = new Set(); const upd = () => cnt.textContent = `Obras vistas ${seen.size} / ${ARTS.length}`; upd();
-function enter() { startEl.style.display = 'none'; active = true; document.body.classList.add('in'); if (touch) document.getElementById('pad').style.display = 'grid'; try { const p = renderer.domElement.requestPointerLock?.(); p && p.catch && p.catch(() => {}); } catch (e) {} }
+function enter() { startEl.style.display = 'none'; active = true; document.body.classList.add('in'); if (touch) document.getElementById('pad').style.display = 'grid'; }
 const padK = {};
 document.querySelectorAll('#pad button').forEach(b => { const k = b.dataset.k; const on = e => { e.preventDefault(); padK[k] = 1; b.classList.add('on'); }; const off = () => { padK[k] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
 addEventListener('keydown', e => { if (e.code === 'Escape') { show(null); } if (e.code.startsWith('Arrow')) e.preventDefault(); });
@@ -343,6 +343,20 @@ startEl.addEventListener('click', e => { if (e.target.closest('a') || !e.target.
 
 let drag=false;renderer.domElement.addEventListener('mousedown',()=>{drag=true});addEventListener('mouseup',()=>{drag=false});
 addEventListener('mousemove', e => { if (active && !touch && (document.pointerLockElement || drag)) { yaw -= e.movementX * .0022; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.movementY * .0022)); } });
+// free cursor (mouse, no button): moving it sideways turns the view by the same amount as a drag, its height tilts the view a little,
+// and resting at the left or right margin keeps turning for a moment (so a full turn needs no click). Nothing moves while the mouse is still elsewhere.
+// mode: 'look' = cursor over the scene, 'ui' = over the caption card or a button (the view holds still), 'out' = outside the window (the view levels).
+const HOV = { x: null, u: 0, v: 0, mode: 'out', idle: 99, er: 0 };
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || touch) return;
+  if (!active || e.buttons) { HOV.x = null; return; }
+  if (e.target !== renderer.domElement) { HOV.mode = 'ui'; HOV.x = null; return; }
+  if (HOV.x !== null) yaw -= Math.max(-90, Math.min(90, e.clientX - HOV.x)) * .0022;
+  HOV.x = e.clientX; HOV.u = e.clientX / innerWidth * 2 - 1; HOV.v = e.clientY / innerHeight * 2 - 1; HOV.mode = 'look'; HOV.idle = 0;
+});
+const hovOut = () => { HOV.mode = 'out'; HOV.x = null; };
+document.documentElement.addEventListener('mouseleave', hovOut); addEventListener('blur', hovOut);
+addEventListener('keydown', e => { if (!e.repeat && /^(Arrow|Key[WASDQE]$)/.test(e.code)) HOV.idle = 99; });   // walking or turning with the keys: the margin stops turning until the mouse moves again
 addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
 const ray = new THREE.Raycaster(); ray.far = 6;
 function pick(nx, ny) { ray.setFromCamera(new THREE.Vector2(nx, ny), cam); const h = ray.intersectObjects(artMeshes.concat(deskMeshes))[0]; return h && h.object.userData; }
@@ -356,14 +370,17 @@ function anchor(a) {
   const k = .82; // compensate fisheye toward center
   return [(_v.x * k * .5 + .5) * innerWidth, (-_v.y * k * .5 + .5) * innerHeight];
 }
-function show(a, px, py) { if (a && a.site && px === undefined) { location.href = '/'; return; }
-  clearTimeout(infoHide);
-  if (!a) { info.classList.remove('on'); infoCur = null; infoHide = setTimeout(() => { if (!infoCur) info.style.display = 'none'; }, 180); return; }
-  if (infoCur === a) return; infoCur = a;
+function placeInfo(a) {
   let pos = anchor(a) || [innerWidth / 2 + 120, innerHeight / 2 - 80];
   let x = pos[0] + 14, y = Math.max(14, pos[1]);
   if (x + 200 > innerWidth) x = innerWidth - 204; if (y + 130 > innerHeight) y = innerHeight - 134;
   info.style.left = x + 'px'; info.style.top = y + 'px';
+}
+function show(a, px, py) { if (a && a.site && px === undefined) { location.href = '/'; return; }
+  clearTimeout(infoHide);
+  if (!a) { info.classList.remove('on'); infoCur = null; infoHide = setTimeout(() => { if (!infoCur) info.style.display = 'none'; }, 180); return; }
+  if (infoCur === a) return; infoCur = a;
+  placeInfo(a);
   const idx = ARTS.indexOf(a);
   info.querySelector('.k').textContent = a.site ? 'Terminal' : 'Obra';
   info.querySelector('.i').textContent = a.site ? 'Lumon' : 'Nº ' + String(idx + 1).padStart(2, '0');
@@ -422,7 +439,15 @@ function tick() {
     if (padK.f) f++; if (padK.b) f--;
     f -= mv.dy || 0; s += mv.dx || 0;
   }
-  if ((f || s || keys.ArrowLeft || keys.ArrowRight) && infoCur && !overInfo) show(null);
+  if (active && !touch && !drag && HOV.mode !== 'ui') {
+    HOV.idle += dt;
+    const pt = HOV.mode === 'look' ? -Math.sign(HOV.v) * .4 * Math.pow(Math.abs(HOV.v), 1.6) : 0;
+    pitch += (pt - pitch) * (1 - Math.exp(-dt / .18));
+    let et = 0; const k = (Math.abs(HOV.u) - .84) / .16;
+    if (HOV.mode === 'look' && k > 0 && HOV.idle < 2.5) et = -Math.sign(HOV.u) * 1.7 * Math.min(1, k);
+    HOV.er += (et - HOV.er) * (1 - Math.exp(-dt / .25)); if (Math.abs(HOV.er) > .002) yaw += HOV.er * dt;
+  } else HOV.er = 0;
+  if ((f || s || keys.ArrowLeft || keys.ArrowRight || Math.abs(HOV.er) > .05) && infoCur && !overInfo) show(null);
   const sp = (keys.ShiftLeft ? 5.5 : 3.2) * dt;
   fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); side.set(Math.cos(yaw), 0, -Math.sin(yaw));
   const nx = cam.position.x + (fwd.x * f + side.x * s) * sp, nz = cam.position.z + (fwd.z * f + side.z * s) * sp;
@@ -433,7 +458,9 @@ function tick() {
   
   // mark seen
   const a = pick(0, 0); if (a && !a.site && !seen.has(a.s)) { seen.add(a.s); upd(); }
-  if (window.__drawScreen && (Math.floor(t * 8) !== window.__lastScr)) { window.__lastScr = Math.floor(t * 8); window.__drawScreen(t); } post.uniforms.time.value = t; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam); requestAnimationFrame(tick);
+  if (window.__drawScreen && (Math.floor(t * 8) !== window.__lastScr)) { window.__lastScr = Math.floor(t * 8); window.__drawScreen(t); } post.uniforms.time.value = t; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  if (infoCur && !overInfo && !touch) placeInfo(infoCur);   // the card stays at its work's corner while the free cursor turns the view
+  requestAnimationFrame(tick);
 }
 tick();
 // channel-change intro, then straight into the gallery
@@ -450,7 +477,7 @@ tick();
   };
   noise(); enter();
 }
-window.__dbg={cam,chosen,C,desk,setYaw:v=>yaw=v,setPitch:v=>pitch=v};
+window.__dbg={cam,chosen,C,desk,setYaw:v=>yaw=v,setPitch:v=>pitch=v,getYaw:()=>yaw,getPitch:()=>pitch};
 </script>
 </body>
 </html>
